@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to TOFIMOTIA!</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/success.css">
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-card">
+            <!-- Left Side - Visual & Branding -->
+            <div class="success-visual">
+                <div class="logo-container">
+                    <img src="public/assets/Logo.png" alt="TOFIMOTIA Logo" class="logo">
+                </div>
+                <img src="public/assets/confetti.svg" alt="Celebration" class="confetti-image">
+            </div>
+
+            <!-- Right Side - Success Message -->
+            <div class="success-content">
+                <div class="success-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="32" fill="#9A272A" fill-opacity="0.1"/>
+                        <path d="M44 24L28 40L20 32" stroke="#9A272A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                
+                <h1>Welcome to TOFIMOTIA!</h1>
+                <p class="message">Your vendor account has been created successfully.</p>
+                
+                <div class="next-steps">
+                    <h2>What's Next?</h2>
+                    <div class="steps-grid">
+                        <div class="step-item">
+                            <div class="step-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h3>Complete Your Profile</h3>
+                            <p>Add more details to make your business stand out</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <h3>Upload Your Work</h3>
+                            <p>Showcase your best work to attract customers</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Set Your Schedule</h3>
+                            <p>Define your availability for bookings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="vendor-dashboard.html" class="btn btn-primary" id="gotoDashboard">Go to Dashboard</a>
+                    <a href="profile.html" class="btn btn-secondary">Complete Profile</a>
+                </div>
+                <script>
+                    // Redirect to correct dashboard based on role
+                    const user = JSON.parse(localStorage.getItem('tofimotia_user') || '{}');
+                    const link = document.getElementById('gotoDashboard');
+                    if (user.role === 'ADMIN') link.href = 'admin-dashboard.html';
+                    else if (user.role === 'VENDOR') link.href = 'vendor-dashboard.html';
+                    else link.href = 'dashboard.html';
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+</body>
+</html>

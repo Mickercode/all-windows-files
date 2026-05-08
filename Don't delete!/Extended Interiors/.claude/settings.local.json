@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i 's|12A Admiralty Way, Lekki Phase 1, Lagos, Nigeria|146, Ojuelegba Road, Surulere, Lagos, Nigeria|g' index.html portfolio.html services.html about.html contact.html quote.html project-detail.html)",
+      "Bash(sed -i 's|12A Admiralty Way, Lekki Phase 1, Lagos|146, Ojuelegba Road, Surulere, Lagos|g' index.html portfolio.html services.html about.html contact.html quote.html project-detail.html)",
+      "Bash(sed -i 's|+234 \\(0\\) 812 345 6789|+234 916 929 5253|g' index.html portfolio.html services.html about.html contact.html quote.html project-detail.html)",
+      "Bash(sed -i 's|+2348123456789|+2349169295253|g' index.html portfolio.html services.html about.html contact.html quote.html project-detail.html)",
+      "Bash(sed -i 's|2348123456789|2349169295253|g' index.html portfolio.html services.html about.html contact.html quote.html project-detail.html)"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Admin - Payments</title>
+    <link rel="stylesheet" href="/admin/css/base.css">
+</head>
+<body>
+    <button class="sidebar-toggle">☰</button>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar__logo">RTG Admin</div>
+            <nav class="sidebar__nav">
+                <div class="sidebar__label">Main</div>
+                <a href="/admin/" class="sidebar__link">Dashboard</a>
+                <a href="/admin/orders.html" class="sidebar__link">Orders</a>
+                <div class="sidebar__label">Manage</div>
+                <a href="/admin/products.html" class="sidebar__link">Products</a>
+                <a href="/admin/customers.html" class="sidebar__link">Customers</a>
+                <a href="/admin/drivers.html" class="sidebar__link">Drivers</a>
+                <a href="/admin/payments.html" class="sidebar__link sidebar__link--active">Payments</a>
+                <a href="/admin/credit.html" class="sidebar__link">Credit</a>
+            </nav>
+            <div class="sidebar__footer"><a href="#" onclick="localStorage.clear(); window.location.href='/login.html'">Sign Out</a></div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title">Payments</h1>
+            </div>
+
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                Payment records are created when customers initiate Paystack transactions. Status is updated via webhook.
+            </p>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Order</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentsTable">
+                        <tr><td colspan="6" style="text-align:center;padding:32px;"><div class="spinner"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!requireAdmin()) return;
+
+            // Payments are shown via orders - fetch all orders and extract payments
+            const result = await api.get('/orders?limit=100');
+            const tbody = document.getElementById('paymentsTable');
+
+            if (!result.success) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Failed to load</td></tr>';
+                return;
+            }
+
+            // Get orders that have payments
+            const ordersWithPayments = [];
+            for (const order of result.data.orders) {
+                const detail = await api.get(`/orders/${order.id}`);
+                if (detail.success && detail.data.payments?.length) {
+                    detail.data.payments.forEach(p => {
+                        ordersWithPayments.push({ ...p, order_id_short: order.id.slice(0, 8) });
+                    });
+                }
+            }
+
+            if (ordersWithPayments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;">No payments recorded yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = ordersWithPayments.map(p => `
+                <tr>
+                    <td style="font-family:monospace;font-size:0.8125rem;">${p.reference}</td>
+                    <td>#${p.order_id_short}</td>
+                    <td>${formatMoney(p.amount)}</td>
+                    <td><span class="badge badge--${p.status}">${p.status}</span></td>
+                    <td>${p.payment_type || 'full'}</td>
+                    <td>${formatDate(p.created_at)}</td>
+                </tr>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

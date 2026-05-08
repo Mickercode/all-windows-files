@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Admin - Products</title>
+    <link rel="stylesheet" href="/admin/css/base.css">
+</head>
+<body>
+    <button class="sidebar-toggle">☰</button>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar__logo">RTG Admin</div>
+            <nav class="sidebar__nav">
+                <div class="sidebar__label">Main</div>
+                <a href="/admin/" class="sidebar__link">Dashboard</a>
+                <a href="/admin/orders.html" class="sidebar__link">Orders</a>
+                <div class="sidebar__label">Manage</div>
+                <a href="/admin/products.html" class="sidebar__link sidebar__link--active">Products</a>
+                <a href="/admin/customers.html" class="sidebar__link">Customers</a>
+                <a href="/admin/drivers.html" class="sidebar__link">Drivers</a>
+                <a href="/admin/payments.html" class="sidebar__link">Payments</a>
+                <a href="/admin/credit.html" class="sidebar__link">Credit</a>
+            </nav>
+            <div class="sidebar__footer"><a href="#" onclick="localStorage.clear(); window.location.href='/login.html'">Sign Out</a></div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title">Products</h1>
+                <button class="btn btn--primary" onclick="showAddProduct()">+ Add Product</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <tr><td colspan="5" style="text-align:center;padding:32px;"><div class="spinner"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/api.js"></script>
+    <script src="/admin/js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,1296 @@
+**HANDEL CORES**
+**Claude Code Build Prompts — Website**
+handelcores.com  ·  Next.js 14  ·  Tailwind  ·  Payload CMS  ·  Vercel  ·  April 2026
+
+These prompts are written specifically for Claude Code. One prompt per session. Read the image direction guide on the next page before building anything.
+
+Design system: Navy #0A2463  ·  Electric Blue #1E6BF1  ·  Light Blue #EEF4FF  ·  White #FFFFFF  ·  Black #0A0A0A
+Typography: Inter for everything. Display headlines at -0.02em tracking. Eyebrows 11px uppercase 0.1em spacing.
+Section sequence rule: Black hero  →  White content  →  Light blue break  →  White content  →  Black CTA
+
+**IMAGE DIRECTION — READ BEFORE BUILDING**
+**Images That Make Customers Feel Alive**
+
+Every image decision on this site must answer one question: will a Nigerian business owner see this and think — that's me? If not, the image is wrong.
+
+**What to avoid entirely**
+Stock photos of people in suits shaking hands
+Generic laptop-on-desk photography
+Abstract illustrations of 'the cloud' or 'connectivity'
+Western office environments that look nothing like Lagos
+Staged diversity photography that feels performative
+Blue gradient hero backgrounds with floating UI mockups
+
+**What we want instead**
+**The images on this site should do one of three things:**
+
+**1.  Show the chaos we solve**
+A WhatsApp group with 847 unread messages. An Excel spreadsheet with 60 columns open on a laptop. A notebook with 3 pages of manually tracked payments. A desk covered in printed receipts. A phone showing 14 pending DMs for bookings. These images are immediately recognisable to every business owner we're talking to. They stop scrolling because they see themselves.
+
+**2.  Show real Nigerian business life**
+A logistics dispatcher on the phone in front of stacked packages in a Lagos warehouse. A school administrator at a desk surrounded by physical files. A coworking space in Yaba with professionals on laptops. A property developer walking through a construction site in a hard hat. A restaurant manager counting cash at end of service. Specific. Grounded. Real.
+
+**3.  Show the relief of a system that works**
+A business owner at home in the evening, phone face-down on the table, relaxed — because the system is running itself. A dashboard on a screen showing clean data. A team working without someone managing them in the centre. This is the after. Pair it with chaos images as the before.
+
+**Photography sourcing**
+Shoot original photography where possible — real Lagos, real operators, real Handel Cores context
+Unsplash collections: search 'Lagos', 'Nigeria business', 'African entrepreneur', 'coworking Africa'
+Getty Africa collection — higher quality, licensed properly
+Pexels Nigerian creator collections
+Never use the first result. Go three pages deep. Find the image that feels real, not produced.
+
+**Image treatment rules**
+All photos use next/image with proper sizing and lazy loading
+Hero images: full bleed, no overlay unless text readability requires it
+Overlay when needed: bg-black/40 maximum — do not kill the image
+Border radius: rounded-2xl on standalone images, none on full-bleed
+Aspect ratios: 16:9 for hero, 4:3 for cards, 1:1 for team photos
+Never stretch or distort — always object-cover
+Alt text: describe what is actually happening in the image, not the object
+
+**BUILD ORDER**
+**10 Prompts. Build in sequence.**
+
+**Each prompt depends on the one before it. Do not skip ahead.**
+
+**0  Design System + Scaffold**
+**1  Global Components — Navbar, Footer, Section**
+**2  Home Page  /**
+**3  Core Studios Page  /studios**
+**4  Core Labs Page  /labs**
+**5  Work Page  /work**
+**6  Case Study Template  /work/[slug]**
+**7  Programme Page  /programme**
+**8  About Page  /about**
+**9  Contact Page  /contact  +  404**
+
+**PROMPT 0**
+**Design System + Project Scaffold**
+Run this first. Everything else inherits from it.
+This creates the entire foundation. Tailwind config, CSS variables, folder structure, TypeScript types, and all shared utilities. Do not build any page until this is done.
+
+**PASTE INTO CLAUDE CODE**
+You are building handelcores.com — the website for Handel Cores,
+a business systems and product development company based in Lagos, Nigeria.
+Stack: Next.js 14 App Router, TypeScript, Tailwind CSS, Payload CMS 3.
+Deploy target: Vercel.
+
+=== TASK: Scaffold the complete project foundation ===
+
+1. TAILWIND CONFIG — extend tailwind.config.ts:
+colors:
+navy:    { DEFAULT: '#0A2463' }
+blue:    { DEFAULT: '#1E6BF1', hover: '#1558CC' }
+lblue:   { DEFAULT: '#EEF4FF' }
+black:   { DEFAULT: '#0A0A0A' }
+body:    { DEFAULT: '#4B5563' }
+fontFamily:
+sans: ['Inter', 'sans-serif']
+mono: ['Geist Mono', 'monospace']
+fontSize:
+display: ['72px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '500' }]
+hero:    ['56px', { lineHeight: '1.1',  letterSpacing: '-0.02em', fontWeight: '500' }]
+h2:      ['40px', { lineHeight: '1.2',  letterSpacing: '-0.01em', fontWeight: '500' }]
+h3:      ['28px', { lineHeight: '1.3',  fontWeight: '500' }]
+large:   ['20px', { lineHeight: '1.7',  fontWeight: '400' }]
+
+2. GLOBAL CSS — app/globals.css:
+@import url Inter from Google Fonts (weights 400, 500)
+@import url Geist Mono from Google Fonts
+Base body: bg-white, text-body, font-sans, antialiased
+Remove all default margins on h1-h6
+Custom scrollbar: 4px, navy thumb, transparent track
+Selection: bg-lblue, text-navy
+
+3. FOLDER STRUCTURE — create these empty route files:
+app/
+page.tsx                    (Home)
+studios/page.tsx
+labs/page.tsx
+work/page.tsx
+work/[slug]/page.tsx
+programme/page.tsx
+about/page.tsx
+contact/page.tsx
+not-found.tsx
+components/
+layout/Navbar.tsx
+layout/Footer.tsx
+layout/Section.tsx
+layout/Container.tsx
+ui/Button.tsx
+ui/Badge.tsx
+ui/Eyebrow.tsx
+ui/ImageWithCaption.tsx
+sections/Hero.tsx
+sections/ProofBar.tsx
+lib/
+payload.ts
+utils.ts
+types/
+index.ts
+
+4. SHARED UTILITIES — lib/utils.ts:
+cn() — class merging with clsx + tailwind-merge
+formatDate(date) — returns DD/MM/YYYY
+
+5. CORE COMPONENTS — build these now:
+
+components/layout/Container.tsx:
+max-w-7xl mx-auto px-6 lg:px-8
+Accepts className prop
+
+components/layout/Section.tsx:
+Props: bg ('black' | 'white' | 'lblue' | 'navy'), py ('sm'|'md'|'lg'|'xl')
+py values: sm=py-12, md=py-20, lg=py-28, xl=py-36
+bg='black'  → bg-black text-white
+bg='white'  → bg-white text-black
+bg='lblue'  → bg-lblue text-black
+bg='navy'   → bg-navy text-white
+Wraps children in <Container>
+
+components/ui/Eyebrow.tsx:
+Props: text, light? (bool — white text for dark sections)
+Renders: text-[11px] font-medium uppercase tracking-[0.1em]
+Color: text-blue (default), text-blue (light — same, blue always pops)
+Margin bottom: mb-4
+
+components/ui/Button.tsx:
+Variants:
+primary: bg-blue text-white hover:bg-blue-hover
+navy:    bg-navy text-white hover:bg-navy/90
+outline: border border-white/30 text-white hover:border-white/60
+ghost:   text-blue hover:text-blue-hover underline-offset-4 hover:underline
+Sizes: sm (px-4 py-2 text-sm), md (px-6 py-3 text-base), lg (px-8 py-4 text-lg)
+All variants: rounded-lg font-medium transition-all duration-150
+Accepts href prop — renders as <a> if present, <button> otherwise
+
+components/ui/Badge.tsx:
+Props: text, variant ('blue'|'navy'|'lblue')
+blue:  bg-blue/10 text-blue border border-blue/20
+navy:  bg-navy/10 text-navy border border-navy/20
+lblue: bg-lblue text-navy border border-navy/10
+All: text-xs font-medium px-3 py-1 rounded-full
+
+components/ui/ImageWithCaption.tsx:
+Wraps next/image with:
+rounded-2xl overflow-hidden
+Optional caption: text-sm text-body mt-3
+Always uses object-cover
+Required: alt, src, width, height
+For full-bleed images: rounded-none, full-width
+
+6. INSTALL PACKAGES:
+npm install @payloadcms/next @payloadcms/richtext-lexical
+npm install clsx tailwind-merge
+npm install geist
+
+7. VERIFY:
+npm run dev
+App loads at localhost:3000 with no TypeScript errors.
+All component imports resolve correctly.
+
+
+**PROMPT 1**
+**Global Components — Navbar + Footer + Section patterns**
+Used on every page
+Build these before any page. Every page imports from here.
+
+**PASTE INTO CLAUDE CODE**
+Build the global layout components for handelcores.com.
+Files: components/layout/Navbar.tsx  and  components/layout/Footer.tsx
+
+=== NAVBAR ===
+File: components/layout/Navbar.tsx
+'use client' — needs scroll detection
+
+BEHAVIOUR:
+Default state: transparent background, white text
+On scroll past 60px: backdrop-blur-md bg-white/95 border-b
+border-gray-100, text switches to black
+Transition: all 300ms ease
+Always sticky top-0 z-50
+
+LAYOUT (h-16, px-6 lg:px-8, max-w-7xl mx-auto):
+Left: Logo
+'HANDEL CORES' in font-medium tracking-[0.08em]
+Scrolled state: text-navy
+Default state: text-white
+Links to /
+Center: Nav links (hidden below lg)
+Studios / Labs / Work / Programme / About
+font-size 14px, font-weight 400
+Default: text-white/80 hover:text-white
+Scrolled: text-gray-600 hover:text-black
+Active page: underline underline-offset-4
+Right: CTA Button
+'Start a Project' → /contact
+Default: bg-blue text-white
+Scrolled: bg-navy text-white
+Size: sm
+Mobile: hamburger icon (Menu from lucide-react)
+Opens full-screen drawer from top
+Drawer: bg-black, all links stacked, large font
+Close button top right
+
+=== FOOTER ===
+File: components/layout/Footer.tsx
+
+OUTER: bg-navy text-white py-20
+
+TOP ROW (grid-cols-1 lg:grid-cols-4 gap-12):
+Col 1 (span 1):
+'HANDEL CORES' — font-medium tracking-[0.08em] text-white
+Tagline: 'Your operations, properly built.'
+text-sm text-white/50 mt-2
+Social icons below (mt-6): LinkedIn, Twitter/X, Instagram
+Each: 20x20px icon, text-white/40 hover:text-white
+Use lucide-react icons
+Col 2: Studios
+Label: 'STUDIOS' — text-xs uppercase tracking-widest text-white/40
+Links: What we build / How we work / Start a project
+Col 3: Labs
+Label: 'LABS'
+Links: Our process / Our products / Core Labs Programme
+Col 4: Company
+Label: 'COMPANY'
+Links: Work / About / Contact
+All footer links: text-sm text-white/60 hover:text-white
+Each link: block py-1 transition-colors
+
+DIVIDER: border-t border-white/10 mt-16 pt-8
+
+BOTTOM ROW (flex justify-between items-center):
+Left: '© 2026 Handel Cores. All rights reserved.'
+text-xs text-white/30
+Right: Privacy Policy · Terms
+text-xs text-white/30 hover:text-white/60
+
+=== SECTION PATTERNS ===
+Document these reusable section patterns for use in all pages:
+
+PROOF BAR pattern:
+bg-lblue py-4 border-y border-navy/10
+Flex row, overflow-x-auto, gap-8, px-6
+Items separated by border-r border-navy/20
+Each item: text-sm text-navy font-medium px-8
+Items: '4 live products' / 'AI-native team'
+/ 'Ships fast' / 'Lagos and beyond'
+
+DIVIDER RULE pattern:
+<div className='border-t border-gray-100' />
+Used between sections on white background pages
+
+SECTION TRANSITION pattern:
+When going from black section to white:
+No fade, hard cut — this creates the visual punch
+When going from white to black:
+Hard cut — same reason
+The contrast IS the design. Do not soften it.
+
+
+**PROMPT 2**
+**Home Page**
+/  —  app/page.tsx
+The most important page. Every section must earn its place. No filler.
+
+**IMAGE DIRECTION — HOME PAGE**
+**[IMAGE: Hero background]  A Lagos business owner at their desk late at night, surrounded by visible chaos — multiple WhatsApp windows open on their screen, papers stacked, looking stressed but focused. Warm office light. Real and honest. Not staged. Aspect 16:9, full bleed behind dark overlay.**
+**[IMAGE: Problem section]  Split image: LEFT — a phone screen showing a WhatsApp business group with 300+ unread messages and manual booking confirmations. RIGHT — a clean dashboard screen showing organised bookings. No words needed. The contrast says everything.**
+**[IMAGE: Work section]  Three project cover images from the CMS. These will be real screenshots or mockups of Spacelogg, SpaceOS, and CoreDeed. Use navy placeholder with project name until real images are ready.**
+**[IMAGE: Why it works section]  A candid shot of the Handel Cores team working — laptop screens visible, real work happening, Lagos context. Not posed. If no team photo yet: use a close-up of hands on a keyboard with code visible on screen.**
+
+**PASTE INTO CLAUDE CODE**
+Build the Home page for handelcores.com.
+File: app/page.tsx — Next.js Server Component.
+Import all components from the design system built in Prompts 0 and 1.
+
+=== SECTION 1: HERO (bg-black) ===
+
+Full viewport height (min-h-screen). Relative positioning.
+
+BACKGROUND IMAGE:
+next/image fill object-cover
+Overlay: absolute inset-0 bg-black/55
+Image: Lagos business owner at desk, real and honest
+alt: 'A business owner managing operations in Lagos'
+
+CONTENT (relative z-10, flex flex-col justify-end pb-20 lg:pb-28):
+Container mx-auto px-6 lg:px-8
+
+Top rule: div className='w-12 h-px bg-blue mb-8'
+
+Eyebrow: 'Handel Cores'
+text-[11px] font-medium uppercase tracking-[0.1em] text-blue mb-4
+
+Headline (max-w-4xl):
+'You've outgrown WhatsApp and spreadsheets.'
+text-[52px] lg:text-[72px] font-medium tracking-[-0.02em]
+text-white leading-[1.05]
+
+Subheadline (max-w-xl mt-6):
+'We build what comes next.'
+text-[22px] text-white/60 font-normal
+
+Button row (mt-10 flex gap-4 flex-wrap):
+<Button variant='primary' size='lg' href='/contact'>Start a Project</Button>
+<Button variant='outline' size='lg' href='/work'>See Our Work</Button>
+
+Bottom: Proof bar — flex row of 4 items
+mt-20 pt-8 border-t border-white/10
+'4 live products' / 'AI-native team' / 'Ships fast' / 'Lagos and beyond'
+Each: text-sm text-white/40 pr-8 border-r border-white/10 last:border-0
+
+=== SECTION 2: PROBLEM (bg-white) ===
+
+Section py-28.
+
+Two columns on desktop (grid-cols-2 gap-20), stacked on mobile.
+
+LEFT COLUMN:
+Eyebrow: 'The Problem'
+Headline (text-h2 max-w-sm):
+'Your team is busy.'
+'Your business is still slow.'
+Body (mt-6 text-large text-body max-w-sm):
+'That gap has a name. It's a systems problem.'
+Body paragraph (mt-4 text-base text-body):
+'When the business was small, informal tools worked.
+WhatsApp held the bookings. Excel tracked the money.
+Then you grew. And those same tools became the ceiling.'
+Body paragraph (mt-4 text-base text-body font-medium text-black):
+'That's what we solve.'
+
+RIGHT COLUMN:
+The split image described in image direction above.
+next/image, rounded-2xl, aspect-[4/3], object-cover
+Caption below: 'The difference between a business that
+runs on group chats and one that runs on software.'
+text-sm text-body mt-3
+
+=== SECTION 3: TWO WAYS WE WORK (bg-lblue) ===
+
+Section py-28.
+
+Eyebrow: 'How We Work'
+Headline (text-h2 text-center max-w-2xl mx-auto):
+'Two ways. One outcome.'
+Subtext (text-center text-large text-body mt-4 max-w-xl mx-auto):
+'Your operation runs properly.'
+
+TWO CARDS (grid-cols-1 lg:grid-cols-2 gap-8 mt-16):
+Each card: bg-white rounded-2xl p-10 border border-navy/5
+
+Card 1 — Core Studios:
+Top: div className='w-8 h-px bg-blue mb-8'
+Label: 'Core Studios' — text-xs uppercase tracking-widest text-blue font-medium
+Headline: 'For businesses that need better systems.'
+text-h3 text-black mt-2
+Body (mt-4 text-base text-body):
+'Your bookings, payments, operations, and dashboards
+built as software that works the way your business
+actually works. Not a template. Yours.'
+CTA link (mt-8):
+'Start a project with Core Studios →'
+text-blue text-sm font-medium hover:text-blue-hover
+
+Card 2 — Core Labs:
+Same structure, swap copy:
+Label: 'Core Labs'
+Headline: 'For founders who need a product built.'
+Body: 'You have an idea. We take it from that stage
+to a live, working product.'
+CTA: 'Explore Core Labs →'
+
+=== SECTION 4: SELECTED WORK (bg-white) ===
+
+Section py-28.
+
+Header row (flex justify-between items-end mb-16):
+Left:
+Eyebrow: 'Selected Work'
+Headline: 'Not promises. Proof.'  text-h2
+Right: 'See all work →' — ghost button → /work
+
+PROJECT GRID (grid-cols-1 lg:grid-cols-3 gap-6):
+Fetch 3 featured projects from Payload CMS.
+Each project card:
+Outer: group relative rounded-2xl overflow-hidden cursor-pointer
+Links to /work/[slug]
+Image area (aspect-[4/3] relative):
+next/image fill object-cover
+Overlay: bg-black/20 group-hover:bg-black/10 transition-all duration-300
+If no image: bg-navy
+Content (absolute bottom-0 left-0 right-0 p-6
+bg-gradient-to-t from-black/80 to-transparent):
+Badge: arm tag (Core Studios / Core Labs)
+Project name: text-white font-medium text-lg mt-2
+One-line description: text-white/60 text-sm mt-1
+Hover: card scales 1.01, transition-transform duration-300
+
+=== SECTION 5: WHY IT WORKS (bg-black) ===
+
+Section py-28.
+
+Two columns (grid-cols-1 lg:grid-cols-2 gap-20 items-center).
+
+LEFT COLUMN:
+div className='w-12 h-px bg-blue mb-8'
+Eyebrow: 'Why It Works' — text-blue
+Headline (text-h2 text-white max-w-md):
+'Most software is built for someone else's business.'
+Body (mt-6 text-base text-white/50 max-w-md):
+'Off-the-shelf tools are designed for the average business
+in the average market. If your business is in Nigeria,
+if your customers pay by bank transfer, if your team
+runs on WhatsApp — the template doesn't fit.'
+Body (mt-4 text-base text-white/50 max-w-md):
+'We build software that fits. Because we start with how
+your business actually works.'
+Body (mt-4 text-base text-white font-medium max-w-md):
+'We use AI to build it faster than any traditional agency.
+Because your market window doesn't wait.'
+
+RIGHT COLUMN:
+Team/work image described in image direction.
+rounded-2xl overflow-hidden aspect-[4/3] next/image object-cover
+Overlay: none — let the image breathe against the dark bg
+
+=== SECTION 6: FINAL CTA (bg-black continued) ===
+
+Border-top border-white/10 pt-20 mt-20.
+
+Centered, max-w-2xl mx-auto text-center.
+
+Headline (text-h2 text-white):
+'Your operations problem has a solution.'
+Subtext (text-large text-white/50 mt-4):
+'It starts with a 30-minute conversation.'
+Button row (mt-10 flex gap-4 justify-center):
+<Button variant='primary' size='lg' href='/contact'>
+Let's talk about your business
+</Button>
+Footnote (mt-4 text-sm text-white/30):
+'We respond to every enquiry within 24 hours.'
+
+
+**PROMPT 3**
+**Core Studios Page**
+/studios  —  app/studios/page.tsx
+Conversion page. Every section moves toward the intake form at the bottom.
+
+**IMAGE DIRECTION — STUDIOS PAGE**
+**[IMAGE: Hero]  Close-up of a business operations environment in Lagos — invoices, a phone showing WhatsApp messages, someone's hand writing in a notebook. Real texture. Not a tech stock photo. The chaos before the fix.**
+**[IMAGE: What we build section]  Six small contextual images, one per service. 01 Booking system: a crowded appointment book vs a clean calendar app. 02 Payments: printed bank statements stacked up. 03 Operations: a team in a meeting room around a whiteboard. 04 Portal: someone on their phone checking an order. 05 Website: a phone showing a clean business website. 06 Dashboard: a screen with clean charts. All real, all Nigerian context.**
+**[IMAGE: How we work section]  A process-style image — a whiteboard with process diagrams on it, someone presenting to a small team. Authentic, working environment.**
+
+**PASTE INTO CLAUDE CODE**
+Build the Core Studios page for handelcores.com.
+File: app/studios/page.tsx — Server Component.
+
+=== SECTION 1: HERO (bg-black) ===
+
+min-h-[70vh] flex flex-col justify-end pb-20.
+
+Background image (full bleed, overlay bg-black/60):
+Lagos business chaos image described above.
+alt: 'Business operations in Lagos'
+
+CONTENT (relative z-10):
+Top rule: w-12 h-px bg-blue mb-8
+Eyebrow: 'Core Studios'
+Headline: 'Your operation is running on chaos.'
+text-hero text-white max-w-3xl
+Subheadline (mt-4 text-[22px] text-white/60 max-w-xl):
+'We fix that.'
+CTA (mt-10):
+<Button variant='primary' size='lg'>Tell us what's broken</Button>
+href='#intake' (scrolls to intake form)
+
+=== SECTION 2: THE SITUATION (bg-white) ===
+
+Section py-28 max-w-3xl mx-auto.
+
+Eyebrow: 'The Situation'
+Headline (text-h2): 'You know exactly what we're describing.'
+
+Five statement lines (mt-10 space-y-6):
+Each: flex items-start gap-4
+Dot: w-1.5 h-1.5 rounded-full bg-blue mt-2.5 flex-shrink-0
+Text: text-large text-body
+
+Statements:
+'The booking that came through Instagram DMs and never got confirmed.'
+'The payment someone said they made that you can't find.'
+'The new staff member who took three weeks to understand the
+system because the system lives inside your head.'
+'The customer who called to ask why their order is late and you
+had to ask three people before you could answer.'
+'The report your accountant needs by Monday that takes a full
+day to compile manually.'
+
+Closing statement (mt-10 text-h3 text-black):
+'None of this is a people problem. The tools are the problem.'
+
+=== SECTION 3: WHAT WE BUILD (bg-lblue) ===
+
+Section py-28.
+
+Eyebrow: 'What We Build'
+Headline (text-h2 max-w-2xl): 'Six things we build for businesses like yours.'
+
+SIX SERVICE CARDS (grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16):
+Each card: bg-white rounded-2xl p-8 border border-navy/5
+
+Card structure:
+Number: '01' — text-xs font-medium text-blue tracking-widest mb-4
+Image: next/image rounded-xl aspect-[3/2] object-cover mb-6
+Title: text-[18px] font-medium text-black
+Body (mt-3 text-sm text-body leading-relaxed):
+2-sentence description
+
+Service content:
+01 Booking and Reservation Systems
+'Customers book, pay, and get confirmed automatically.
+No DMs. No phone calls. No double bookings.'
+02 Payment and Collections Systems
+'Every payment tracked. Every receipt generated automatically.
+Your accountant opens one screen instead of three spreadsheets.'
+03 Operations and Workflow Systems
+'The internal system your team uses to run the business.
+Assign tasks. Track progress. See what's happening.'
+04 Customer and Member Portals
+'Your customers log in and see their orders, bookings,
+and payments without calling you.'
+05 Websites and Platforms
+'Not a brochure. A platform. Takes bookings, processes
+payments, works on every device.'
+06 Dashboards and Reporting
+'One screen showing what's happening in your business
+right now. Built for your metrics.'
+
+=== SECTION 4: HOW WE WORK (bg-white) ===
+
+Section py-28.
+
+Two columns (grid-cols-1 lg:grid-cols-2 gap-20).
+
+LEFT — process steps:
+Eyebrow: 'How We Work'
+Headline (text-h2): 'Six steps. No surprises.'
+Steps list (mt-10 space-y-8):
+Each step:
+Number: '01' text-xs text-blue tracking-widest font-medium
+Title: text-[17px] font-medium text-black mt-1
+Body: text-sm text-body mt-2 max-w-sm
+
+Steps:
+01 Discovery — 'We understand your business before we touch software.'
+02 Mapping — 'We map how your business works. Where technology should replace manual effort.'
+03 Design — 'You see every screen and flow before a line of code is written.'
+04 Build — 'We build fast. Production-quality in timelines traditional agencies can't match.'
+05 Test — 'We test under real conditions. We find the problems before your customers do.'
+06 Launch and Stay — 'We deploy and we stay through the first iteration cycle.'
+
+RIGHT — image:
+Process/whiteboard image described above.
+rounded-2xl aspect-[4/3] object-cover sticky top-28
+
+=== SECTION 5: INTAKE FORM (bg-black) id='intake' ===
+
+Section py-28.
+
+Two columns (grid-cols-1 lg:grid-cols-2 gap-20 items-start).
+
+LEFT — context:
+Eyebrow: 'Start a Project'
+Headline (text-h2 text-white): 'Tell us what's broken.'
+Body (mt-4 text-large text-white/50):
+'We'll tell you honestly whether we can fix it
+and what that looks like.'
+Three trust signals (mt-10 space-y-4):
+Each: flex items-center gap-3
+Check icon (lucide CheckCircle2, 16px, text-blue)
+Text: text-sm text-white/60
+Signals:
+'Response within 24 hours'
+'Honest fit assessment'
+'No obligation — just a conversation'
+
+RIGHT — form:
+Form fields (space-y-4):
+Name (text input, full width)
+Company (text input)
+What's the problem? (textarea, 5 rows)
+How urgent? (select: ASAP / Within 3 months / Planning ahead)
+Budget range (select: Under ₦1M / ₦1M–5M / ₦5M–20M / ₦20M+)
+How did you find us? (text input)
+All inputs:
+bg-white/5 border border-white/10 rounded-lg px-4 py-3
+text-white placeholder-white/30 text-sm
+focus:outline-none focus:border-blue
+w-full transition-colors
+Labels: text-xs text-white/50 uppercase tracking-wider mb-1
+Submit: <Button variant='primary' size='lg' className='w-full mt-6'>
+Send it over
+</Button>
+Footnote: text-xs text-white/30 text-center mt-3
+'We read every submission. If we're not the right fit,
+we'll say so and point you somewhere that is.'
+
+Form action: POST to /api/contact (create this API route)
+Sends form data via Resend to mrcadeleye@gmail.com
+Success state: replaces form with confirmation message
+Error state: shows inline error toast
+
+
+**PROMPT 4**
+**Core Labs Page**
+/labs  —  app/labs/page.tsx
+Attracts founders. More editorial in feel than Studios. Products section is CMS-managed.
+
+**IMAGE DIRECTION — LABS PAGE**
+**[IMAGE: Hero]  A founder at a whiteboard, mid-thinking. Marker in hand. Ideas half-drawn. Real working environment, not staged. Could be a Lagos co-working space. The moment before an idea becomes a plan.**
+**[IMAGE: Problem section]  A graveyard of abandoned products — a stack of business cards for companies that no longer exist, a laptop with a 'domain expired' browser screen, a printed product spec with red corrections everywhere. The failure mode we prevent.**
+**[IMAGE: Products section]  CMS-managed. Real screenshots of Spacelogg, SpaceOS, Finbuk, Radar on device mockups. Navy placeholder with product name until real images available.**
+
+**PASTE INTO CLAUDE CODE**
+Build the Core Labs page for handelcores.com.
+File: app/labs/page.tsx — Server Component.
+Products section fetches from Payload CMS.
+
+=== SECTION 1: HERO (bg-black) ===
+
+min-h-[70vh] flex flex-col justify-end pb-20.
+Background: founder at whiteboard image. Overlay bg-black/50.
+
+Eyebrow: 'Core Labs'
+Headline: 'You have an idea.'  text-hero text-white
+Subheadline: 'We build it properly.'  text-[28px] text-white/60 mt-2
+Body (mt-6 text-base text-white/50 max-w-xl):
+'From the first question about whether the idea is viable
+to the moment real users are depending on it.'
+
+=== SECTION 2: THE PROBLEM (bg-white) ===
+
+Section py-28.
+Two columns (grid-cols-1 lg:grid-cols-2 gap-20 items-center).
+
+LEFT — image: abandoned products image. rounded-2xl aspect-[4/3].
+
+RIGHT — text:
+Eyebrow: 'Why Most Builds Fail'
+Headline (text-h2): 'Most products fail before the first line of code.'
+Body (mt-6 space-y-4 text-base text-body):
+'Not because the developer was bad.
+Because the wrong thing got built.'
+'The idea made sense in a document. But nobody tested
+whether real users would pay for it. Six months later,
+a working product sits in front of a market that
+doesn't want it.'
+Closing (mt-6 text-base text-black font-medium):
+'Building fast is only valuable if you're building
+the right thing.'
+
+=== SECTION 3: HOW WE WORK (bg-lblue) ===
+
+Section py-28.
+
+Eyebrow: 'How Core Labs Works'
+Headline (text-h2 max-w-2xl): 'We don't start with code.'
+Subheadline (text-large text-body mt-2): 'We start with questions.'
+
+SIX PROCESS STEPS (mt-16):
+Alternating layout — step left image right, then image left step right.
+On mobile: stacked single column.
+
+Each step pair (grid-cols-1 lg:grid-cols-2 gap-16 py-16 border-t
+border-navy/10 items-center):
+Number: text-[80px] font-medium text-navy/10 leading-none
+Title: text-h3 text-black mt-2
+Body: text-base text-body mt-4 max-w-md
+
+Steps and body copy:
+01 Product Research and Validation
+'Before we design or build anything, we ask the
+uncomfortable questions. Is this problem real?
+Do people have it badly enough to pay for a solution?'
+02 Product Strategy and Planning
+'We define what gets built, in what order, and why.
+What does the first version need to prove?'
+03 UI/UX Design and Prototyping
+'Every screen, every flow, every state — designed
+before development begins. Expensive mistakes caught cheaply.'
+04 Software Development
+'Production-quality, well-documented, scalable from
+the start. AI tools let us ship faster without
+cutting architectural corners.'
+05 Testing and Iteration
+'Real users. Real conditions. The product that goes
+live is the product that works.'
+06 Product Management and Scaling
+'After launch is where most teams struggle.
+We manage that — keeping the product growing
+in the right direction.'
+
+=== SECTION 4: OUR PRODUCTS (bg-white) ===
+
+Section py-28.
+
+Eyebrow: 'Our Products'
+Headline (text-h2): 'We build for markets too.'
+Body (mt-4 text-large text-body max-w-2xl):
+'The Handel Cores product portfolio.
+Products we identified, validated, and built
+because the gap was too obvious to ignore.'
+
+PRODUCTS GRID (mt-16):
+Fetch all products from Payload CMS collection 'products'.
+grid-cols-1 lg:grid-cols-2 gap-8
+
+Each product card (group relative rounded-2xl overflow-hidden
+border border-navy/5 hover:border-navy/20 transition-colors):
+Image area (aspect-[16/9] relative bg-navy):
+next/image fill object-cover (CMS-sourced)
+If no image: bg-navy with product name centered in white
+Status badge (absolute top-4 right-4):
+'Live' → Badge variant='blue'
+'Building' → Badge variant='lblue'
+Content (p-8):
+Product name: text-h3 text-black
+One-liner: text-base text-body mt-2
+'Case study →' link if slug exists: text-blue text-sm font-medium mt-4
+
+=== SECTION 5: WHO WE BUILD FOR (bg-black) ===
+
+Section py-20.
+
+Two columns (grid-cols-1 lg:grid-cols-2 gap-16 items-center).
+
+LEFT — headline and list:
+Eyebrow: 'Who This Is For'
+Headline (text-h2 text-white): 'This might be you.'
+List (mt-10 space-y-5):
+Each item: flex gap-4
+Dash: text-blue text-lg flex-shrink-0
+Text: text-base text-white/60
+Items:
+'Founders with a validated idea who need a technical partner'
+'Organisations that want to launch a digital product'
+'Businesses with an internal tool that needs to be properly built'
+'Entrepreneurs who want to move from document to live product'
+CTA (mt-10):
+<Button variant='primary' href='/contact'>Start the conversation</Button>
+
+RIGHT — stat block:
+Three numbers:
+'4' — large text-[80px] font-medium text-white/10
+Below: 'live products in the portfolio'
+text-sm text-white/40
+Repeat for: '6' stages / '1' team
+Layout: space-y-8, each number+label stacked
+
+
+**PROMPT 5**
+**Work Page + Case Study Template**
+/work  and  /work/[slug]
+Both pages in one prompt. Work page is fully CMS-managed. Case study template handles all projects.
+
+**IMAGE DIRECTION — WORK PAGE**
+**[IMAGE: Hero]  Overhead shot of a work desk with a laptop showing a dashboard, a notepad with sketches, and a phone. Clean, intentional, professional. No people needed — the work itself is the subject.**
+**[IMAGE: Case study headers]  Each case study has its own hero image. Must be a real screenshot or product mockup on a device frame, or a real photo of the product in use. For Spacelogg: someone on their phone booking a workspace in a Lagos cafe. For CoreDeed: a developer reviewing a buyer portal on a laptop at a construction site.**
+
+**PASTE INTO CLAUDE CODE**
+Build the Work page and Case Study template for handelcores.com.
+
+=== PART A: WORK PAGE (/work) ===
+File: app/work/page.tsx — Server Component.
+Fetches all projects from Payload CMS collection 'projects'.
+
+HERO (bg-black, py-28):
+Background: work desk image described above. Overlay bg-black/60.
+Eyebrow: 'Our Work'
+Headline: 'The work.'  text-hero text-white
+Body (mt-4 text-large text-white/50 max-w-xl):
+'Every project started with a real problem.
+Every one ends with a system that runs.'
+
+FILTER BAR (bg-white border-b border-gray-100 sticky top-16 z-40 py-4):
+Flex row, overflow-x-auto, gap-2, px-6 lg:px-8
+Filter pills: All / Core Studios / Core Labs
+Active pill: bg-navy text-white rounded-full px-4 py-1.5 text-sm
+Inactive: bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-full
+px-4 py-1.5 text-sm cursor-pointer
+Client component — filters project grid on click
+
+PROJECT GRID (bg-white py-16 px-6 lg:px-8):
+grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto
+Filtered by selected arm
+
+Project card:
+group rounded-2xl overflow-hidden border border-gray-100
+hover:border-navy/20 hover:shadow-lg transition-all duration-300
+cursor-pointer — Link to /work/[slug]
+Image (aspect-[16/9] relative):
+next/image fill object-cover
+group-hover:scale-105 transition-transform duration-500
+Overlay: bg-black/0 group-hover:bg-black/10 transition-all
+If no image: bg-navy flex items-center justify-center
+Project name in white text-xl font-medium
+Content (p-6 bg-white):
+Top row: Badge (arm) + Status dot
+Status dot: w-2 h-2 rounded-full
+Live: bg-green-400
+Building: bg-blue animate-pulse
+Name: text-[18px] font-medium text-black mt-3
+Description: text-sm text-body mt-2 line-clamp-2
+Tech tags (mt-4 flex flex-wrap gap-2):
+Each tag: text-xs bg-lblue text-navy px-2 py-0.5 rounded
+
+=== PART B: CASE STUDY TEMPLATE (/work/[slug]) ===
+File: app/work/[slug]/page.tsx — Server Component.
+Fetches single project from Payload CMS by slug.
+generateStaticParams() for all project slugs.
+generateMetadata() using project name and description.
+
+HERO (bg-black, min-h-[60vh]):
+Background: project hero image from CMS. Overlay bg-black/55.
+Breadcrumb (text-sm text-white/40 mb-8):
+'Work' → '/' → project.name
+Badge: arm tag
+Headline: project.name  text-hero text-white
+Subheadline: project.tagline  text-[22px] text-white/60 mt-3
+Meta row (mt-8 flex gap-8 flex-wrap):
+Each: label (text-xs text-white/40 uppercase tracking-wider) + value (text-sm text-white)
+Items: Arm / Status / Year / Stack (comma-separated tags)
+
+CONTENT AREA (bg-white):
+Max-w-3xl mx-auto px-6 lg:px-8
+All case study sections use this width for reading comfort.
+
+SECTION STRUCTURE (each section):
+border-t border-gray-100 py-16
+Eyebrow (text-[11px] uppercase tracking-widest text-blue font-medium mb-4)
+Headline (text-h3 text-black mb-6)
+Body: Payload rich text rendered via @payloadcms/richtext-lexical
+Images if present: full width, rounded-2xl, caption below
+
+SECTIONS IN ORDER:
+1. The Problem       eyebrow: 'The Problem'
+2. The Constraints   eyebrow: 'What We Were Working With'
+Render as bullet list if array
+3. Our Approach      eyebrow: 'How We Approached It'
+4. What We Built     eyebrow: 'What We Built'
+Sub-features as bold label + body pairs
+5. Screenshot gallery (if images[])
+grid-cols-2 gap-4, each rounded-xl
+6. The Hard Parts    eyebrow: 'What Was Genuinely Difficult'
+7. The Outcome       eyebrow: 'Where It Stands'
+Render outcome metrics if present:
+grid-cols-3 gap-6 bg-lblue rounded-2xl p-8 mb-8
+Each metric: number large navy + label small body
+
+NEXT CASE STUDY (bg-black py-20):
+'Next' eyebrow
+Next project name text-h2 text-white
+One-liner text-large text-white/50
+'Read it →' Button variant='outline'
+Background: next project's hero image, overlay bg-black/70
+
+CTA STRIP (bg-navy py-16 text-center):
+'Want a system like this for your business?'  text-h3 text-white
+'Start with a conversation.'  text-base text-white/50 mt-2
+<Button variant='primary' href='/contact' className='mt-8'>
+Start a Project
+</Button>
+
+
+**PROMPT 6**
+**Programme Page**
+/programme  —  app/programme/page.tsx
+Attracts interns. Open roles are CMS-managed. Application form at bottom.
+
+**IMAGE DIRECTION — PROGRAMME PAGE**
+**[IMAGE: Hero]  Young professionals working in a co-working space in Lagos or Yaba. Laptops open. Collaborative energy. Real people doing real work. Not posed. This is who we're recruiting.**
+**[IMAGE: Products section]  Same product images from Labs page CMS. Each product card shows what interns actually do on it.**
+**[IMAGE: What you get section]  A candid moment of learning — someone presenting at a screen to a small group, or two people reviewing work together on a laptop. Mentorship made visual.**
+
+**PASTE INTO CLAUDE CODE**
+Build the Core Labs Internship Programme page.
+File: app/programme/page.tsx — Server Component.
+Open roles fetched from Payload CMS collection 'roles'.
+
+HERO (bg-black, min-h-[70vh]):
+Background: Lagos co-working energy image. Overlay bg-black/55.
+Eyebrow: 'Core Labs Internship Programme'
+Headline: 'Stop learning about building.'  text-hero text-white
+Subheadline: 'Start building.'  text-[36px] text-white/50 mt-2
+Body (mt-6 text-base text-white/50 max-w-xl):
+'Placed on live products with real users and real consequences.
+You don't shadow someone else's work. You own a piece of ours.'
+CTA (mt-10):
+<Button variant='primary' size='lg' href='#apply'>
+Apply for the current cohort
+</Button>
+
+WHAT MAKES THIS DIFFERENT (bg-white py-28):
+max-w-3xl mx-auto
+Eyebrow: 'What Makes This Different'
+Headline (text-h2): 'Most internships give you tasks.'
+Subheadline (text-h2 text-body font-normal): 'This one gives you outcomes.'
+Body (mt-8 space-y-4 text-large text-body):
+'When you join a Core Labs cohort, you are assigned to a live
+product with a defined scope and a defined outcome you are
+responsible for delivering. Not contributing to. Responsible for.'
+'Your name is attached to real results on a real product.
+That's what goes on your CV.'
+
+PRODUCTS (bg-lblue py-28):
+Eyebrow: 'The Products'
+Headline (text-h2): 'What you'll actually work on.'
+grid-cols-1 md:grid-cols-2 gap-8 mt-16
+Fetch from Payload CMS — same products collection.
+Each product card (bg-white rounded-2xl p-8 border border-navy/5):
+Status badge + product name (text-h3)
+What interns do here: (bold label + bullet list)
+What you'll learn: (bold label + bullet list)
+CMS fields: intern_role_description[], intern_learnings[]
+
+WHAT YOU GET (bg-white py-28):
+Eyebrow: 'What You Get'
+Headline (text-h2): 'Not experience. Results.'
+Two columns (grid-cols-1 lg:grid-cols-2 gap-20 mt-16 items-start):
+LEFT — four benefit blocks (space-y-10):
+Each block:
+Title: text-[17px] font-medium text-black
+Body: text-base text-body mt-2
+Blocks: Results / AI Fluency / Direct Access / A Path
+RIGHT — image: mentorship moment described above.
+rounded-2xl aspect-[4/3] object-cover sticky top-28
+
+WHO WE WANT (bg-black py-20):
+max-w-2xl mx-auto text-center
+Eyebrow: 'Who We Want'
+Headline (text-h2 text-white):
+'You are self-directed.'
+Body (mt-6 text-large text-white/50):
+'You've already started using AI tools because you worked
+out they make you better. You don't need a degree.
+You need to take ownership of outcomes.'
+Closing (mt-6 text-base text-white font-medium):
+'If that's genuinely you, apply.'
+
+STRUCTURE (bg-lblue py-16):
+Five stat items in a row (grid-cols-2 lg:grid-cols-5 gap-6):
+Duration: 3 months / Format: On-site or hybrid
+Cohort size: Small / Stipend: Listed per role
+Evaluation: End of cohort
+Each item: label (text-xs uppercase text-body) + value (text-base font-medium text-navy)
+
+OPEN ROLES (bg-white py-20):
+Eyebrow: 'Current Openings'
+Headline (text-h2): 'Current cohort openings.'
+Fetches 'roles' collection from Payload CMS.
+Each role: flex justify-between items-center py-6 border-b border-gray-100
+Left: role title (text-[17px] font-medium) + product (text-sm text-body mt-1)
+Right: stipend (text-sm text-navy font-medium) + Apply button (Button variant='outline' size='sm')
+Apply button: scrolls to #apply form, pre-fills role field
+Empty state: 'No roles open right now. Check back soon or send a speculative application.'
+
+APPLICATION FORM (bg-black py-28) id='apply':
+max-w-2xl mx-auto
+Eyebrow: 'Apply'
+Headline (text-h2 text-white): 'Apply.'
+Body (text-base text-white/50 mt-4): 'We read every application. We respond to every one.'
+Form fields (space-y-4 mt-10):
+Full name / Email / Role applying for (select from CMS roles)
+Why this programme — not why you want an internship (textarea 5 rows)
+Portfolio / LinkedIn / GitHub
+AI tools you use and how (textarea 3 rows)
+Same input styling as Studios intake form.
+Submit: <Button variant='primary' size='lg' className='w-full mt-6'>
+Send your application
+</Button>
+
+
+**PROMPT 7**
+**About Page**
+/about  —  app/about/page.tsx
+Team profiles are CMS-managed under 'Humans of the Cores'. Mercy's profile is hardcoded as Principal Consultant.
+
+**IMAGE DIRECTION — ABOUT PAGE**
+**[IMAGE: Hero]  The Handel Cores office or workspace — real, lived-in, working. Screens with actual work on them. A real environment. If no dedicated office yet: use a wide shot of the team working together. The goal is to show real people doing real work.**
+**[IMAGE: Humans of the Cores]  Each team member has a square 1:1 photo. Natural light. Real expression. Not corporate headshots. Each person should look like themselves, not like a stock photo of a professional.**
+**[IMAGE: Values section]  No image needed here. Let the type and white space do the work. If an image is added later, make it abstract — a close-up texture, a detail of the workspace, hands on a keyboard. Not a person.**
+
+**PASTE INTO CLAUDE CODE**
+Build the About page for handelcores.com.
+File: app/about/page.tsx — Server Component.
+Team profiles fetched from Payload CMS collection 'team'.
+
+HERO (bg-black min-h-[70vh]):
+Background: real workspace image. Overlay bg-black/50.
+No eyebrow.
+Headline (text-hero text-white max-w-4xl):
+'We build software that runs businesses.'
+Rule below headline: w-12 h-px bg-blue mt-8
+
+WHY WE EXIST (bg-white py-28):
+Two columns (grid-cols-1 lg:grid-cols-2 gap-20).
+LEFT:
+Eyebrow: 'Why We Exist'
+Headline (text-h2 max-w-sm):
+'Most businesses are held back by systems that were
+never built for them.'
+RIGHT (space-y-5 text-base text-body):
+'They borrowed tools from companies in different industries.
+They configured software designed for markets that work
+nothing like theirs.'
+'The result is a business that works harder than it should.
+Teams doing manually what software should be doing.
+Founders in the middle of everything because the systems
+can't run without them.'
+'Handel Cores builds the software that fixes that.
+Purpose-built. Properly engineered.
+Designed for the actual market.'
+
+THE NAME (bg-lblue py-20):
+max-w-3xl mx-auto text-center
+Eyebrow: 'The Name'
+Pull quote (text-[28px] font-medium text-navy leading-relaxed
+max-w-2xl mx-auto mt-6):
+'George Frideric Handel composed the Messiah in
+twenty-four days.'
+Body (text-base text-body mt-6 max-w-xl mx-auto):
+'Speed and craft are not opposites. In the right hands,
+the constraint of one sharpens the other.
+That is the standard we build toward.'
+
+TWO ARMS (bg-white py-28):
+Eyebrow: 'How We're Built'
+Headline (text-h2): 'Two arms. One standard.'
+Three blocks (grid-cols-1 lg:grid-cols-3 gap-8 mt-16):
+Each block (border-t-2 border-navy pt-8):
+First block: border-blue
+Title: text-[17px] font-medium text-black
+Body: text-base text-body mt-3
+Blocks:
+Core Studios — 'The execution arm. Existing businesses come
+when their operations have outgrown informal tools.'
+Core Labs — 'The product arm. Founders and organisations come
+when they need a digital product built properly.'
+Core Labs Programme — 'The talent arm. Structured cohorts on
+live products. Practitioners who know how to build because
+they've already done it.'
+
+HUMANS OF THE CORES (bg-black py-28):
+Eyebrow: 'Humans of the Cores'  text-blue
+Headline (text-h2 text-white): 'The people who do the work.'
+Body (mt-4 text-base text-white/50 max-w-xl):
+'Handel Cores is built on the belief that the quality of the
+team is the quality of everything that comes out of it.'
+
+PRINCIPAL CONSULTANT (hardcoded, mt-16):
+Two columns (grid-cols-1 lg:grid-cols-3 gap-12 items-start
+pb-16 border-b border-white/10):
+Col 1 (photo):
+Square image, rounded-2xl, aspect-square object-cover
+Name below: text-base font-medium text-white
+Role: text-sm text-blue
+Col 2-3 (bio):
+'Mercy Adeleye'  text-h3 text-white
+'Principal Consultant, Handel Cores'  text-blue text-sm mb-6
+Body (text-base text-white/50):
+'Mercy leads Handel Cores with a focus on what actually
+matters — solving the right problem, building the right
+system, and making sure the work reflects the standard
+the name was built on.'
+LinkedIn link (mt-6): text-blue text-sm hover:underline
+
+TEAM GRID (CMS-managed, mt-16):
+Fetch all from Payload 'team' collection.
+grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8
+Each team member card:
+Photo: rounded-2xl aspect-square object-cover
+Name: text-sm font-medium text-white mt-3
+Role: text-xs text-white/40 mt-1
+One-line statement (optional): text-xs text-white/30 mt-1 italic
+
+VALUES (bg-white py-28):
+max-w-3xl mx-auto
+Eyebrow: 'What We Stand For'
+Headline (text-h2): 'Five things we won't compromise on.'
+Five values (mt-12 space-y-0):
+Each value: border-t border-gray-100 py-8 grid grid-cols-1 lg:grid-cols-3 gap-4
+Number: text-[11px] text-body tracking-widest col-span-1
+Title: text-[17px] font-medium text-black col-span-1
+Body: text-base text-body col-span-1
+Values:
+01  The client's problem comes first.
+'We don't start with technology. We start with
+understanding how the business works and where it breaks.'
+02  Speed without cutting corners.
+'We ship faster because we've built the team and the tools.
+Fast doesn't mean careless.'
+03  AI as a baseline.
+'Every person on this team uses AI as a standard part of
+how they work. Not as an experiment. As a requirement.'
+04  Honesty before comfort.
+'If your project is outside our zone, we'll say so.
+Building trust requires that kind of honesty.'
+05  The work is the reputation.
+'We have a portfolio of what we've done.
+The work speaks. We make sure it speaks well.'
+
+
+**PROMPT 8**
+**Contact Page + 404**
+/contact  and  not-found.tsx
+Route every visitor to the right next step without friction. 404 is a personality moment.
+
+**IMAGE DIRECTION — CONTACT PAGE**
+**[IMAGE: Hero]  No image. Pure black with type. The page is about starting a conversation — let the copy and white space do the work. No visual distraction.**
+**[IMAGE: 404 page]  A Lagos street scene, slightly blurred, with a lone person looking at their phone on the pavement. They're lost. We're about to help them find their way back.**
+
+**PASTE INTO CLAUDE CODE**
+Build the Contact page and 404 page.
+
+=== PART A: CONTACT PAGE (/contact) ===
+File: app/contact/page.tsx
+
+HERO (bg-black py-28):
+No background image — pure black.
+max-w-7xl mx-auto px-6 lg:px-8
+div w-12 h-px bg-blue mb-8
+Headline (text-hero text-white): 'Let's talk.'
+Body (mt-4 text-large text-white/50 max-w-lg):
+'Not a sales call. A real conversation about whether
+we're the right fit.'
+
+THREE PATHWAYS (bg-white py-28):
+Eyebrow: 'Where to Start'
+Headline (text-h2): 'What brings you here?'
+Three pathway cards (grid-cols-1 lg:grid-cols-3 gap-8 mt-16):
+Each card (bg-white rounded-2xl border border-gray-100 p-10
+hover:border-navy/20 hover:shadow-md transition-all group):
+Number: text-[11px] text-blue uppercase tracking-widest font-medium
+Title: text-[18px] font-medium text-black mt-3
+Body: text-sm text-body mt-3
+CTA link (mt-8 text-blue text-sm font-medium
+group-hover:underline underline-offset-4):
+
+Card 1:
+Label: '01'
+Title: 'My operations are broken and I need software.'
+Body: 'Core Studios handles that. We'll respond within 24 hours
+with whether we can fix it.'
+CTA: 'Start a project →'  href='/studios#intake'
+
+Card 2:
+Label: '02'
+Title: 'I have a product idea and need a team.'
+Body: 'Core Labs is where that conversation starts.
+Tell us about the idea and where you are in the process.'
+CTA: 'Talk to Core Labs →'  href='/labs'
+
+Card 3:
+Label: '03'
+Title: 'I want to join the team or programme.'
+Body: 'Check open roles at Core Studios or apply for
+the Core Labs Internship Programme.'
+Two CTAs:
+'See open roles →'  href='/about'
+'Apply to programme →'  href='/programme#apply'
+
+GENERAL CONTACT (bg-lblue py-28):
+Two columns (grid-cols-1 lg:grid-cols-2 gap-20).
+
+LEFT — direct contact:
+Eyebrow: 'Direct'
+Headline (text-h2): 'Reach us directly.'
+Contact items (mt-10 space-y-6):
+Each: flex gap-4 items-start
+Icon (Mail / Phone / MapPin from lucide, 20px text-blue)
+Value (text-base text-black font-medium) + label (text-sm text-body)
+Items:
+mrcadeleye@gmail.com  / Email
++2347018643382  / WhatsApp or call
+Lagos, Nigeria  / Where we operate
+Social row (mt-10 flex gap-4):
+LinkedIn / Twitter/X / Instagram
+Each: icon button, bg-white rounded-lg p-3 border border-navy/10
+hover:border-navy/30 transition-colors
+
+RIGHT — general enquiry form:
+bg-white rounded-2xl p-8 border border-navy/10
+Eyebrow: 'General Enquiries'
+Form fields (space-y-4):
+Name / Email / Subject / Message (textarea 4 rows)
+Same input styling as Studios form but on white bg:
+bg-gray-50 border border-gray-200 rounded-lg px-4 py-3
+text-black placeholder-gray-400 text-sm
+focus:outline-none focus:border-blue
+Submit: <Button variant='navy' className='w-full mt-4'>Send</Button>
+
+=== PART B: 404 PAGE ===
+File: app/not-found.tsx
+
+Full viewport height (min-h-screen).
+Background: blurred Lagos street image. Overlay bg-black/70.
+
+Content (centered, relative z-10, flex flex-col items-center
+justify-center text-center px-6):
+'404' — text-[120px] font-medium text-white/10 leading-none
+Headline (text-h2 text-white mt-4):
+'This page doesn't exist.'
+Body (mt-4 text-base text-white/50):
+'But your operations problem does. Let's fix that.'
+Button row (mt-10 flex gap-4 justify-center):
+<Button variant='primary' href='/'>Back to Home</Button>
+<Button variant='outline' href='/contact'>Start a Project</Button>
+
+=== PART C: API ROUTE — /api/contact ===
+File: app/api/contact/route.ts
+
+POST handler:
+Receives form data from Studios intake, Contact form, Programme form
+Identifies form type from a 'formType' field
+Sends email via Resend SDK to mrcadeleye@gmail.com
+Email subject: '[FormType] — [Name] from [Company]'
+Email body: all form fields formatted cleanly
+Returns: 200 on success, 500 on error
+Install: npm install resend
+Set env var: RESEND_API_KEY
+
+
+**FINAL NOTES**
+**After Every Prompt**
+
+Do this after every prompt before moving to the next one.
+
+Run: npm run build — fix all TypeScript errors before moving on
+Check the page at 375px mobile viewport in Chrome DevTools
+Check the page at 1280px desktop
+Confirm all next/image components have proper alt text
+Confirm all images use object-cover and explicit dimensions
+git add . && git commit -m 'Prompt [N]: [page name]'
+
+**Environment Variables**
+**PASTE INTO CLAUDE CODE**
+NEXT_PUBLIC_PAYLOAD_URL=http://localhost:3000
+PAYLOAD_SECRET=your_random_secret_string
+DATABASE_URI=your_mongodb_or_postgres_uri
+RESEND_API_KEY=your_resend_api_key
+
+
+**Image Placeholder Strategy**
+**Until real photography is sourced, use this placeholder system:**
+Hero backgrounds: bg-black (already dark, no image needed to look intentional)
+Product images: bg-navy with product name in white centered — looks premium
+Team photos: initials circle bg-navy/20 text-navy — clean and intentional
+Case study images: bg-navy with project name — consistent with card previews
+**Do not use gray placeholder boxes. They look unfinished. Dark navy always looks intentional.**
+
+
+Handel Cores  ·  handelcores.com  ·  Claude Code Prompts  ·  April 2026  ·  Confidential

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Livestock Feeds — Order Placed</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <style>
+        .os { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 48px 16px; background: var(--cream); }
+        .os__inner { text-align: center; max-width: 520px; }
+        .os__check { width: 64px; height: 64px; border-radius: 50%; background: var(--forest-mid); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+        .os__check svg { width: 32px; height: 32px; stroke: var(--cream); fill: none; stroke-width: 2.5; }
+        .os__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--forest); letter-spacing: -0.02em; margin-bottom: 12px; }
+        .os__text { font-size: 1rem; color: var(--stone); line-height: 1.6; margin-bottom: 8px; }
+        .os__id { font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; color: var(--forest); background: var(--card); border: 1px solid var(--divider); border-radius: var(--radius); padding: 8px 16px; display: inline-block; margin: 16px 0 32px; }
+        .os__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .os__note { font-size: 0.8125rem; color: var(--stone-muted); margin-top: 24px; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="header__logo"><img src="/images/RTG_Logo_-removebg-preview.png" alt="RTG Livestock Feeds"></a>
+        <nav class="header__nav">
+            <a href="/dashboard.html" class="header__link">Dashboard</a>
+            <a href="/catalog.html" class="header__link">Feed catalog</a>
+            <a href="/orders.html" class="header__link">Orders</a>
+        </nav>
+    </header>
+
+    <main class="os">
+        <div class="os__inner">
+            <div class="os__check">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h1 class="os__title">Order placed.</h1>
+            <p class="os__text">Your feed is being prepared for dispatch. You'll receive an email confirmation and SMS updates as your order moves.</p>
+            <div class="os__id" id="orderId">Loading...</div>
+            <div class="os__actions">
+                <a href="/orders.html" class="btn btn--primary">Track your order</a>
+                <a href="/catalog.html" class="btn btn--secondary">Order more feed</a>
+            </div>
+            <p class="os__note">Expected delivery: 2–3 business days</p>
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get('id');
+        if (orderId) {
+            document.getElementById('orderId').textContent = 'Order #' + orderId.slice(0, 8);
+            // Update track link
+            document.querySelector('.btn--primary').href = '/order-detail.html?id=' + orderId;
+        } else {
+            document.getElementById('orderId').textContent = '';
+        }
+    </script>
+    <script src="/js/loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/server.js"
+    },
+    {
+      "src": "/admin/(.*)",
+      "dest": "/public/admin/$1"
+    },
+    {
+      "src": "/driver/(.*)",
+      "dest": "/public/driver/$1"
+    },
+    {
+      "src": "/(css|js|images)/(.*)",
+      "dest": "/public/customer/$1/$2"
+    },
+    {
+      "src": "/(.*\\.html)",
+      "dest": "/public/customer/$1"
+    },
+    {
+      "src": "/(.*\\.png|.*\\.jpg|.*\\.ico|.*\\.svg)",
+      "dest": "/public/customer/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server.js"
+    }
+  ]
+}

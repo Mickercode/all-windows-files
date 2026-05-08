@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Admin - Drivers</title>
+    <link rel="stylesheet" href="/admin/css/base.css">
+</head>
+<body>
+    <button class="sidebar-toggle">☰</button>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar__logo">RTG Admin</div>
+            <nav class="sidebar__nav">
+                <div class="sidebar__label">Main</div>
+                <a href="/admin/" class="sidebar__link">Dashboard</a>
+                <a href="/admin/orders.html" class="sidebar__link">Orders</a>
+                <div class="sidebar__label">Manage</div>
+                <a href="/admin/products.html" class="sidebar__link">Products</a>
+                <a href="/admin/customers.html" class="sidebar__link">Customers</a>
+                <a href="/admin/drivers.html" class="sidebar__link sidebar__link--active">Drivers</a>
+                <a href="/admin/payments.html" class="sidebar__link">Payments</a>
+                <a href="/admin/credit.html" class="sidebar__link">Credit</a>
+            </nav>
+            <div class="sidebar__footer"><a href="#" onclick="localStorage.clear(); window.location.href='/login.html'">Sign Out</a></div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title">Drivers</h1>
+                <button class="btn btn--primary" onclick="showAddDriver()">+ Add Driver</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Active Deliveries</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody id="driversTable">
+                        <tr><td colspan="5" style="text-align:center;padding:32px;"><div class="spinner"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!requireAdmin()) return;
+            loadDrivers();
+        });
+
+        async function loadDrivers() {
+            const tbody = document.getElementById('driversTable');
+            const result = await api.get('/admin/drivers');
+
+            if (!result.success) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Failed to load</td></tr>';
+                return;
+            }
+
+            const drivers = result.data;
+            if (drivers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;">No drivers yet. Add your first driver.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = drivers.map(d => `
+                <tr>
+                    <td>${d.name}</td>
+                    <td>${d.email || d.phone || '-'}</td>
+                    <td>${d.active_deliveries}</td>
+                    <td><span class="badge badge--${d.is_active ? 'paid' : 'failed'}">${d.is_active ? 'Active' : 'Inactive'}</span></td>
+                    <td>${formatDate(d.created_at)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function showAddDriver() {
+            showModal('Add Driver', `
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input class="form-input" id="driverName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input class="form-input" type="email" id="driverEmail" placeholder="driver@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-input" type="password" id="driverPassword" placeholder="At least 6 characters" required minlength="6">
+                </div>
+            `, `
+                <button class="btn btn--ghost" onclick="closeModal()">Cancel</button>
+                <button class="btn btn--primary" onclick="saveDriver()">Save</button>
+            `);
+        }
+
+        async function saveDriver() {
+            const name = document.getElementById('driverName').value.trim();
+            const email = document.getElementById('driverEmail').value.trim();
+            const password = document.getElementById('driverPassword').value;
+
+            if (!name || !email || !password) {
+                showToast('All fields are required', 'error');
+                return;
+            }
+
+            const result = await api.post('/admin/users', { name, email, password, role: 'driver' });
+            if (result.success) {
+                showToast('Driver added', 'success');
+                closeModal();
+                loadDrivers();
+            } else {
+                showToast(result.message || 'Failed', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

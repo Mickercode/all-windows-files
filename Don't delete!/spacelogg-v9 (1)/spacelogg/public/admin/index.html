@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Dashboard — SpaceLogg</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/branding/spacelogg-favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/branding/spacelogg-favicon-16.png"/>
+<link rel="icon" type="image/svg+xml" href="/branding/spacelogg-icon.svg"/>
+<link rel="apple-touch-icon" href="/branding/spacelogg-icon-256.png"/>
+<link rel="stylesheet" href="/css/main.css"/>
+<style>
+body{padding-top:64px;}
+.admin-wrap{max-width:1100px;margin:0 auto;padding:2rem 2rem 5rem;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius);padding:1.25rem;}
+.stat-num{font-family:'DM Serif Display',serif;font-size:34px;color:var(--charcoal);line-height:1;}
+.stat-num.amber{color:var(--amber);}
+.stat-num.green{color:var(--green);}
+.stat-num.red{color:var(--red);}
+.stat-label{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.panel{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1.5rem;}
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:0.5px solid var(--border);flex-wrap:wrap;gap:.75rem;}
+.panel-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--charcoal);}
+.atable{width:100%;border-collapse:collapse;}
+.atable th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);padding:.75rem 1.25rem;border-bottom:0.5px solid var(--border);font-weight:500;white-space:nowrap;}
+.atable td{padding:.875rem 1.25rem;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--text-secondary);vertical-align:middle;}
+.atable tr:last-child td{border-bottom:none;}
+.atable tr:hover td{background:var(--parchment-light);}
+.pending-row{display:flex;align-items:flex-start;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:0.5px solid var(--border);gap:1rem;}
+.pending-row:last-child{border-bottom:none;}
+.pending-name{font-size:14px;font-weight:500;color:var(--charcoal);margin-bottom:3px;}
+.pending-meta{font-size:12px;color:var(--text-muted);}
+.row-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;}
+
+/* FORM SECTION */
+.form-section{padding:1.5rem;}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:600px){.form-2col{grid-template-columns:1fr;}}
+.amenity-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.amenity-check{display:none;}
+.amenity-lbl{padding:6px 12px;border-radius:20px;border:0.5px solid var(--border-strong);font-size:13px;cursor:pointer;background:#fff;color:var(--text-secondary);transition:all 0.15s;display:inline-block;}
+.amenity-check:checked+.amenity-lbl{background:var(--charcoal);color:var(--parchment);border-color:var(--charcoal);}
+</style>
+</head>
+<body>
+<nav style="background:rgba(28,26,22,0.97);">
+  <a href="/" class="nav-logo">
+    <div class="nav-logomark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="10" r="5" stroke="#1C1A16" stroke-width="2"/><circle cx="12" cy="10" r="2" fill="#1C1A16"/><path d="M12 15L12 22" stroke="#1C1A16" stroke-width="2" stroke-linecap="round"/><path d="M8 21Q12 18.5 16 21" stroke="#1C1A16" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
+    <div class="nav-wordmark" style="color:#fff;">Space<span>Logg</span></div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:500;">Admin</span>
+      <a href="/dashboard.html" style="color:rgba(255,255,255,0.5);font-size:13px;">View site</a>
+    </div>
+    <div id="nav-user-area" style="display:flex;align-items:center;gap:10px;">
+      <span id="admin-name" style="font-size:13px;color:rgba(255,255,255,0.5);"></span>
+      <button onclick="logout()" class="btn btn-outline btn-sm" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);">Sign out</button>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-wrap">
+  <div style="margin-bottom:2rem;">
+    <div class="section-eyebrow">Admin Portal</div>
+    <h1 class="section-title">Dashboard</h1>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-card"><div class="stat-num">—</div><div class="stat-label">Loading…</div></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('spaces-add',this)">➕ Add Space</button>
+    <button class="tab-btn" onclick="switchTab('pending',this)">Pending Approval <span id="pending-count" style="background:var(--amber);color:var(--charcoal);font-size:11px;padding:1px 7px;border-radius:10px;margin-left:4px;font-weight:600;"></span></button>
+    <button class="tab-btn" onclick="switchTab('spaces-all',this)">All Spaces</button>
+    <button class="tab-btn" onclick="switchTab('bookings',this)">Bookings</button>
+    <button class="tab-btn" onclick="switchTab('users',this)">Users</button>
+    <button class="tab-btn" onclick="switchTab('admins',this)">Admin Accounts</button>
+    <button class="tab-btn" onclick="switchTab('owners',this)">Space Owners</button>
+    <button class="tab-btn" onclick="switchTab('integrations',this)">Integrations</button>
+    <button class="tab-btn" onclick="switchTab('revenue',this)">Revenue</button>
+  </div>
+
+  <!-- ADD SPACE TAB -->
+  <div class="tab-pane active" id="tab-spaces-add">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Add a new space</span></div>
+      <div class="form-section">
+        <form id="add-space-form">
+          <div class="form-2col">
+            <div class="form-group"><label class="form-label">Space name <span style="color:var(--red)">*</span></label><input class="form-input" name="name" required placeholder="e.g. The Loft Workspace"/></div>
+            <div class="form-group"><label class="form-label">Category <span style="color:var(--red)">*</span></label>
+              <select class="form-select" name="category" required>
+                <option value="">Select…</option>
+                <option value="coworking">Coworking Space</option>
+                <option value="cafe">Café</option>
+                <option value="library">Library</option>
+                <option value="hotel">Hotel Lounge</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-2col">
+            <div class="form-group"><label class="form-label">City <span style="color:var(--red)">*</span></label><input class="form-input" name="city" required placeholder="e.g. Lagos"/></div>
+            <div class="form-group"><label class="form-label">Area / LGA</label><input class="form-input" name="area" placeholder="e.g. Ikeja, Victoria Island"/></div>
+          </div>
+          <div class="form-2col">
+            <div class="form-group"><label class="form-label">Address <span style="color:var(--red)">*</span></label><input class="form-input" name="address" required placeholder="Full street address"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" name="description" placeholder="Describe the space, atmosphere, and facilities…" style="min-height:90px;"></textarea></div>
+          <div class="form-2col">
+            <div class="form-group"><label class="form-label">SpaceLogg Price</label><input class="form-input" name="price" placeholder="e.g. ₦2,500 or Free"/><div class="form-hint">What users pay on SpaceLogg</div></div>
+            <div class="form-group"><label class="form-label">Walk-in Price</label><input class="form-input" name="walkin_price" placeholder="e.g. ₦3,000"/><div class="form-hint">Regular price without SpaceLogg</div></div>
+          </div>
+          <div class="form-2col">
+            <div class="form-group"><label class="form-label">Per</label>
+              <select class="form-select" name="price_unit">
+                <option value="/day">Per day</option>
+                <option value="/hour">Per hour</option>
+                <option value="/month">Per month</option>
+                <option value="/coffee">Per coffee</option>
+                <option value="">N/A (Free)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amenities</label>
+            <div class="amenity-grid" id="amenity-grid"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Opening hours</label>
+            <div id="hours-grid" style="display:grid;gap:8px;"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Photos (up to 6 · max 5MB each)</label>
+            <input type="file" id="space-imgs" name="images" accept="image/*" multiple class="form-input" style="padding:8px;" onchange="updateImgCount(this)"/>
+            <div class="form-hint" id="img-count-label">No photos selected</div>
+          </div>
+          <div class="alert alert-error" id="add-error"></div>
+          <div class="alert alert-success" id="add-success"></div>
+          <button type="submit" class="btn btn-amber" id="add-btn">Add space to SpaceLogg →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENDING APPROVAL TAB -->
+  <div class="tab-pane" id="tab-pending">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Spaces awaiting approval</span></div>
+      <div id="pending-list"></div>
+      <div id="pending-empty" style="display:none;padding:2rem;text-align:center;color:var(--text-muted);">No pending spaces. All clear!</div>
+    </div>
+  </div>
+
+  <!-- ALL SPACES TAB -->
+  <div class="tab-pane" id="tab-spaces-all">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">All spaces</span>
+        <input class="form-input" id="space-search" placeholder="Search spaces…" style="width:200px;padding:7px 12px;font-size:13px;" oninput="searchSpaces(this.value)"/>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Name</th><th>Category</th><th>City</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="spaces-body"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS TAB -->
+  <div class="tab-pane" id="tab-bookings">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">All bookings</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select class="form-select" id="booking-filter" style="width:150px;padding:7px 12px;font-size:13px;" onchange="loadBookings()">
+            <option value="">All statuses</option>
+            <option value="pending_payment">Pending payment</option>
+            <option value="paid">Paid</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="refunded">Refunded</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Space</th><th>Guest</th><th>Date</th><th>Time</th><th>Guests</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="bookings-body"></tbody></table>
+      </div>
+      <div id="bookings-empty" style="display:none;" class="empty-state"><div class="empty-icon">📅</div><div class="empty-title">No bookings yet</div><div class="empty-sub">Bookings will appear here once users start booking spaces.</div></div>
+    </div>
+  </div>
+
+  <!-- USERS TAB -->
+  <div class="tab-pane" id="tab-users">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">All users</span>
+        <input class="form-input" id="user-search" placeholder="Search users…" style="width:200px;padding:7px 12px;font-size:13px;" oninput="searchUsers(this.value)"/>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+        <tbody id="users-body"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPACE OWNERS TAB -->
+  <div class="tab-pane" id="tab-owners">
+    <!-- Onboard new owner -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Onboard a space owner</span></div>
+      <div class="form-section">
+        <form id="onboard-owner-form">
+          <div class="form-2col">
+            <div class="form-group"><label class="form-label">Owner name <span style="color:var(--red)">*</span></label><input class="form-input" id="oo-name" required placeholder="Full name"/></div>
+            <div class="form-group"><label class="form-label">Email <span style="color:var(--red)">*</span></label><input class="form-input" id="oo-email" type="email" required placeholder="owner@example.com"/></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assign spaces</label>
+            <select class="form-select" id="oo-spaces" multiple style="min-height:80px;"><option value="">Loading spaces...</option></select>
+            <div class="form-hint">Hold Ctrl/Cmd to select multiple spaces</div>
+          </div>
+          <div class="alert alert-error" id="oo-error"></div>
+          <div class="alert alert-success" id="oo-success"></div>
+          <button type="submit" class="btn btn-amber">Onboard owner & send login link</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Existing owners -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Onboarded owners</span></div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Name</th><th>Email</th><th>Business</th><th>Bank</th><th>Spaces</th><th>Revenue</th><th>Joined</th><th>Actions</th></tr></thead>
+        <tbody id="owners-body"></tbody></table>
+      </div>
+      <div id="owners-empty" style="display:none;padding:2rem;text-align:center;color:var(--text-muted);">No owners onboarded yet.</div>
+    </div>
+
+    <!-- Owner detail panel -->
+    <div class="panel" id="owner-detail-panel" style="display:none;">
+      <div class="panel-header"><span class="panel-title" id="od-title">Owner Details</span><button class="btn btn-outline btn-sm" onclick="document.getElementById('owner-detail-panel').style.display='none'">Close</button></div>
+      <div class="form-section" id="od-content"></div>
+    </div>
+
+    <!-- Magic link display -->
+    <div class="panel" id="magic-link-panel" style="display:none;">
+      <div class="panel-header"><span class="panel-title">Owner login link</span></div>
+      <div class="form-section">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">Share this link with the owner. It's valid for 7 days.</p>
+        <input class="form-input" id="magic-link-url" readonly style="font-family:monospace;font-size:12px;" onclick="this.select()"/>
+        <button class="btn btn-outline btn-sm" style="margin-top:0.5rem;" onclick="copyMagicLink()">Copy link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTEGRATIONS TAB -->
+  <div class="tab-pane" id="tab-integrations">
+    <!-- How it works -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">How webhook integrations work</span></div>
+      <div class="form-section" style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
+        <p style="margin:0 0 8px;">When a booking is confirmed on SpaceLogg, we send a webhook to the space owner's system. If they cancel on their side, they send a webhook back. No API keys needed.</p>
+        <p style="margin:0;"><strong>Incoming webhook URLs</strong> (give these to space owners):</p>
+        <code style="display:block;background:var(--parchment);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:12px;word-break:break-all;">POST https://www.spacelogg.com/api/webhooks/skedda<br/>POST https://www.spacelogg.com/api/webhooks/officernd<br/>POST https://www.spacelogg.com/api/webhooks/cobot</code>
+      </div>
+    </div>
+
+    <!-- Add Integration -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Connect a space to a partner system</span></div>
+      <div class="form-section">
+        <form id="add-integration-form">
+          <div class="form-2col">
+            <div class="form-group">
+              <label class="form-label">Space <span style="color:var(--red)">*</span></label>
+              <select class="form-select" id="int-space-id" required><option value="">Select a space…</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Platform <span style="color:var(--red)">*</span></label>
+              <select class="form-select" id="int-platform" required>
+                <option value="">Select platform…</option>
+                <option value="skedda">Skedda</option>
+                <option value="officernd">OfficeRnD</option>
+                <option value="cobot">Cobot</option>
+                <option value="custom">Custom / Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Partner webhook URL <span style="color:var(--red)">*</span></label>
+            <input class="form-input" id="int-webhook-url" required placeholder="https://their-system.com/webhook/spacelogg"/>
+            <div class="form-hint">SpaceLogg will POST booking events (created, cancelled) to this URL</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">External space/resource ID</label>
+            <input class="form-input" id="int-ext-id" placeholder="Optional — helps the partner identify which space"/>
+          </div>
+          <div class="alert alert-error" id="int-error"></div>
+          <div class="alert alert-success" id="int-success"></div>
+          <button type="submit" class="btn btn-amber">Connect integration</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Active Integrations -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Active integrations</span></div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Space</th><th>Platform</th><th>Webhook URL</th><th>Status</th><th>Added</th><th>Actions</th></tr></thead>
+        <tbody id="integrations-body"></tbody></table>
+      </div>
+      <div id="integrations-empty" style="display:none;padding:2rem;text-align:center;color:var(--text-muted);">No integrations yet. Connect one above.</div>
+    </div>
+
+    <!-- Sync Log -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Webhook log (last 50)</span><button class="btn btn-outline btn-sm" onclick="loadSyncLog()">Refresh</button></div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Space</th><th>Platform</th><th>Action</th><th>Status</th><th>Error</th><th>Time</th></tr></thead>
+        <tbody id="sync-log-body"></tbody></table>
+      </div>
+      <div id="sync-log-empty" style="display:none;padding:2rem;text-align:center;color:var(--text-muted);">No webhook activity yet.</div>
+    </div>
+  </div>
+
+  <!-- REVENUE TAB -->
+  <div class="tab-pane" id="tab-revenue">
+    <!-- Revenue Stats -->
+    <div class="stats-grid" id="revenue-stats">
+      <div class="stat-card"><div class="stat-num">—</div><div class="stat-label">Loading…</div></div>
+    </div>
+
+    <!-- Recent Payments -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Recent payments</span></div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Space</th><th>User</th><th>Amount</th><th>Date</th><th>Booking</th><th>Status</th></tr></thead>
+        <tbody id="payments-body"></tbody></table>
+      </div>
+      <div id="payments-empty" style="display:none;padding:2rem;text-align:center;color:var(--text-muted);">No payments yet.</div>
+    </div>
+
+    <!-- Payouts -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Payouts</span>
+        <button class="btn btn-outline btn-sm" onclick="openGeneratePayouts()">Generate payouts</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Owner</th><th>Amount</th><th>Period</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="payouts-body"></tbody></table>
+      </div>
+      <div id="payouts-empty" style="display:none;padding:2rem;text-align:center;color:var(--text-muted);">No payouts yet. Generate payouts for a period.</div>
+    </div>
+
+    <!-- Generate Payouts Form -->
+    <div class="panel" id="generate-payouts-panel" style="display:none;">
+      <div class="panel-header"><span class="panel-title">Generate payouts for period</span></div>
+      <div class="form-section">
+        <div class="form-2col">
+          <div class="form-group"><label class="form-label">Period start</label><input type="date" class="form-input" id="payout-start"/></div>
+          <div class="form-group"><label class="form-label">Period end</label><input type="date" class="form-input" id="payout-end"/></div>
+        </div>
+        <div class="form-hint" style="margin-bottom:1rem;">Commission rate: ${process.env.COMMISSION_PERCENT || 10}% deducted. Payouts calculated from successful payments in this period.</div>
+        <div class="alert alert-error" id="payout-gen-error"></div>
+        <div class="alert alert-success" id="payout-gen-success"></div>
+        <button class="btn btn-amber" onclick="generatePayouts()">Generate payouts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN ACCOUNTS TAB -->
+  <div class="tab-pane" id="tab-admins">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Admin accounts</span></div>
+      <div style="overflow-x:auto;">
+        <table class="atable"><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Actions</th></tr></thead>
+        <tbody id="admins-body"></tbody></table>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:1.5rem;">
+      <div class="panel-header"><span class="panel-title">Create new admin account</span></div>
+      <div class="form-section">
+        <form id="create-admin-form">
+          <div class="form-2col">
+            <div class="form-group"><label class="form-label">Full name</label><input class="form-input" id="new-admin-name" placeholder="Admin name" required/></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="new-admin-email" type="email" placeholder="admin@example.com" required/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="new-admin-pw" type="password" placeholder="At least 6 characters" required/></div>
+          <div class="alert alert-error" id="admin-create-error"></div>
+          <div class="alert alert-success" id="admin-create-success"></div>
+          <button type="submit" class="btn btn-primary">Create admin account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/js/app.js"></script>
+<script>
+const AMENITIES = ['Fast WiFi','Air Con','Power Outlets','Printing','Meeting Rooms','Café/Bar','Parking','Lockers','Standing Desks','Outdoor Seating','Quiet Zone','Phone Booths','Events Space','24/7 Access','Coffee Service'];
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+function init() {
+  requireAdminAccess();
+  const user = Auth.getUser();
+  if (user) document.getElementById('admin-name').textContent = user.name;
+  buildAmenities();
+  buildHours();
+  loadStats();
+  loadAllSpaces();
+  loadPendingSpaces();
+  setupForms();
+}
+
+function buildAmenities() {
+  document.getElementById('amenity-grid').innerHTML = AMENITIES.map((a,i) =>
+    `<span><input type="checkbox" class="amenity-check" id="am${i}" value="${a}"><label class="amenity-lbl" for="am${i}">${a}</label></span>`
+  ).join('');
+}
+
+function buildHours() {
+  document.getElementById('hours-grid').innerHTML = DAYS.map(d =>
+    `<div style="display:grid;grid-template-columns:100px 1fr 1fr;gap:8px;align-items:center;">
+      <span style="font-size:13px;font-weight:500;color:var(--text-secondary);">${d}</span>
+      <input class="form-input" data-day="${d}" data-type="open" placeholder="9:00 AM" style="font-size:13px;padding:8px 10px;"/>
+      <input class="form-input" data-day="${d}" data-type="close" placeholder="6:00 PM" style="font-size:13px;padding:8px 10px;"/>
+    </div>`
+  ).join('');
+}
+
+function updateImgCount(input) {
+  const n = input.files.length;
+  document.getElementById('img-count-label').textContent = n ? `${n} photo${n>1?'s':''} selected` : 'No photos selected';
+}
+
+async function loadStats() {
+  try {
+    const s = await apiFetch('/admin/stats');
+    document.getElementById('stats-grid').innerHTML = `
+      <div class="stat-card"><div class="stat-num green">${s.totalSpaces}</div><div class="stat-label">Live spaces</div></div>
+      <div class="stat-card"><div class="stat-num amber">${s.pendingSpaces}</div><div class="stat-label">Pending</div></div>
+      <div class="stat-card"><div class="stat-num">${s.totalUsers}</div><div class="stat-label">Users</div></div>
+      <div class="stat-card"><div class="stat-num">${s.totalReviews}</div><div class="stat-label">Reviews</div></div>
+      <div class="stat-card"><div class="stat-num">${s.totalBookings||0}</div><div class="stat-label">Bookings</div></div>
+      <div class="stat-card"><div class="stat-num">${s.savedCount}</div><div class="stat-label">Saves</div></div>`;
+  } catch(e) { console.error(e); }
+}
+
+async function loadAllSpaces(q='') {
+  const { spaces } = await apiFetch('/admin/spaces?status=approved&limit=100'+(q?`&q=${encodeURIComponent(q)}`:''));
+  document.getElementById('spaces-body').innerHTML = spaces.length ? spaces.map(s => `
+    <tr>
+      <td style="font-weight:500;color:var(--charcoal);max-width:180px;">${s.name}</td>
+      <td><span class="status-badge" style="background:${catColorLight(s.category)};color:${catColorDark(s.category)}">${catLabel(s.category)}</span></td>
+      <td>${s.city}</td>
+      <td>★ ${s.rating||'—'} (${s.review_count||0})</td>
+      <td><span class="status-badge status-${s.status}">${s.status}</span></td>
+      <td><div style="display:flex;gap:6px;"><button class="btn btn-danger btn-sm" onclick="deleteSpace(${s.id},'${s.name}')">Delete</button></div></td>
+    </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-muted);">No spaces yet. Add one using the Add Space tab.</td></tr>';
+}
+
+async function loadPendingSpaces() {
+  try {
+    const { spaces } = await apiFetch('/admin/spaces?status=pending&limit=100');
+    const list  = document.getElementById('pending-list');
+    const empty = document.getElementById('pending-empty');
+    const badge = document.getElementById('pending-count');
+    badge.textContent = spaces.length || '';
+    if (!spaces.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    list.innerHTML = spaces.map(s => `
+      <div class="pending-row">
+        <div style="flex:1;min-width:0;">
+          <div class="pending-name">${s.name}</div>
+          <div class="pending-meta">${catLabel(s.category)} · ${s.city}${s.area ? ', '+s.area : ''} · Submitted ${new Date(s.created_at).toLocaleDateString()}</div>
+          ${s.description ? `<div style="font-size:13px;color:var(--text-secondary);margin-top:6px;line-height:1.5;">${s.description.substring(0,200)}${s.description.length>200?'…':''}</div>` : ''}
+          ${s.owner_name ? `<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Owner: ${s.owner_name}</div>` : ''}
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary btn-sm" onclick="approveSpace(${s.id},'${s.name.replace(/'/g,"\\'")}')">Approve</button>
+          <button class="btn btn-danger btn-sm" onclick="rejectSpace(${s.id},'${s.name.replace(/'/g,"\\'")}')">Reject</button>
+        </div>
+      </div>`).join('');
+  } catch(e) { console.error(e); }
+}
+
+async function approveSpace(id, name) {
+  if (!confirm(`Approve "${name}"? It will go live on SpaceLogg.`)) return;
+  await apiFetch(`/admin/spaces/${id}/approve`, { method:'PATCH', body: JSON.stringify({ status:'approved' }) });
+  toast(`"${name}" approved and live!`, 'success');
+  loadPendingSpaces(); loadStats();
+}
+
+async function rejectSpace(id, name) {
+  const reason = prompt(`Reject "${name}"? Enter a reason (optional):`);
+  if (reason === null) return;
+  await apiFetch(`/admin/spaces/${id}/approve`, { method:'PATCH', body: JSON.stringify({ status:'rejected', reason }) });
+  toast(`"${name}" rejected`, 'success');
+  loadPendingSpaces(); loadStats();
+}
+
+let spaceSearchTimer;
+function searchSpaces(q) { clearTimeout(spaceSearchTimer); spaceSearchTimer=setTimeout(()=>loadAllSpaces(q),300); }
+
+async function deleteSpace(id, name) {
+  if (!confirm(`Delete "${name}" permanently?`)) return;
+  await apiFetch(`/admin/spaces/${id}`, { method:'DELETE' });
+  toast('Space deleted','success');
+  loadAllSpaces(); loadStats();
+}
+
+async function loadBookings() {
+  const filter = document.getElementById('booking-filter').value;
+  const { bookings } = await apiFetch('/admin/bookings'+(filter?`?status=${filter}`:''));
+  const tbody = document.getElementById('bookings-body');
+  const empty = document.getElementById('bookings-empty');
+  if (!bookings.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  tbody.innerHTML = bookings.map(b => `
+    <tr>
+      <td style="font-weight:500;color:var(--charcoal);">${b.space_name}</td>
+      <td><div style="font-weight:500;font-size:13px;">${b.user_name}</div><div style="font-size:11px;color:var(--text-muted);">${b.user_email}</div></td>
+      <td style="white-space:nowrap;">${b.date}</td>
+      <td style="white-space:nowrap;">${b.start_time} – ${b.end_time}</td>
+      <td>${b.guests}</td>
+      <td><span class="status-badge status-${b.status==='confirmed'?'approved':'rejected'}">${b.status}</span></td>
+      <td>
+        ${b.status==='confirmed'?`<button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">Cancel</button>`:'—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function cancelBooking(id) {
+  if (!confirm('Cancel this booking?')) return;
+  await apiFetch(`/bookings/${id}/cancel`, { method:'PATCH' });
+  toast('Booking cancelled','success');
+  loadBookings(); loadStats();
+}
+
+async function loadUsers(q='') {
+  const { users } = await apiFetch('/admin/users'+(q?`?q=${encodeURIComponent(q)}`:''));
+  document.getElementById('users-body').innerHTML = users.filter(u=>u.role!=='admin').map(u => `
+    <tr>
+      <td style="font-weight:500;color:var(--charcoal);">${u.name}</td>
+      <td>${u.email}</td>
+      <td><span class="status-badge status-pending">user</span></td>
+      <td>${new Date(u.created_at).toLocaleDateString()}</td>
+      <td><div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="promoteToAdmin(${u.id},'${u.name}')">Make admin</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id},'${u.name}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+let userSearchTimer;
+function searchUsers(q) { clearTimeout(userSearchTimer); userSearchTimer=setTimeout(()=>loadUsers(q),300); }
+
+async function loadAdmins() {
+  const { users } = await apiFetch('/admin/users');
+  document.getElementById('admins-body').innerHTML = users.filter(u=>u.role==='admin').map(u => `
+    <tr>
+      <td style="font-weight:500;color:var(--charcoal);">${u.name}</td>
+      <td>${u.email}</td>
+      <td>${new Date(u.created_at).toLocaleDateString()}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeAdmin(${u.id},'${u.name}')">Remove admin</button></td>
+    </tr>`).join('');
+}
+
+async function promoteToAdmin(id, name) {
+  if (!confirm(`Make ${name} an admin?`)) return;
+  await apiFetch(`/admin/users/${id}`, { method:'PATCH', body: JSON.stringify({ role:'admin' }) });
+  toast(`${name} is now an admin`, 'success');
+  loadUsers(); loadAdmins();
+}
+
+async function removeAdmin(id, name) {
+  const me = Auth.getUser();
+  if (id == me.id) { toast("You can't remove your own admin access", 'error'); return; }
+  if (!confirm(`Remove admin access from ${name}?`)) return;
+  await apiFetch(`/admin/users/${id}`, { method:'PATCH', body: JSON.stringify({ role:'user' }) });
+  toast(`${name} is no longer an admin`, 'success');
+  loadAdmins(); loadUsers();
+}
+
+async function deleteUser(id, name) {
+  if (!confirm(`Delete user ${name} permanently?`)) return;
+  await apiFetch(`/admin/users/${id}`, { method:'DELETE' });
+  toast('User deleted', 'success');
+  loadUsers(); loadStats();
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if (el) el.classList.add('active');
+  if (tab==='pending')      loadPendingSpaces();
+  if (tab==='spaces-all')   loadAllSpaces();
+  if (tab==='bookings')     loadBookings();
+  if (tab==='users')        loadUsers();
+  if (tab==='admins')       loadAdmins();
+  if (tab==='owners')       { loadOwners(); loadSpacesForOwner(); }
+  if (tab==='integrations') { loadIntegrations(); loadSyncLog(); loadSpacesForIntegration(); }
+  if (tab==='revenue')      { loadRevenue(); loadPayouts(); }
+}
+
+function setupForms() {
+  // Add space form
+  document.getElementById('add-space-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('add-btn');
+    const errEl = document.getElementById('add-error');
+    const okEl  = document.getElementById('add-success');
+    errEl.style.display='none'; okEl.style.display='none';
+    btn.textContent='Adding…'; btn.disabled=true;
+    try {
+      const fd = new FormData();
+      ['name','category','city','area','address','lat','lng','description','price','walkin_price','price_unit'].forEach(f => {
+        const v = this[f]?.value; if (v) fd.append(f, v);
+      });
+      const amenities = Array.from(document.querySelectorAll('#amenity-grid input:checked')).map(c=>c.value);
+      fd.append('amenities', JSON.stringify(amenities));
+      const hours = {};
+      document.querySelectorAll('[data-type="open"]').forEach(inp => {
+        const day   = inp.getAttribute('data-day');
+        const close = document.querySelector(`[data-day="${day}"][data-type="close"]`).value;
+        if (inp.value && close) hours[day] = `${inp.value} – ${close}`;
+      });
+      fd.append('hours', JSON.stringify(hours));
+      Array.from(document.getElementById('space-imgs').files).forEach(f => fd.append('images', f));
+      const headers = {};
+      const token = Auth.getToken();
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const res  = await fetch('/api/spaces', { method:'POST', headers, body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed');
+      okEl.style.display='block'; okEl.textContent=`"${data.space.name}" added successfully! ✓`;
+      this.reset();
+      document.querySelectorAll('#amenity-grid input').forEach(c=>c.checked=false);
+      document.querySelectorAll('[data-type]').forEach(i=>i.value='');
+      document.getElementById('img-count-label').textContent='No photos selected';
+      loadStats();
+    } catch(err) { errEl.style.display='block'; errEl.textContent=err.message; }
+    finally { btn.textContent='Add space to SpaceLogg →'; btn.disabled=false; }
+  });
+
+  // Create admin form
+  document.getElementById('create-admin-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const errEl = document.getElementById('admin-create-error');
+    const okEl  = document.getElementById('admin-create-success');
+    errEl.style.display='none'; okEl.style.display='none';
+    try {
+      const name     = document.getElementById('new-admin-name').value;
+      const email    = document.getElementById('new-admin-email').value;
+      const password = document.getElementById('new-admin-pw').value;
+      // Register user then promote
+      const { token, user } = await apiFetch('/auth/register', { method:'POST', body: JSON.stringify({ name, email, password }) });
+      // Promote to admin
+      await apiFetch(`/admin/users/${user.id}`, { method:'PATCH', body: JSON.stringify({ role:'admin' }) });
+      okEl.style.display='block'; okEl.textContent=`Admin account created for ${email} ✓`;
+      this.reset();
+      loadAdmins();
+    } catch(err) { errEl.style.display='block'; errEl.textContent=err.message; }
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  INTEGRATIONS
+// ═══════════════════════════════════════════════
+
+
+async function loadSpacesForIntegration() {
+  try {
+    const { spaces } = await apiFetch('/admin/spaces?status=approved&limit=500');
+    const sel = document.getElementById('int-space-id');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">Select a space…</option>' +
+      spaces.map(s => `<option value="${s.id}">${s.name} (${s.city})</option>`).join('');
+    if (current) sel.value = current;
+  } catch(e) { console.error(e); }
+}
+
+async function loadIntegrations() {
+  try {
+    const { integrations } = await apiFetch('/admin/integrations');
+    const tbody = document.getElementById('integrations-body');
+    const empty = document.getElementById('integrations-empty');
+    if (!integrations.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    tbody.innerHTML = integrations.map(i => {
+      let webhookUrl = '—';
+      try { const cfg = JSON.parse(i.config||'{}'); webhookUrl = cfg.webhook_url || '—'; } catch {}
+      return `
+      <tr>
+        <td style="font-weight:500;color:var(--charcoal);">${i.space_name}</td>
+        <td><span class="status-badge" style="background:#E8F4FD;color:#1565C0;">${i.platform}</span></td>
+        <td style="font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${webhookUrl}">${webhookUrl}</td>
+        <td><span class="status-badge status-${i.enabled?'approved':'rejected'}">${i.enabled?'Active':'Disabled'}</span></td>
+        <td>${new Date(i.created_at).toLocaleDateString()}</td>
+        <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="toggleIntegration(${i.id},${i.enabled?0:1})">${i.enabled?'Disable':'Enable'}</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteIntegration(${i.id},'${i.space_name}')">Delete</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  } catch(e) { console.error(e); }
+}
+
+async function toggleIntegration(id, enabled) {
+  await apiFetch(`/admin/integrations/${id}`, { method:'PATCH', body: JSON.stringify({ enabled }) });
+  toast(enabled ? 'Integration enabled' : 'Integration disabled', 'success');
+  loadIntegrations();
+}
+
+async function deleteIntegration(id, name) {
+  if (!confirm(`Remove integration for "${name}"? Bookings will revert to SpaceLogg native.`)) return;
+  await apiFetch(`/admin/integrations/${id}`, { method:'DELETE' });
+  toast('Integration deleted','success');
+  loadIntegrations();
+}
+
+async function loadSyncLog() {
+  try {
+    const { logs } = await apiFetch('/admin/sync-log?limit=50');
+    const tbody = document.getElementById('sync-log-body');
+    const empty = document.getElementById('sync-log-empty');
+    if (!logs.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    tbody.innerHTML = logs.map(l => `
+      <tr>
+        <td>${l.space_name}</td>
+        <td><span class="status-badge" style="background:#E8F4FD;color:#1565C0;">${l.platform}</span></td>
+        <td>${l.action}</td>
+        <td><span class="status-badge status-${l.status==='success'?'approved':'rejected'}">${l.status}</span></td>
+        <td style="font-size:12px;color:var(--red);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${l.error_message||''}">${l.error_message||'—'}</td>
+        <td style="white-space:nowrap;font-size:12px;">${new Date(l.created_at).toLocaleString()}</td>
+      </tr>`).join('');
+  } catch(e) { console.error(e); }
+}
+
+// ═══════════════════════════════════════════════
+//  SPACE OWNERS
+// ═══════════════════════════════════════════════
+
+async function loadSpacesForOwner() {
+  try {
+    const { spaces } = await apiFetch('/admin/spaces?status=approved&limit=500');
+    const sel = document.getElementById('oo-spaces');
+    sel.innerHTML = spaces.map(s => `<option value="${s.id}">${s.name} (${s.city})</option>`).join('');
+  } catch {}
+}
+
+async function loadOwners() {
+  try {
+    const { owners } = await apiFetch('/admin/owners');
+    const tbody = document.getElementById('owners-body');
+    const empty = document.getElementById('owners-empty');
+    if (!owners.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    tbody.innerHTML = owners.map(o => {
+      const p = o.profile || {};
+      const bankInfo = p.bank_name && p.account_number ? `${p.bank_name} · ${p.account_number}` : '<span style="color:var(--amber);">Not set</span>';
+      return `<tr>
+        <td style="font-weight:500;color:var(--charcoal);">${o.name}</td>
+        <td style="font-size:12px;">${o.email}</td>
+        <td style="font-size:12px;">${p.business_name || '—'}</td>
+        <td style="font-size:12px;">${bankInfo}</td>
+        <td>${o.space_count} space${o.space_count !== 1 ? 's' : ''}</td>
+        <td style="font-weight:600;color:var(--green);">₦${(o.total_revenue||0).toLocaleString()}</td>
+        <td style="font-size:12px;">${new Date(o.created_at).toLocaleDateString()}</td>
+        <td><div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="viewOwner(${o.id})">View</button>
+          <button class="btn btn-outline btn-sm" onclick="regenerateLink(${o.id},'${o.name}')">Login link</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  } catch {}
+}
+
+async function viewOwner(id) {
+  try {
+    const { owner } = await apiFetch(`/admin/owners/${id}`);
+    const p = owner.profile || {};
+    const panel = document.getElementById('owner-detail-panel');
+    document.getElementById('od-title').textContent = owner.name;
+    document.getElementById('od-content').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">Contact</div>
+          <div style="font-size:14px;color:var(--charcoal);margin-bottom:1rem;">
+            <div><strong>Email:</strong> ${owner.email}</div>
+            <div><strong>Phone:</strong> ${p.phone || 'Not provided'}</div>
+          </div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">Business</div>
+          <div style="font-size:14px;color:var(--charcoal);margin-bottom:1rem;">
+            <div><strong>Name:</strong> ${p.business_name || 'Not set'}</div>
+            <div><strong>Description:</strong> ${p.business_description || 'Not set'}</div>
+          </div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">Bank Details</div>
+          <div style="font-size:14px;color:var(--charcoal);padding:12px;background:var(--parchment);border-radius:var(--radius);margin-bottom:1rem;">
+            <div><strong>Bank:</strong> ${p.bank_name || '<span style="color:var(--amber);">Not set</span>'}</div>
+            <div><strong>Account Number:</strong> ${p.account_number || '<span style="color:var(--amber);">Not set</span>'}</div>
+            <div><strong>Account Name:</strong> ${p.account_name || '<span style="color:var(--amber);">Not set</span>'}</div>
+          </div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">Paystack Subaccount</div>
+          <div style="font-size:14px;color:var(--charcoal);margin-bottom:1rem;">
+            ${p.paystack_subaccount_id
+              ? '<span style="color:var(--green);font-weight:500;">✓ Connected</span> — ' + p.paystack_subaccount_id
+              : p.bank_name && p.account_number
+                ? '<button class="btn btn-amber btn-sm" onclick="createSubaccount('+owner.id+')">Create Subaccount</button>'
+                : '<span style="color:var(--text-muted);">Owner needs to add bank details first</span>'}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">Stats</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem;">
+            <div style="background:var(--parchment);border-radius:var(--radius);padding:12px;text-align:center;">
+              <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--charcoal);">${owner.spaces.length}</div>
+              <div style="font-size:11px;color:var(--text-muted);">Spaces</div>
+            </div>
+            <div style="background:var(--parchment);border-radius:var(--radius);padding:12px;text-align:center;">
+              <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--charcoal);">${owner.booking_count}</div>
+              <div style="font-size:11px;color:var(--text-muted);">Bookings</div>
+            </div>
+            <div style="background:var(--parchment);border-radius:var(--radius);padding:12px;text-align:center;">
+              <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--green);">₦${(owner.revenue||0).toLocaleString()}</div>
+              <div style="font-size:11px;color:var(--text-muted);">Total Revenue</div>
+            </div>
+            <div style="background:var(--parchment);border-radius:var(--radius);padding:12px;text-align:center;">
+              <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--amber);">₦${Math.round((owner.revenue||0)*0.9).toLocaleString()}</div>
+              <div style="font-size:11px;color:var(--text-muted);">Owner Payout (90%)</div>
+            </div>
+          </div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">Spaces</div>
+          <div style="font-size:13px;color:var(--text-secondary);">
+            ${owner.spaces.map(s => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--border);">
+              <span>${s.name} <span style="color:var(--text-muted);">(${s.category})</span></span>
+              <span class="status-badge status-${s.status==='approved'?'approved':s.status==='pending'?'pending':'rejected'}">${s.status}</span>
+            </div>`).join('') || '<div style="color:var(--text-muted);">No spaces listed yet.</div>'}
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;padding-top:1rem;border-top:0.5px solid var(--border);font-size:12px;color:var(--text-muted);">
+        Joined ${new Date(owner.created_at).toLocaleDateString()} · Owner ID: ${owner.id}
+      </div>`;
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth' });
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function createSubaccount(ownerId) {
+  try {
+    const result = await apiFetch(`/admin/owners/${ownerId}/create-subaccount`, { method: 'POST' });
+    toast('Paystack subaccount created!', 'success');
+    viewOwner(ownerId);
+    loadOwners();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function regenerateLink(id, name) {
+  try {
+    const { magic_link } = await apiFetch(`/admin/owners/${id}/regenerate-link`, { method: 'POST' });
+    document.getElementById('magic-link-url').value = magic_link;
+    document.getElementById('magic-link-panel').style.display = 'block';
+    toast(`Login link generated for ${name}`, 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+function copyMagicLink() {
+  const input = document.getElementById('magic-link-url');
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  toast('Link copied!', 'success');
+}
+
+document.getElementById('onboard-owner-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const errEl = document.getElementById('oo-error');
+  const okEl = document.getElementById('oo-success');
+  errEl.style.display = 'none'; okEl.style.display = 'none';
+  const name = document.getElementById('oo-name').value;
+  const email = document.getElementById('oo-email').value;
+  const space_ids = Array.from(document.getElementById('oo-spaces').selectedOptions).map(o => Number(o.value));
+  try {
+    const result = await apiFetch('/admin/onboard-owner', { method: 'POST', body: JSON.stringify({ name, email, space_ids }) });
+    okEl.style.display = 'block'; okEl.textContent = `Owner onboarded! Login link sent to ${email}`;
+    document.getElementById('magic-link-url').value = result.magic_link;
+    document.getElementById('magic-link-panel').style.display = 'block';
+    this.reset();
+    loadOwners();
+  } catch (err) { errEl.style.display = 'block'; errEl.textContent = err.message; }
+});
+
+// ═══════════════════════════════════════════════
+//  REVENUE & PAYOUTS
+// ═══════════════════════════════════════════════
+
+function fmtMoney(kobo, currency='NGN') {
+  const syms = {NGN:'₦', USD:'$', GBP:'£', EUR:'€'};
+  return `${syms[currency]||currency+' '}${(kobo/100).toLocaleString('en',{minimumFractionDigits:0,maximumFractionDigits:2})}`;
+}
+
+async function loadRevenue() {
+  try {
+    const r = await apiFetch('/admin/revenue');
+    document.getElementById('revenue-stats').innerHTML = `
+      <div class="stat-card"><div class="stat-num green">${fmtMoney(r.totalRevenue)}</div><div class="stat-label">Total revenue</div></div>
+      <div class="stat-card"><div class="stat-num amber">${fmtMoney(r.monthlyRevenue)}</div><div class="stat-label">This month</div></div>
+      <div class="stat-card"><div class="stat-num">${fmtMoney(r.pendingPayouts)}</div><div class="stat-label">Pending payouts</div></div>
+      <div class="stat-card"><div class="stat-num green">${fmtMoney(r.completedPayouts)}</div><div class="stat-label">Paid out</div></div>`;
+
+    const tbody = document.getElementById('payments-body');
+    const empty = document.getElementById('payments-empty');
+    if (!r.recentPayments.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display='none';
+    tbody.innerHTML = r.recentPayments.map(p => `
+      <tr>
+        <td style="font-weight:500;color:var(--charcoal);">${p.space_name}</td>
+        <td>${p.user_name}</td>
+        <td style="font-weight:600;">${fmtMoney(p.amount, p.currency)}</td>
+        <td style="white-space:nowrap;">${new Date(p.created_at).toLocaleDateString()}</td>
+        <td style="font-size:12px;">${p.date} ${p.start_time}–${p.end_time}</td>
+        <td><span class="status-badge status-approved">Paid</span></td>
+      </tr>`).join('');
+  } catch(e) { console.error(e); }
+}
+
+async function loadPayouts() {
+  try {
+    const { payouts } = await apiFetch('/admin/payouts');
+    const tbody = document.getElementById('payouts-body');
+    const empty = document.getElementById('payouts-empty');
+    if (!payouts.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display='none';
+    tbody.innerHTML = payouts.map(p => `
+      <tr>
+        <td><div style="font-weight:500;color:var(--charcoal);">${p.owner_name}</div><div style="font-size:11px;color:var(--text-muted);">${p.owner_email}</div></td>
+        <td style="font-weight:600;">${fmtMoney(p.amount, p.currency)}</td>
+        <td style="font-size:12px;white-space:nowrap;">${p.period_start||'—'} to ${p.period_end||'—'}</td>
+        <td><span class="status-badge status-${p.status==='paid'?'approved':'pending'}">${p.status}</span></td>
+        <td>${p.status==='pending'?`<button class="btn btn-outline btn-sm" onclick="markPayoutPaid(${p.id})">Mark paid</button>`:`<span style="font-size:12px;color:var(--text-muted);">${p.paid_at?new Date(p.paid_at).toLocaleDateString():'—'}</span>`}</td>
+      </tr>`).join('');
+  } catch(e) { console.error(e); }
+}
+
+async function markPayoutPaid(id) {
+  if (!confirm('Mark this payout as paid?')) return;
+  await apiFetch(`/admin/payouts/${id}/mark-paid`, { method:'PATCH', body: JSON.stringify({}) });
+  toast('Payout marked as paid','success');
+  loadPayouts(); loadRevenue();
+}
+
+function openGeneratePayouts() {
+  const panel = document.getElementById('generate-payouts-panel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+async function generatePayouts() {
+  const errEl = document.getElementById('payout-gen-error');
+  const okEl = document.getElementById('payout-gen-success');
+  errEl.style.display='none'; okEl.style.display='none';
+  const period_start = document.getElementById('payout-start').value;
+  const period_end = document.getElementById('payout-end').value;
+  if (!period_start || !period_end) { errEl.style.display='block'; errEl.textContent='Both dates required'; return; }
+  try {
+    const result = await apiFetch('/admin/payouts/generate', { method:'POST', body: JSON.stringify({ period_start, period_end }) });
+    okEl.style.display='block'; okEl.textContent=result.message + ` (Commission: ${result.commission})`;
+    loadPayouts(); loadRevenue();
+  } catch(err) { errEl.style.display='block'; errEl.textContent=err.message; }
+}
+
+// Add integration form
+document.getElementById('add-integration-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const errEl = document.getElementById('int-error');
+  const okEl  = document.getElementById('int-success');
+  errEl.style.display='none'; okEl.style.display='none';
+
+  const platform = document.getElementById('int-platform').value;
+  const space_id = document.getElementById('int-space-id').value;
+  const webhook_url = document.getElementById('int-webhook-url').value;
+  const external_space_id = document.getElementById('int-ext-id').value || 'n/a';
+
+  if (!platform || !space_id || !webhook_url) { errEl.style.display='block'; errEl.textContent='Space, platform, and webhook URL are required'; return; }
+
+  try {
+    await apiFetch('/admin/integrations', { method:'POST', body: JSON.stringify({
+      space_id: Number(space_id), platform, external_space_id,
+      credentials: { webhook: true },
+      config: { webhook_url }
+    })});
+    okEl.style.display='block'; okEl.textContent='Integration connected!';
+    this.reset();
+    loadIntegrations();
+  } catch(err) { errEl.style.display='block'; errEl.textContent=err.message; }
+});
+
+init();
+</script>
+</body>
+</html>

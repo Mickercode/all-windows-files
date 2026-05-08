@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Livestock Feeds — Dashboard</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <a href="/" class="header__logo">
+            <img src="/images/RTG_Logo_-removebg-preview.png" alt="RTG Livestock Feeds">
+        </a>
+        <button class="header__menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+        <nav class="header__nav" id="mainNav">
+            <a href="/dashboard.html" class="header__link header__link--active">Dashboard</a>
+            <a href="/catalog.html" class="header__link">Feed catalog</a>
+            <a href="/orders.html" class="header__link">Orders</a>
+            <a href="/credit.html" class="header__link">Credit</a>
+            <a href="/cart.html" class="header__cart">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cream)" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="header__cart-count" style="display:none;">0</span>
+            </a>
+            <a href="#" class="header__link" id="signOutLink">Sign out</a>
+        </nav>
+    </header>
+
+    <main class="dash">
+        <div class="dash__inner">
+
+            <!-- Header -->
+            <div class="dash__header">
+                <div>
+                    <h1 class="dash__greeting" id="greeting">Welcome back.</h1>
+                    <p class="dash__subtitle" id="greetingSub">Here's what's happening with your orders.</p>
+                </div>
+                <div class="dash__actions">
+                    <a href="/catalog.html" class="btn btn--primary">Order feed &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="dash-stats" id="statsRow">
+                <div class="dash-stat">
+                    <div class="dash-stat__value" id="statOrders">—</div>
+                    <div class="dash-stat__label">Total orders</div>
+                </div>
+                <div class="dash-stat">
+                    <div class="dash-stat__value" id="statActive">—</div>
+                    <div class="dash-stat__label">Active deliveries</div>
+                </div>
+                <div class="dash-stat">
+                    <div class="dash-stat__value" id="statSpent">—</div>
+                    <div class="dash-stat__label">Total spent</div>
+                </div>
+                <div class="dash-stat">
+                    <div class="dash-stat__value" id="statCredit">—</div>
+                    <div class="dash-stat__label">Credit available</div>
+                </div>
+            </div>
+
+            <!-- Active Orders -->
+            <div class="dash-section" id="activeSection">
+                <div class="dash-section__header">
+                    <h2 class="dash-section__title">Active orders</h2>
+                    <a href="/orders.html" class="dash-section__link">View all orders</a>
+                </div>
+                <div id="activeOrders">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Quick Reorder -->
+            <div class="dash-section" id="reorderSection" style="display:none;">
+                <div class="dash-section__header">
+                    <h2 class="dash-section__title">Order again</h2>
+                </div>
+                <div class="dash-reorder" id="reorderGrid"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__grid">
+                <div>
+                    <img src="/images/RTG_Logo_-removebg-preview.png" alt="RTG" style="height:48px;margin-bottom:8px;filter:brightness(10);">
+                    <div style="font-family:var(--font-display);font-weight:500;font-size:1.125rem;">RTG Livestock Feeds</div>
+                    <p class="footer__tagline">Quality livestock feed from vetted Nigerian mills. Delivered to your farm gate, every week.</p>
+                </div>
+                <div>
+                    <div class="footer__heading">Product</div>
+                    <ul class="footer__links">
+                        <li><a href="/catalog.html">Feed catalog</a></li>
+                        <li><a href="/how-it-works.html">How it works</a></li>
+                        <li><a href="/catalog.html">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer__heading">Company</div>
+                    <ul class="footer__links">
+                        <li><a href="/about.html">About</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer__heading">Legal</div>
+                    <ul class="footer__links">
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bar">
+                <span>&copy; 2026 RTG Livestock Feeds Ltd. Lagos, Nigeria.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/cart.js"></script>
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('mainNav').classList.toggle('open');
+        });
+
+        // Auth guard
+        const user = getUser();
+        if (!user) { window.location.href = '/login.html'; }
+
+        // Sign out
+        document.getElementById('signOutLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            session.clear();
+            window.location.href = '/';
+        });
+
+        // Greeting
+        if (user) {
+            const hour = new Date().getHours();
+            const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+            const firstName = user.name ? user.name.split(' ')[0] : '';
+            document.getElementById('greeting').textContent = `${timeGreeting}, ${firstName}.`;
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            updateCartBadge();
+
+            // Fetch orders
+            const ordersResult = await api.get('/orders?limit=50');
+            const orders = ordersResult?.data?.orders || [];
+
+            // Stats
+            const totalOrders = orders.length;
+            const activeOrders = orders.filter(o => !['delivered', 'cancelled'].includes(o.delivery_status));
+            const totalSpent = orders.reduce((sum, o) => sum + Number(o.total_amount), 0);
+
+            document.getElementById('statOrders').textContent = totalOrders;
+            document.getElementById('statActive').textContent = activeOrders.length;
+            document.getElementById('statSpent').textContent = formatMoney(totalSpent);
+
+            // Credit
+            const creditResult = await api.get('/credit');
+            if (creditResult?.success) {
+                document.getElementById('statCredit').textContent = formatMoney(creditResult.data.available_credit);
+            } else {
+                document.getElementById('statCredit').textContent = '—';
+            }
+
+            // Active orders
+            const activeContainer = document.getElementById('activeOrders');
+            if (totalOrders === 0) {
+                // Empty state — first-time user
+                document.getElementById('greetingSub').textContent = 'You haven\'t placed any orders yet. Let\'s fix that.';
+                activeContainer.innerHTML = `
+                    <div class="dash-empty">
+                        <h3 class="dash-empty__title">No orders yet</h3>
+                        <p class="dash-empty__text">Browse the feed catalog to place your first order. Prices update every Monday.</p>
+                        <a href="/catalog.html" class="btn btn--primary">Browse feed catalog &rarr;</a>
+                    </div>
+                `;
+                return;
+            }
+
+            if (activeOrders.length === 0) {
+                activeContainer.innerHTML = '<p style="color:var(--stone-muted);font-size:0.9375rem;">No active orders right now.</p>';
+            } else {
+                activeContainer.innerHTML = activeOrders.slice(0, 5).map(o => {
+                    const itemCount = o.order_items?.length || 0;
+                    const itemText = itemCount === 1 ? '1 item' : itemCount + ' items';
+                    return `
+                        <div class="dash-order" onclick="window.location.href='/order-detail.html?id=${o.id}'">
+                            <div class="dash-order__top">
+                                <span class="dash-order__id">#${o.id.slice(0, 8)}</span>
+                                <span class="dash-order__date">${formatDate(o.created_at)}</span>
+                            </div>
+                            <div class="dash-order__items">${itemText}</div>
+                            <div class="dash-order__bottom">
+                                <span class="dash-order__total">${formatMoney(o.total_amount)}</span>
+                                <span class="badge badge--${o.delivery_status}">${o.delivery_status.replace('_', ' ')}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Quick reorder — show last delivered order's items
+            const delivered = orders.filter(o => o.delivery_status === 'delivered');
+            if (delivered.length > 0) {
+                const lastOrder = delivered[0];
+                const items = lastOrder.order_items || [];
+                if (items.length > 0) {
+                    document.getElementById('reorderSection').style.display = 'block';
+                    document.getElementById('reorderGrid').innerHTML = items.slice(0, 4).map(item => {
+                        const product = item.products || {};
+                        return `
+                            <div class="reorder-card">
+                                <img src="${product.image_url || ''}" alt="${product.name || 'Feed'}" class="reorder-card__img"
+                                     onerror="this.style.background='var(--divider)'">
+                                <div class="reorder-card__info">
+                                    <div class="reorder-card__name">${product.name || 'Feed product'}</div>
+                                    <div class="reorder-card__price">${formatMoney(item.unit_price)} &middot; Qty ${item.quantity}</div>
+                                </div>
+                                <button class="reorder-card__btn" onclick="addToCart({id:'${item.product_id}',name:'${(product.name||'').replace(/'/g,'')}',price:${item.unit_price},image_url:'${product.image_url||''}'})">Add to cart</button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        if (user) loadDashboard();
+    </script>
+    <script src="/js/loader.js"></script>
+</body>
+</html>

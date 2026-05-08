@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Explore Spaces — SpaceLogg</title>
+<meta name="description" content="Browse and book coworking spaces, cafes, libraries and hotel lounges near you. Filter by area, category, and amenities."/>
+<meta property="og:title" content="Explore Spaces — SpaceLogg"/>
+<meta property="og:description" content="Browse and book workspaces near you."/>
+<meta property="og:image" content="/branding/spacelogg-icon-512.png"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/branding/spacelogg-favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/branding/spacelogg-favicon-16.png"/>
+<link rel="icon" type="image/svg+xml" href="/branding/spacelogg-icon.svg"/>
+<link rel="apple-touch-icon" href="/branding/spacelogg-icon-256.png"/>
+<link rel="stylesheet" href="/css/main.css"/>
+<link rel="stylesheet" href="/css/mobile-fixes.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{padding-top:64px;}
+.dash-layout{display:grid;grid-template-columns:380px 1fr;height:calc(100vh - 64px);}
+.dash-sidebar{overflow-y:auto;border-right:0.5px solid var(--border);background:var(--parchment-light);}
+.dash-map{position:sticky;top:64px;height:calc(100vh - 64px);}
+#map{width:100%;height:100%;}
+.toolbar{padding:1.25rem 1.25rem 0;}
+.search-bar{display:flex;align-items:center;background:#fff;border:1px solid var(--border-strong);border-radius:12px;padding:6px 6px 6px 14px;margin-bottom:1rem;box-shadow:0 2px 8px rgba(28,26,22,0.05);}
+.search-input{flex:1;border:none;outline:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-primary);margin-left:8px;}
+.search-input::placeholder{color:var(--text-muted);}
+.search-btn{background:var(--charcoal);color:var(--parchment);border:none;border-radius:8px;padding:8px 16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;}
+.search-btn:hover{background:var(--amber);color:var(--charcoal);}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;}
+.filter-tab{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;border:0.5px solid var(--border-strong);font-size:12px;cursor:pointer;background:#fff;color:var(--text-secondary);transition:all 0.18s;font-family:'DM Sans',sans-serif;}
+.filter-tab:hover{border-color:var(--amber);color:var(--amber);}
+.filter-tab.active{background:var(--charcoal);color:var(--parchment);border-color:var(--charcoal);}
+.filter-dot{width:6px;height:6px;border-radius:50%;}
+.spaces-list{padding:0 1.25rem 1.25rem;display:flex;flex-direction:column;gap:1rem;}
+.results-count{font-size:12px;color:var(--text-muted);padding:0 1.25rem .75rem;}
+
+/* Space modal */
+.space-modal{max-width:580px;padding:0;max-height:90vh;overflow-y:auto;}
+.smodal-img{height:210px;position:relative;overflow:hidden;}
+.smodal-gallery{display:flex;transition:transform 0.3s ease;height:100%;}
+.smodal-gallery img{width:100%;height:100%;object-fit:cover;flex-shrink:0;}
+.gallery-btn{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.9);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--charcoal);z-index:2;transition:opacity 0.2s;}
+.gallery-btn:hover{background:#fff;}
+.gallery-btn.left{left:0.75rem;}
+.gallery-btn.right{right:3rem;}
+.gallery-dots{position:absolute;bottom:0.75rem;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:2;}
+.gallery-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;transition:background 0.2s;}
+.gallery-dot.active{background:#fff;}
+
+/* Week view calendar */
+.week-day{flex:1;text-align:center;padding:8px 4px;border-radius:10px;cursor:pointer;border:0.5px solid var(--border);transition:all 0.15s;background:#fff;min-width:0;}
+.week-day:hover{border-color:var(--amber);}
+.week-day.selected{background:var(--charcoal);color:var(--parchment);border-color:var(--charcoal);}
+.week-day.today{border-color:var(--amber);}
+.week-day-name{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;opacity:0.6;font-weight:500;}
+.week-day-num{font-size:16px;font-weight:600;line-height:1.4;}
+.smodal-close{position:absolute;top:1rem;right:1rem;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.92);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text-secondary);z-index:2;}
+.smodal-body{padding:1.5rem;}
+.modal-cat{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;font-size:11px;font-weight:500;margin-bottom:.75rem;}
+.modal-name{font-family:'DM Serif Display',serif;font-size:26px;color:var(--charcoal);margin-bottom:4px;}
+.modal-loc{font-size:13px;color:var(--text-muted);margin-bottom:1.25rem;}
+.modal-section{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:500;margin:1.25rem 0 10px;}
+.modal-amenities{display:flex;flex-wrap:wrap;gap:8px;}
+.modal-amenity{font-size:13px;color:var(--text-secondary);background:var(--parchment);padding:6px 12px;border-radius:8px;border:0.5px solid var(--border);}
+.modal-hours-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:0.5px solid var(--border);color:var(--text-secondary);}
+.modal-hours-row:last-child{border-bottom:none;}
+.modal-hours-row span:last-child{color:var(--text-primary);font-weight:500;}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.25rem;border-top:0.5px solid var(--border);margin-top:1rem;gap:8px;flex-wrap:wrap;}
+.modal-price strong{font-size:22px;font-weight:500;}
+.modal-price .unit{font-size:13px;color:var(--text-muted);}
+.review-item{padding:10px 0;border-bottom:0.5px solid var(--border);}
+.review-item:last-child{border-bottom:none;}
+.star-picker{display:flex;gap:4px;margin-bottom:8px;}
+.star-picker span{font-size:24px;cursor:pointer;color:var(--border-strong);transition:color 0.1s;}
+.star-picker span.active{color:var(--amber);}
+
+/* Booking modal */
+.booking-modal{max-width:460px;}
+.time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1.25rem;}
+.time-slot{padding:8px 4px;border:0.5px solid var(--border-strong);border-radius:8px;font-size:12px;text-align:center;cursor:pointer;transition:all 0.18s;background:#fff;color:var(--text-secondary);font-family:'DM Sans',sans-serif;}
+.time-slot:hover{border-color:var(--amber);color:var(--amber);}
+.time-slot.selected{background:var(--amber);color:var(--charcoal);border-color:var(--amber);font-weight:500;}
+.time-slot.booked{background:var(--parchment);color:var(--text-muted);cursor:not-allowed;opacity:0.5;}
+.booking-summary{background:var(--parchment-light);border-radius:10px;padding:1rem;border:0.5px solid var(--border);margin-bottom:1.25rem;}
+.booking-summary-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;}
+.booking-summary-row span:last-child{font-weight:500;color:var(--charcoal);}
+
+/* Edit space modal */
+.edit-modal{max-width:560px;}
+
+@media(max-width:900px){
+  .dash-layout{grid-template-columns:1fr;height:auto;}
+  .dash-map{position:relative;top:0;height:40vh;}
+  .space-modal{max-width:100%;max-height:100vh;border-radius:0;}
+  .smodal-img{height:180px;}
+  .week-day-num{font-size:14px;}
+  .gallery-btn{width:28px;height:28px;font-size:12px;}
+  .filter-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;}
+  .filter-tab{flex-shrink:0;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="nav-logomark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="10" r="5" stroke="#1C1A16" stroke-width="2"/><circle cx="12" cy="10" r="2" fill="#1C1A16"/><path d="M12 15L12 22" stroke="#1C1A16" stroke-width="2" stroke-linecap="round"/><path d="M8 21Q12 18.5 16 21" stroke="#1C1A16" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
+    <div class="nav-wordmark">Space<span>Logg</span></div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links"><a href="/dashboard.html" style="color:var(--amber);font-weight:500;">Explore</a><a href="/space-admin/landing.html">HostApp</a></div>
+    <div class="notif-wrap" id="nav-notif-wrap" style="display:none;">
+      <div class="notif-bell" onclick="toggleNotifDropdown()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="notif-badge" id="notif-badge"></span></div>
+      <div class="notif-dropdown" id="notif-dropdown"><div class="notif-header"><span class="notif-title">Notifications</span><button class="notif-mark-all" onclick="markAllRead()">Mark all read</button></div><div class="notif-list" id="notif-list"></div></div>
+    </div>
+    <div id="nav-auth-btns" style="display:flex;gap:8px;"><button onclick="window.location.href='/?login=1'" class="btn btn-ghost btn-sm">Sign in</button><button onclick="window.location.href='/?register=1'" class="btn btn-primary btn-sm">Sign up</button></div>
+    <div id="nav-user-area" style="display:none;align-items:center;gap:8px;"><a href="/profile.html" class="nav-avatar" id="nav-avatar">U</a></div>
+  </div>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="/dashboard.html">Explore</a>  <div class="drawer-auth" id="drawer-auth-btns">
+          <button onclick="window.location.href='/?login=1'" class="btn btn-outline">Sign in</button>
+          <button onclick="window.location.href='/?login=1'" class="btn btn-primary">Sign up</button>
+        </div>
+        <a href="/profile.html" id="drawer-profile-link" style="display:none;">My profile</a>
+        <button onclick="logout()" id="drawer-logout-btn" style="display:none;">Sign out</button>
+</div>
+
+<div class="dash-layout">
+  <div class="dash-sidebar" style="overflow-y:auto;-webkit-overflow-scrolling:touch;">
+    <div class="toolbar">
+      <div class="search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;opacity:0.4"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="search-input" id="search" style="font-size:16px;" placeholder="Search spaces…" oninput="debounceSearch()"/>
+        <button class="search-btn" onclick="doSearch()">Search</button>
+        <button class="search-btn" onclick="findNearMe()" title="Spaces near me" style="background:transparent;color:var(--text-muted);padding:8px;font-size:16px;">📍</button>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter('',this)">All</button>
+        <button class="filter-tab" onclick="setFilter('cafe',this)"><span class="filter-dot" style="background:var(--amber)"></span>Cafés</button>
+        <button class="filter-tab" onclick="setFilter('coworking',this)"><span class="filter-dot" style="background:var(--green)"></span>Coworking</button>
+        <button class="filter-tab" onclick="setFilter('library',this)"><span class="filter-dot" style="background:var(--indigo)"></span>Libraries</button>
+        <button class="filter-tab" onclick="setFilter('hotel',this)"><span class="filter-dot" style="background:var(--teak)"></span>Hotels</button>
+        <select class="filter-tab" id="area-filter" onchange="setAreaFilter(this.value)" style="border:0.5px solid var(--border-strong);padding:6px 10px;font-size:12px;cursor:pointer;border-radius:20px;background:#fff;font-family:'DM Sans',sans-serif;">
+          <option value="">All areas</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-count" id="results-count"></div>
+    <div class="spaces-list" id="spaces-list"></div>
+  </div>
+  <div class="dash-map"><div id="map"></div></div>
+</div>
+
+<!-- SPACE DETAIL MODAL -->
+<div class="modal-overlay" id="space-modal" onclick="if(event.target.id==='space-modal')closeSpaceModal()" style="-webkit-overflow-scrolling:touch;">
+  <div class="modal space-modal" id="space-modal-body"></div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="booking-modal" onclick="if(event.target.id==='booking-modal')closeBookingModal()">
+  <div class="modal booking-modal">
+    <button class="modal-close" onclick="closeBookingModal()">✕</button>
+    <div style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:.25rem;">Book a spot</div>
+    <div id="booking-space-name" style="font-size:14px;color:var(--text-muted);margin-bottom:1.5rem;"></div>
+    <div class="form-group">
+      <label class="form-label">Select a date</label>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <button class="btn btn-outline btn-sm" onclick="shiftWeek(-1)" style="padding:4px 8px;">‹</button>
+        <div id="week-view" style="display:flex;gap:4px;flex:1;"></div>
+        <button class="btn btn-outline btn-sm" onclick="shiftWeek(1)" style="padding:4px 8px;">›</button>
+      </div>
+      <input class="form-input" type="date" id="booking-date" onchange="loadAvailability()" min="" style="display:none;"/>
+    </div>
+    <div id="slots-section" style="display:none;">
+      <label class="form-label" style="margin-bottom:8px;">Select time slot</label>
+      <div class="time-slots" id="time-slots"></div>
+    </div>
+    <div id="booking-summary" style="display:none;">
+      <div class="booking-summary" id="booking-summary-box"></div>
+      <div class="form-group">
+        <label class="form-label">Guests <span id="capacity-hint" style="color:var(--text-muted);font-weight:400;"></span></label>
+        <input class="form-input" type="number" id="booking-guests" value="1" min="1" max="20" onchange="updateGuestPrice()" oninput="updateGuestPrice()"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Note <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <textarea class="form-textarea" id="booking-note" placeholder="Any special requirements…" style="min-height:60px;"></textarea>
+      </div>
+    </div>
+    <!-- Promo code -->
+    <div id="promo-section" style="display:none;margin-top:8px;">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;cursor:pointer;" onclick="document.getElementById('promo-input-wrap').style.display=document.getElementById('promo-input-wrap').style.display==='none'?'flex':'none'">🏷️ Have a promo code?</div>
+      <div id="promo-input-wrap" style="display:none;gap:8px;align-items:center;">
+        <input class="form-input" id="promo-code" placeholder="Enter code" style="flex:1;margin:0;text-transform:uppercase;"/>
+        <button type="button" class="btn btn-outline btn-sm" onclick="applyPromo()">Apply</button>
+      </div>
+      <div id="promo-result" style="display:none;font-size:13px;margin-top:6px;padding:8px 12px;border-radius:var(--radius);"></div>
+    </div>
+    <!-- Auto offer banner -->
+    <div id="auto-offer-banner" style="display:none;background:rgba(232,137,26,0.08);border:1px solid rgba(232,137,26,0.2);border-radius:var(--radius);padding:10px 14px;margin-top:8px;font-size:13px;color:var(--amber);"></div>
+    <div id="booking-error" class="alert alert-error"></div>
+    <button class="btn btn-amber btn-full" id="confirm-booking-btn" onclick="confirmBooking()" style="display:none;">Confirm booking →</button>
+  </div>
+</div>
+
+<!-- EDIT SPACE MODAL -->
+<div class="modal-overlay" id="edit-modal" onclick="if(event.target.id==='edit-modal')closeEditModal()">
+  <div class="modal edit-modal" style="max-height:90vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeEditModal()">✕</button>
+    <div style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:1.5rem;">Edit listing</div>
+    <div id="edit-form-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/app.js"></script>
+<script>
+let activeFilter='', activeArea='', searchTimer=null, mapInstance=null, mapMarkers={}, savedIds=new Set(), selectedRating=0;
+let currentBookingSpace=null, selectedStart=null, selectedEnd=null, bookedSlots=[], currentBookingPrice=null, currentOffer=null;
+
+async function init() {
+  renderNav();
+  await loadSavedIds();
+  await loadAreas();
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+  if (q) document.getElementById('search').value = q;
+  await loadSpaces(q ? {q} : {});
+  initMap();
+  const openId = params.get('open');
+  if (openId) { setTimeout(() => openSpace(parseInt(openId)), 300); }
+}
+
+async function loadAreas() {
+  try {
+    const { areas } = await apiFetch('/spaces/areas');
+    const sel = document.getElementById('area-filter');
+    sel.innerHTML = '<option value="">All areas</option>' + areas.map(a => `<option value="${a}">${a}</option>`).join('');
+  } catch {}
+}
+
+function setAreaFilter(area) {
+  activeArea = area;
+  doSearch();
+}
+
+async function loadSpaces(params={}) {
+  const qs = new URLSearchParams(params).toString();
+  const { spaces, total } = await apiFetch('/spaces'+(qs?'?'+qs:''));
+  document.getElementById('results-count').textContent = `${total} space${total!==1?'s':''} found`;
+  const list = document.getElementById('spaces-list');
+  if (!spaces.length) { list.innerHTML='<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-title">No spaces found</div><div class="empty-sub">Try a different filter or search.</div></div>'; renderMarkers([]); return; }
+  list.innerHTML = spaces.map(s=>`
+    <div class="space-card" id="card-${s.id}" onclick="openSpace(${s.id})">
+      <div style="height:130px;background:${s.images&&s.images.length?`url('${s.images[0]}') center/cover no-repeat`:catGrad(s.category)};position:relative;">
+        <span class="card-cat-badge">${catIcon(s.category)} ${catLabel(s.category)}</span>
+        <span class="card-dist">📍 ${s.area ? s.area+', ' : ''}${s.city}</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+          <div class="card-name">${s.name}</div>
+          <div style="font-size:12px;font-weight:500;flex-shrink:0;color:var(--charcoal);">★ ${s.rating||'—'}</div>
+        </div>
+        <div class="card-location">${s.address}</div>
+        <div class="card-amenities">${s.amenities.slice(0,3).map(a=>`<span class="amenity-tag">${a}</span>`).join('')}${s.amenities.length>3?`<span class="amenity-tag">+${s.amenities.length-3}</span>`:''}</div>
+        <div class="card-footer">
+          <div class="card-price">${s.walkin_price?`<span style="text-decoration:line-through;color:var(--text-muted);font-size:12px;margin-right:4px;">${s.walkin_price}</span>`:''}<strong>${s.price||'Free'}</strong><span> ${s.price_unit||''}</span></div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <button class="btn btn-amber btn-sm" onclick="event.stopPropagation();openSpace(${s.id})">Book</button>
+            <button class="save-btn ${savedIds.has(s.id)?'saved':''}" onclick="toggleSave(event,${s.id})" style="font-size:18px;min-width:36px;min-height:36px;">${savedIds.has(s.id)?'♥':'♡'}</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  renderMarkers(spaces);
+}
+
+function initMap() {
+  if (mapInstance) return;
+  mapInstance = L.map('map').setView([7.3775,3.9470],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(mapInstance);
+}
+function renderMarkers(spaces) {
+  if (!mapInstance) return;
+  Object.values(mapMarkers).forEach(m=>m.remove()); mapMarkers={};
+  spaces.forEach(s=>{
+    if (!s.lat||!s.lng) return;
+    const icon=L.divIcon({className:'',html:`<div style="width:32px;height:32px;border-radius:50% 50% 50% 0;background:${catColor(s.category)};border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.2);transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="transform:rotate(45deg);font-size:13px;">${catIcon(s.category)}</span></div>`,iconSize:[32,32],iconAnchor:[16,32],popupAnchor:[0,-32]});
+    const m=L.marker([s.lat,s.lng],{icon}).addTo(mapInstance)
+      .bindPopup(`<div style="font-family:'DM Sans',sans-serif;min-width:180px;"><div style="font-weight:500;font-size:14px;margin-bottom:2px;">${s.name}</div><div style="font-size:12px;color:#6B6456;margin-bottom:8px;">${s.address}</div><div style="font-size:12px;">★ ${s.rating} · ${s.price||'Free'}${s.price_unit||''}</div><button onclick="openSpace(${s.id})" style="margin-top:8px;background:#1C1A16;color:#F5EDD8;border:none;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;width:100%;">View details</button></div>`,{maxWidth:220});
+    m.on('click',()=>{document.querySelectorAll('.space-card').forEach(c=>c.classList.remove('active'));const card=document.getElementById('card-'+s.id);if(card){card.classList.add('active');card.scrollIntoView({behavior:'smooth',block:'nearest'});}});
+    mapMarkers[s.id]=m;
+  });
+}
+
+function setFilter(cat,el){activeFilter=cat;document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');doSearch();}
+function debounceSearch(){clearTimeout(searchTimer);searchTimer=setTimeout(doSearch,400);}
+function doSearch(){const q=document.getElementById('search').value;const p={};if(activeFilter)p.category=activeFilter;if(activeArea)p.area=activeArea;if(q)p.q=q;loadSpaces(p);}
+
+async function findNearMe() {
+  if (!navigator.geolocation) { toast('Geolocation not supported by your browser','error'); return; }
+  toast('Finding spaces near you...','info');
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    try {
+      const { latitude, longitude } = pos.coords;
+      const { spaces, total } = await apiFetch(`/spaces/nearby?lat=${latitude}&lng=${longitude}&radius=15`);
+      document.getElementById('results-count').textContent = `${total} space${total!==1?'s':''} near you`;
+      const list = document.getElementById('spaces-list');
+      if (!spaces.length) { list.innerHTML='<div class="empty-state"><div class="empty-icon">📍</div><div class="empty-title">No spaces nearby</div><div class="empty-sub">Try expanding your search or browse all spaces.</div></div>'; renderMarkers([]); return; }
+      list.innerHTML = spaces.map(s=>`
+        <div class="space-card" id="card-${s.id}" onclick="openSpace(${s.id})">
+          <div style="height:130px;background:${s.images&&s.images.length?`url('${s.images[0]}') center/cover no-repeat`:catGrad(s.category)};position:relative;">
+            <span class="card-cat-badge">${catIcon(s.category)} ${catLabel(s.category)}</span>
+            <span class="card-dist">📍 ${s.area ? s.area+', ' : ''}${s.city}</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <div class="card-name">${s.name}</div>
+              <div style="font-size:12px;font-weight:500;flex-shrink:0;color:var(--charcoal);">★ ${s.rating||'—'}</div>
+            </div>
+            <div class="card-location">${s.address}</div>
+            <div class="card-amenities">${s.amenities.slice(0,3).map(a=>`<span class="amenity-tag">${a}</span>`).join('')}${s.amenities.length>3?`<span class="amenity-tag">+${s.amenities.length-3}</span>`:''}</div>
+            <div class="card-footer">
+              <div class="card-price">${s.walkin_price?`<span style="text-decoration:line-through;color:var(--text-muted);font-size:12px;margin-right:4px;">${s.walkin_price}</span>`:''}<strong>${s.price||'Free'}</strong><span> ${s.price_unit||''}</span></div>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <button class="btn btn-amber btn-sm" onclick="event.stopPropagation();openSpace(${s.id})">Book</button>
+                <button class="save-btn ${savedIds.has(s.id)?'saved':''}" onclick="toggleSave(event,${s.id})" style="font-size:18px;min-width:36px;min-height:36px;">${savedIds.has(s.id)?'♥':'♡'}</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+      renderMarkers(spaces);
+      if (mapInstance) mapInstance.setView([latitude, longitude], 13);
+    } catch(err) { toast('Failed to find nearby spaces','error'); }
+  }, () => { toast('Location access denied','error'); }, { enableHighAccuracy: true, timeout: 10000 });
+}
+
+async function openSpace(id) {
+  const {space,saved,reviews}=await apiFetch('/spaces/'+id);
+  if(space.lat&&space.lng&&mapInstance){mapInstance.setView([space.lat,space.lng],15,{animate:true});if(mapMarkers[id])mapMarkers[id].openPopup();}
+  const loggedIn=Auth.loggedIn();
+  const user=Auth.getUser();
+  const isOwner = loggedIn && user && user.role === 'owner' && space.owner_id === user.id;
+  let hasBooked = false;
+  if (loggedIn) { try { const b = await apiFetch(`/bookings?space_id=${id}`); hasBooked = b.bookings && b.bookings.some(bk => bk.status === 'confirmed' || bk.status === 'paid'); } catch {} }
+
+  document.getElementById('space-modal-body').innerHTML=`
+    <div class="smodal-img" style="${!space.images||!space.images.length?'background:'+catGrad(space.category):''}" id="smodal-img-wrap">
+      ${space.images&&space.images.length ? `
+        <div class="smodal-gallery" id="smodal-gallery">${space.images.map(img=>`<img src="${img}" alt=""/>`).join('')}</div>
+        ${space.images.length>1?`<button class="gallery-btn left" onclick="galleryNav(-1)">‹</button><button class="gallery-btn right" onclick="galleryNav(1)">›</button>
+        <div class="gallery-dots">${space.images.map((_,i)=>`<span class="gallery-dot${i===0?' active':''}" onclick="galleryGo(${i})"></span>`).join('')}</div>`:''}
+      ` : ''}
+      <button class="smodal-close" onclick="closeSpaceModal()">✕</button>
+    </div>
+    <div class="smodal-body">
+      <span class="modal-cat" style="background:${catColorLight(space.category)};color:${catColorDark(space.category)};">${catIcon(space.category)} ${catLabel(space.category)}</span>
+      <div class="modal-name">${space.name}</div>
+      <div class="modal-loc">📍 ${space.address}${space.area ? ', '+space.area : ''}, ${space.city}</div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem;">${space.description||''}</p>
+      ${space.capacity ? `<div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);background:var(--parchment);padding:6px 12px;border-radius:20px;margin-bottom:1rem;">👥 Up to ${space.capacity} ${space.capacity===1?'person':'people'}</div>` : ''}
+      <div id="space-offers-${space.id}"></div>
+      <div class="modal-section">Amenities</div>
+      <div class="modal-amenities">${space.amenities.map(a=>`<span class="modal-amenity">✓ ${a}</span>`).join('')||'<span style="font-size:13px;color:var(--text-muted)">Not listed</span>'}</div>
+      <div class="modal-section">Opening hours</div>
+      <div>${Object.entries(space.hours).map(([d,h])=>`<div class="modal-hours-row"><span>${d}</span><span>${h}</span></div>`).join('')||'<div style="font-size:13px;color:var(--text-muted)">Not listed</div>'}</div>
+      ${reviews.length?`<div class="modal-section">Reviews (${reviews.length})</div><div>${reviews.slice(0,3).map(r=>`<div class="review-item"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;"><span style="font-size:13px;font-weight:500;">${r.user_name}</span><span style="color:var(--amber);font-size:12px;">${'★'.repeat(r.rating)}</span></div>${r.comment?`<div style="font-size:13px;color:var(--text-secondary)">${r.comment}</div>`:''}</div>`).join('')}</div>`:''}
+      ${hasBooked?`<div class="modal-section">Leave a review</div>
+        <div class="star-picker" id="stars-${space.id}">${[1,2,3,4,5].map(i=>`<span onclick="setRating(${i},'${space.id}')" id="star-${space.id}-${i}">★</span>`).join('')}</div>
+        <textarea class="form-textarea" id="rev-comment-${space.id}" placeholder="Share your experience…" style="min-height:70px;margin-bottom:8px;"></textarea>
+        <button class="btn btn-outline btn-sm" onclick="submitReview(${space.id})">Submit review</button>`
+      :loggedIn?'<div style="font-size:12px;color:var(--text-muted);margin-top:1rem;">Book this space to leave a review.</div>':''}
+      <div class="modal-footer">
+        <div class="modal-price">${space.walkin_price?`<span style="text-decoration:line-through;color:var(--text-muted);font-weight:400;margin-right:6px;">${space.walkin_price}</span>`:''}<strong>${space.price||'Free'}</strong>${space.price_unit?`<span class="unit"> ${space.price_unit}</span>`:''} ${space.walkin_price?`<span style="font-size:11px;background:rgba(232,137,26,0.15);color:var(--amber);padding:2px 8px;border-radius:10px;margin-left:6px;">SpaceLogg Price</span>`:''}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm save-btn ${saved?'saved':''}" id="modal-save-${space.id}" onclick="toggleSave(event,${space.id},true)">${saved?'♥ Saved':'♡ Save'}</button>
+          ${isOwner?`<button class="btn btn-outline btn-sm" onclick="openEditModal(${space.id})">Edit listing</button>`:''}
+          ${loggedIn?`<button class="btn btn-amber btn-sm" onclick="openBookingModal(${JSON.stringify(space).replace(/"/g,'&quot;')})">Book now →</button>`:`<a href="/?login=1" class="btn btn-amber btn-sm">Sign up to book →</a>`}
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('space-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+
+  // Load offers for this space
+  try {
+    const {offers} = await apiFetch(`/offers/space/${space.id}`);
+    const container = document.getElementById(`space-offers-${space.id}`);
+    if (offers && offers.length && container) {
+      container.innerHTML = offers.map(o => {
+        let label = '';
+        if (o.type === 'discount_code') label = `Have a promo code? Enter it at checkout.`;
+        else if (o.type === 'time_based') label = `${o.title} — ${o.discount_percent}% off!`;
+        else if (o.type === 'first_time') label = `First time here? Get ${o.discount_percent}% off!`;
+        else if (o.type === 'happy_hour') label = `Happy hour: ${o.discount_percent}% off (${o.hh_start_time}–${o.hh_end_time})`;
+        else if (o.type === 'bundle') label = `Book ${o.bundle_buy} days, get ${o.bundle_free} free!`;
+        else label = o.title;
+        return `<div style="background:rgba(232,137,26,0.08);border:1px solid rgba(232,137,26,0.2);border-radius:var(--radius);padding:10px 14px;margin-bottom:8px;font-size:13px;color:var(--amber);display:flex;align-items:center;gap:8px;">🏷️ ${label}</div>`;
+      }).join('');
+    }
+  } catch {}
+}
+function closeSpaceModal(){document.getElementById('space-modal').classList.remove('open');document.body.style.overflow='';}
+
+let galleryIdx=0;
+function galleryNav(dir){
+  const gallery=document.getElementById('smodal-gallery');
+  if(!gallery)return;
+  const count=gallery.children.length;
+  galleryIdx=(galleryIdx+dir+count)%count;
+  galleryGo(galleryIdx);
+}
+function galleryGo(idx){
+  const gallery=document.getElementById('smodal-gallery');
+  if(!gallery)return;
+  galleryIdx=idx;
+  gallery.style.transform=`translateX(-${idx*100}%)`;
+  document.querySelectorAll('.gallery-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+}
+function setRating(val,id){selectedRating=val;for(let i=1;i<=5;i++){const s=document.getElementById(`star-${id}-${i}`);if(s)s.classList.toggle('active',i<=val);}}
+async function submitReview(spaceId){
+  if(!selectedRating){toast('Please select a rating','error');return;}
+  try{await apiFetch(`/spaces/${spaceId}/reviews`,{method:'POST',body:JSON.stringify({rating:selectedRating,comment:document.getElementById(`rev-comment-${spaceId}`)?.value})});toast('Review submitted! ⭐','success');selectedRating=0;}catch(err){toast(err.message,'error');}
+}
+
+// ── BOOKING ──
+let weekStart = new Date();
+weekStart.setHours(0,0,0,0);
+
+function openBookingModal(space) {
+  currentBookingSpace=space; selectedStart=null; selectedEnd=null;
+  weekStart = new Date(); weekStart.setHours(0,0,0,0);
+  document.getElementById('booking-space-name').textContent=space.name+' · '+space.address;
+  document.getElementById('booking-date').min=new Date().toISOString().split('T')[0];
+  document.getElementById('booking-date').value='';
+  document.getElementById('slots-section').style.display='none';
+  document.getElementById('booking-summary').style.display='none';
+  document.getElementById('confirm-booking-btn').style.display='none';
+  document.getElementById('booking-error').style.display='none';
+  const cap = currentBookingSpace.capacity || 20;
+  const guestInput = document.getElementById('booking-guests');
+  guestInput.max = cap;
+  guestInput.value = 1;
+  document.getElementById('capacity-hint').textContent = `(max ${cap})`;
+  document.getElementById('space-modal').classList.remove('open');
+  document.getElementById('booking-modal').classList.add('open');
+  renderWeek();
+}
+
+function renderWeek() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const container = document.getElementById('week-view');
+  const selected = document.getElementById('booking-date').value;
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(weekStart);
+    d.setDate(d.getDate() + i);
+    if (d < today) { html += `<div class="week-day" style="opacity:0.3;cursor:default;"><div class="week-day-name">${days[d.getDay()]}</div><div class="week-day-num">${d.getDate()}</div></div>`; continue; }
+    const iso = d.toISOString().split('T')[0];
+    const isSelected = iso === selected;
+    const isToday = d.getTime() === today.getTime();
+    html += `<div class="week-day${isSelected?' selected':''}${isToday?' today':''}" onclick="selectWeekDay('${iso}')"><div class="week-day-name">${days[d.getDay()]}</div><div class="week-day-num">${d.getDate()}</div></div>`;
+  }
+  container.innerHTML = html;
+}
+
+function selectWeekDay(iso) {
+  document.getElementById('booking-date').value = iso;
+  renderWeek();
+  loadAvailability();
+}
+
+function shiftWeek(dir) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  weekStart.setDate(weekStart.getDate() + dir * 7);
+  if (weekStart < today) weekStart = new Date(today);
+  renderWeek();
+}
+function closeBookingModal(){document.getElementById('booking-modal').classList.remove('open');document.body.style.overflow='';}
+
+const TIME_SLOTS=[
+  {label:'8:00 AM',start:'08:00',end:'10:00'},{label:'10:00 AM',start:'10:00',end:'12:00'},
+  {label:'12:00 PM',start:'12:00',end:'14:00'},{label:'2:00 PM',start:'14:00',end:'16:00'},
+  {label:'4:00 PM',start:'16:00',end:'18:00'},{label:'6:00 PM',start:'18:00',end:'20:00'},
+  {label:'Full day',start:'08:00',end:'18:00'},{label:'Half day AM',start:'08:00',end:'13:00'},
+];
+
+async function loadAvailability() {
+  const date=document.getElementById('booking-date').value;
+  if (!date) return;
+  try {
+    const {bookedSlots:bs}=await apiFetch(`/bookings/availability/${currentBookingSpace.id}?date=${date}`);
+    bookedSlots=bs;
+    document.getElementById('slots-section').style.display='block';
+    document.getElementById('time-slots').innerHTML=TIME_SLOTS.map((s,i)=>{
+      const isBooked=bs.some(b=>!(s.end<=b.start_time||s.start>=b.end_time));
+      return `<button class="time-slot ${isBooked?'booked':''}" onclick="${isBooked?'':'selectSlot('+i+')'}" ${isBooked?'disabled':''}>${s.label}</button>`;
+    }).join('');
+    selectedStart=null; selectedEnd=null;
+    document.getElementById('booking-summary').style.display='none';
+    document.getElementById('confirm-booking-btn').style.display='none';
+  } catch(err){toast('Could not check availability','error');}
+}
+
+function calcPrice(space, slot) {
+  const hours = (parseInt(slot.end) - parseInt(slot.start));
+  const hourly = space.price_hourly ? parseInt(space.price_hourly.replace(/[^\d]/g,'')) : 0;
+  const daily = space.price ? parseInt(space.price.replace(/[^\d]/g,'')) : 0;
+  if (!daily && !hourly) return {amount:0, display:'Free'};
+  // Full day or half day
+  if (slot.label === 'Full day') return {amount:daily, display:space.price};
+  if (slot.label.startsWith('Half day')) return {amount:Math.round(daily*0.6), display:`₦${Math.round(daily*0.6).toLocaleString()}`};
+  // Hourly slots (2hr blocks)
+  if (hourly) return {amount:hourly*hours, display:`₦${(hourly*hours).toLocaleString()}`};
+  // Fallback: prorate daily rate (assuming 10hr day)
+  const perHour = Math.round(daily / 10);
+  const total = perHour * hours;
+  return {amount:total, display:`₦${total.toLocaleString()}`};
+}
+let selectedSlotIdx = null;
+function selectSlot(idx) {
+  selectedSlotIdx = idx;
+  document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));
+  document.querySelectorAll('.time-slot')[idx].classList.add('selected');
+  const slot=TIME_SLOTS[idx];
+  selectedStart=slot.start; selectedEnd=slot.end;
+  document.getElementById('booking-summary').style.display='block';
+  document.getElementById('confirm-booking-btn').style.display='flex';
+  updateGuestPrice();
+}
+async function updateGuestPrice() {
+  if (selectedSlotIdx === null) return;
+  const slot = TIME_SLOTS[selectedSlotIdx];
+  const guests = Math.max(1, parseInt(document.getElementById('booking-guests').value) || 1);
+  const cap = currentBookingSpace.capacity || 20;
+  if (guests > cap) document.getElementById('booking-guests').value = cap;
+  const basePrice = calcPrice(currentBookingSpace, slot);
+  const totalAmount = basePrice.amount * Math.min(guests, cap);
+  const totalDisplay = totalAmount === 0 ? 'Free' : `₦${totalAmount.toLocaleString()}`;
+  const date = document.getElementById('booking-date').value;
+
+  // Show promo section
+  document.getElementById('promo-section').style.display = totalAmount > 0 ? 'block' : 'none';
+
+  // Auto-detect offers
+  let discountAmount = 0, offerLabel = '';
+  currentOffer = null;
+  if (Auth.loggedIn() && totalAmount > 0) {
+    try {
+      const r = await apiFetch('/offers/validate', {method:'POST', body:JSON.stringify({
+        space_id: currentBookingSpace.id, date, start_time: slot.start, end_time: slot.end,
+        base_amount: totalAmount
+      })});
+      if (r.valid) {
+        currentOffer = {id: r.offer_id, discount: r.discount_amount};
+        discountAmount = r.discount_amount;
+        offerLabel = `🏷️ ${r.offer_title} (-${r.discount_percent||Math.round(r.discount_amount/totalAmount*100)}%)`;
+      }
+    } catch {}
+  }
+
+  const finalAmount = Math.max(0, totalAmount - discountAmount);
+  const finalDisplay = finalAmount === 0 ? 'Free' : `₦${finalAmount.toLocaleString()}`;
+  currentBookingPrice = {amount: finalAmount, display: finalDisplay, baseAmount: totalAmount};
+
+  let summaryHtml = `
+    <div class="booking-summary-row"><span>Space</span><span>${currentBookingSpace.name}</span></div>
+    <div class="booking-summary-row"><span>Date</span><span>${new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric'})}</span></div>
+    <div class="booking-summary-row"><span>Time</span><span>${slot.label} (${slot.start}–${slot.end})</span></div>
+    <div class="booking-summary-row"><span>Guests</span><span>${Math.min(guests, cap)}</span></div>
+    <div class="booking-summary-row"><span>Subtotal</span><span>${basePrice.display} × ${Math.min(guests, cap)} = ${totalDisplay}</span></div>`;
+  if (discountAmount > 0) {
+    summaryHtml += `<div class="booking-summary-row" style="color:var(--amber);"><span>Discount</span><span>-₦${discountAmount.toLocaleString()}</span></div>
+    <div class="booking-summary-row"><span><strong>Total</strong></span><span><strong>${finalDisplay}</strong></span></div>`;
+  }
+  document.getElementById('booking-summary-box').innerHTML = summaryHtml;
+
+  // Auto offer banner
+  const banner = document.getElementById('auto-offer-banner');
+  if (offerLabel) { banner.textContent = offerLabel; banner.style.display = 'block'; }
+  else { banner.style.display = 'none'; }
+
+  const btn = document.getElementById('confirm-booking-btn');
+  btn.textContent = finalAmount === 0 ? 'Confirm booking →' : `Pay & Book (${finalDisplay}) →`;
+}
+
+async function applyPromo() {
+  const code = document.getElementById('promo-code').value.trim();
+  const result = document.getElementById('promo-result');
+  if (!code) { result.style.display = 'block'; result.style.background = 'rgba(244,67,54,0.08)'; result.style.color = '#D32F2F'; result.textContent = 'Enter a code'; return; }
+  if (!currentBookingPrice || selectedSlotIdx === null) return;
+  const slot = TIME_SLOTS[selectedSlotIdx];
+  const date = document.getElementById('booking-date').value;
+  const baseAmount = currentBookingPrice.baseAmount || currentBookingPrice.amount;
+  try {
+    const r = await apiFetch('/offers/validate', {method:'POST', body:JSON.stringify({
+      space_id: currentBookingSpace.id, code, date, start_time: slot.start, end_time: slot.end,
+      base_amount: baseAmount
+    })});
+    if (r.valid) {
+      currentOffer = {id: r.offer_id, discount: r.discount_amount, code};
+      result.style.display = 'block'; result.style.background = 'rgba(76,175,80,0.08)'; result.style.color = '#4CAF50';
+      result.textContent = `${r.offer_title} applied! -₦${r.discount_amount.toLocaleString()}`;
+
+      // Update summary with discount
+      const finalAmount = Math.max(0, baseAmount - r.discount_amount);
+      const finalDisplay = finalAmount === 0 ? 'Free' : `₦${finalAmount.toLocaleString()}`;
+      currentBookingPrice = {amount: finalAmount, display: finalDisplay, baseAmount: baseAmount};
+      const guests = Math.max(1, parseInt(document.getElementById('booking-guests').value) || 1);
+      const basePrice = calcPrice(currentBookingSpace, slot);
+      const summaryBox = document.getElementById('booking-summary-box');
+      summaryBox.innerHTML = `
+        <div class="booking-summary-row"><span>Space</span><span>${currentBookingSpace.name}</span></div>
+        <div class="booking-summary-row"><span>Date</span><span>${new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric'})}</span></div>
+        <div class="booking-summary-row"><span>Time</span><span>${slot.label} (${slot.start}–${slot.end})</span></div>
+        <div class="booking-summary-row"><span>Guests</span><span>${guests}</span></div>
+        <div class="booking-summary-row"><span>Subtotal</span><span>₦${baseAmount.toLocaleString()}</span></div>
+        <div class="booking-summary-row" style="color:var(--amber);"><span>Promo (${code})</span><span>-₦${r.discount_amount.toLocaleString()}</span></div>
+        <div class="booking-summary-row"><span><strong>Total</strong></span><span><strong>${finalDisplay}</strong></span></div>`;
+
+      const btn = document.getElementById('confirm-booking-btn');
+      btn.textContent = finalAmount === 0 ? 'Confirm booking →' : `Pay & Book (${finalDisplay}) →`;
+      btn.disabled = false;
+      document.getElementById('auto-offer-banner').style.display = 'none';
+    } else {
+      currentOffer = null;
+      result.style.display = 'block'; result.style.background = 'rgba(244,67,54,0.08)'; result.style.color = '#D32F2F';
+      result.textContent = r.reason || 'Invalid code';
+    }
+  } catch (e) {
+    result.style.display = 'block'; result.style.background = 'rgba(244,67,54,0.08)'; result.style.color = '#D32F2F';
+    result.textContent = 'Could not validate code';
+  }
+}
+
+async function confirmBooking() {
+  if (!selectedStart||!selectedEnd) {toast('Please select a time slot','error');return;}
+  const date=document.getElementById('booking-date').value;
+  const guests=document.getElementById('booking-guests').value;
+  const note=document.getElementById('booking-note').value;
+  const btn=document.getElementById('confirm-booking-btn');
+  const origText=btn.textContent;
+  btn.textContent='Processing…'; btn.disabled=true;
+  try {
+    const bookingBody = {space_id:currentBookingSpace.id,date,start_time:selectedStart,end_time:selectedEnd,guests:Number(guests),note};
+    if (currentOffer) { bookingBody.offer_id = currentOffer.id; if (currentOffer.code) bookingBody.code = currentOffer.code; }
+    const data=await apiFetch('/bookings',{method:'POST',body:JSON.stringify(bookingBody)});
+    if (data.payment_url) {
+      // Redirect to Paystack checkout
+      btn.textContent='Redirecting to payment…';
+      window.location.href=data.payment_url;
+      return;
+    }
+    // Free space — confirmed immediately
+    closeBookingModal();
+    toast('Booking confirmed! Check your email. 🎉','success');
+  } catch(err){
+    const errEl=document.getElementById('booking-error');
+    errEl.style.display='block'; errEl.textContent=err.message;
+    btn.textContent=origText; btn.disabled=false;
+  }
+}
+
+// ── EDIT SPACE ──
+async function openEditModal(id) {
+  const {space}=await apiFetch('/spaces/'+id);
+  document.getElementById('edit-form-body').innerHTML=`
+    <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="e-name" value="${space.name}"/></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="e-desc">${space.description||''}</textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Price</label><input class="form-input" id="e-price" value="${space.price||''}"/></div>
+      <div class="form-group"><label class="form-label">Per</label><select class="form-select" id="e-price-unit">
+        <option value="/day" ${space.price_unit==='/day'?'selected':''}>Per day</option>
+        <option value="/hour" ${space.price_unit==='/hour'?'selected':''}>Per hour</option>
+        <option value="/month" ${space.price_unit==='/month'?'selected':''}>Per month</option>
+        <option value="/coffee" ${space.price_unit==='/coffee'?'selected':''}>Per coffee</option>
+        <option value="" ${!space.price_unit?'selected':''}>Free</option>
+      </select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="e-address" value="${space.address}"/></div>
+    <div style="display:flex;gap:8px;margin-top:1.5rem;">
+      <button class="btn btn-primary" onclick="saveEdit(${id})">Save changes</button>
+      <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+    </div>`;
+  document.getElementById('space-modal').classList.remove('open');
+  document.getElementById('edit-modal').classList.add('open');
+}
+function closeEditModal(){document.getElementById('edit-modal').classList.remove('open');}
+async function saveEdit(id){
+  try{
+    const body={};
+    const name=document.getElementById('e-name').value; if(name)body.name=name;
+    const desc=document.getElementById('e-desc').value; if(desc!==undefined)body.description=desc;
+    const price=document.getElementById('e-price').value; if(price!==undefined)body.price=price;
+    body.price_unit=document.getElementById('e-price-unit').value;
+    const addr=document.getElementById('e-address').value; if(addr)body.address=addr;
+    await apiFetch(`/spaces/${id}`,{method:'PATCH',body:JSON.stringify(body)});
+    closeEditModal(); doSearch(); toast('Listing updated ✓','success');
+  }catch(err){toast(err.message,'error');}
+}
+
+async function loadSavedIds(){if(!Auth.loggedIn())return;try{const{saved}=await apiFetch('/users/saved');savedIds=new Set(saved.map(s=>s.id));}catch{}}
+async function toggleSave(e,id,fromModal=false){
+  e.stopPropagation();
+  if(!Auth.loggedIn()){window.location.href='/?login=1';return;}
+  const isSaved=savedIds.has(id);
+  try{
+    if(isSaved){await apiFetch(`/users/saved/${id}`,{method:'DELETE'});savedIds.delete(id);}
+    else{await apiFetch(`/users/saved/${id}`,{method:'POST'});savedIds.add(id);}
+    const cb=document.querySelector(`#card-${id} .save-btn`);if(cb){cb.classList.toggle('saved',!isSaved);cb.textContent=!isSaved?'♥':'♡';}
+    const mb=document.getElementById(`modal-save-${id}`);if(mb){mb.classList.toggle('saved',!isSaved);mb.textContent=!isSaved?'♥ Saved':'♡ Save';}
+    toast(isSaved?'Removed from saved':'Space saved! ♥',!isSaved?'success':'');
+  }catch{toast('Could not update','error');}
+}
+init();
+</script>
+</body>
+</html>

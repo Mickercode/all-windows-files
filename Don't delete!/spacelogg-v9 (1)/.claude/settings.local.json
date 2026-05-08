@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"c:/Users/ACER/Downloads/spacelogg-v9 \\(1\\)/spacelogg/utils/\")",
+      "Bash(npm install:*)",
+      "Bash(DATABASE_URL=\"postgresql://postgres.weymmefvccnhpacpuejg:wuGrUc%23d%24DN2t-Z@aws-0-eu-west-2.pooler.supabase.com:6543/postgres\" node -e \":*)",
+      "Bash(ls \"c:/Users/ACER/Downloads/spacelogg-v9 \\(1\\)\")",
+      "Bash(find \"c:/Users/ACER/Downloads/spacelogg-v9 \\(1\\)\" -type f -name \"*.js\" -o -name \"*.html\" -o -name \"*.css\" -o -name \"*.sql\")"
+    ]
+  }
+}

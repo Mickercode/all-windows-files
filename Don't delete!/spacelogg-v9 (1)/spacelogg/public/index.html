@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="google-site-verification" content="v7Rx65Oho14klE64xpNgTYkDaTHDQ0KWvBub6zr1b-Y" />
+<title>SpaceLogg — Find Your Space. Do Your Work.</title>
+<meta name="description" content="Discover coworking spaces, cafes, libraries and hotel lounges with fast WiFi. Book your perfect workspace in Lagos, Abuja, Nairobi, Accra and more."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="SpaceLogg — Find Your Space. Do Your Work."/>
+<meta property="og:description" content="Discover coworking spaces, cafes, libraries and hotel lounges with fast WiFi. Book your perfect workspace."/>
+<meta property="og:image" content="/branding/spacelogg-icon-512.png"/>
+<meta property="og:url" content="https://www.spacelogg.com"/>
+<meta property="og:site_name" content="SpaceLogg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="SpaceLogg — Find Your Space. Do Your Work."/>
+<meta name="twitter:description" content="Discover coworking spaces, cafes, libraries and hotel lounges with fast WiFi."/>
+<meta name="twitter:image" content="/branding/spacelogg-icon-512.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/branding/spacelogg-favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/branding/spacelogg-favicon-16.png"/>
+<link rel="icon" type="image/svg+xml" href="/branding/spacelogg-icon.svg"/>
+<link rel="apple-touch-icon" href="/branding/spacelogg-icon-256.png"/>
+<link rel="stylesheet" href="/css/main.css"/>
+<style>
+/* GOOGLE AUTH */
+.auth-divider{display:flex;align-items:center;gap:12px;margin:12px 0 16px;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;border-top:1px solid #EDE5D8;}
+.auth-divider span{font-size:12px;color:#9C8F78;white-space:nowrap;}
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;overflow:hidden;position:relative;background:var(--charcoal);}
+.hero-left{padding:8rem 4rem 6rem 4rem;position:relative;z-index:2;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,137,26,0.15);border:0.5px solid rgba(232,137,26,0.4);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:500;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:2rem;animation:fadeUp 0.7s ease both;}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(44px,5.5vw,80px);line-height:1.05;letter-spacing:-1.5px;color:#fff;margin-bottom:1.5rem;animation:fadeUp 0.7s ease 0.1s both;}
+.hero-title em{color:var(--amber);font-style:italic;}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.7;max-width:480px;margin-bottom:2.5rem;animation:fadeUp 0.7s ease 0.2s both;}
+.hero-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.3s both;}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2rem;border-top:0.5px solid rgba(255,255,255,0.1);flex-wrap:wrap;animation:fadeUp 0.7s ease 0.4s both;}
+.hero-stat-num{font-family:'DM Serif Display',serif;font-size:30px;color:#fff;line-height:1;}
+.hero-stat-num span{color:var(--amber);}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-right{position:relative;height:100vh;overflow:hidden;}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);height:100%;gap:3px;padding:3px;}
+.mosaic-item{overflow:hidden;position:relative;border-radius:4px;}
+.mosaic-item:first-child{grid-row:1/3;}
+.mosaic-item img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.75);}
+.mosaic-item:nth-child(1) img{animation:kb1 12s ease-in-out infinite alternate;}
+.mosaic-item:nth-child(2) img{animation:kb2 10s ease-in-out 1s infinite alternate;}
+.mosaic-item:nth-child(3) img{animation:kb3 14s ease-in-out 2s infinite alternate;}
+.mosaic-item:nth-child(4) img{animation:kb1 11s ease-in-out 0.5s infinite alternate;}
+.mosaic-item:nth-child(5) img{animation:kb2 13s ease-in-out 1.5s infinite alternate;}
+@keyframes kb1{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.02) translate(-2%,-1%)}}
+@keyframes kb2{from{transform:scale(1.1) translate(1%,0)}to{transform:scale(1.03) translate(-1%,2%)}}
+@keyframes kb3{from{transform:scale(1.06) translate(0,1%)}to{transform:scale(1.02) translate(2%,-2%)}}
+.mosaic-label{position:absolute;bottom:.75rem;left:.75rem;background:rgba(0,0,0,0.45);backdrop-filter:blur(8px);border:0.5px solid rgba(255,255,255,0.15);color:#fff;font-size:11px;font-weight:500;padding:4px 10px;border-radius:12px;}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--charcoal) 0%,transparent 15%),linear-gradient(to bottom,rgba(28,26,22,0.3) 0%,transparent 30%);pointer-events:none;z-index:1;}
+.hero-search{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);width:min(640px,90vw);z-index:10;animation:fadeUp 0.7s ease 0.5s both;}
+.hero-search-inner{display:flex;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-radius:14px;padding:8px 8px 8px 20px;box-shadow:0 8px 40px rgba(0,0,0,0.3);gap:8px;align-items:center;}
+.hero-search-input{flex:1;border:none;outline:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--charcoal);}
+.hero-search-input::placeholder{color:var(--text-muted);}
+.hero-search-btn{background:var(--amber);color:var(--charcoal);border:none;border-radius:10px;padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;}
+.hero-search-btn:hover{background:var(--amber-dark);color:#fff;}
+
+/* FEATURES */
+.features-strip{background:var(--charcoal);padding:5rem 2.5rem;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;max-width:1100px;margin:0 auto;}
+.feature-icon{width:44px;height:44px;border-radius:10px;background:rgba(232,137,26,0.15);border:0.5px solid rgba(232,137,26,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.feature-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--parchment);margin-bottom:8px;}
+.feature-desc{font-size:14px;font-weight:300;color:#9C8F78;line-height:1.6;}
+
+/* HOW IT WORKS — with images */
+.how-section{padding:6rem 2.5rem;background:var(--parchment);}
+.steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;max-width:1000px;margin:3rem auto 0;}
+.step-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:0.5px solid var(--border);transition:transform 0.22s,box-shadow 0.22s;}
+.step-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(28,26,22,0.1);}
+.step-card-img{height:200px;overflow:hidden;position:relative;}
+.step-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease;}
+.step-card:hover .step-card-img img{transform:scale(1.05);}
+.step-num-badge{position:absolute;top:1rem;left:1rem;width:36px;height:36px;border-radius:50%;background:var(--amber);color:var(--charcoal);font-family:'DM Serif Display',serif;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(232,137,26,0.4);}
+.step-card-body{padding:1.5rem;}
+.step-card-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);margin-bottom:8px;}
+.step-card-desc{font-size:14px;font-weight:300;color:var(--text-secondary);line-height:1.65;}
+
+/* CATEGORIES STRIP */
+.categories-section{padding:5rem 2.5rem;background:var(--parchment-light);}
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:1000px;margin:2.5rem auto 0;}
+.cat-card{position:relative;height:220px;border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;text-decoration:none;display:block;}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.cat-card:hover img{transform:scale(1.07);}
+.cat-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,26,22,0.75) 0%,rgba(28,26,22,0.1) 60%);}
+.cat-card-body{position:absolute;bottom:1.25rem;left:1.25rem;z-index:1;}
+.cat-card-icon{font-size:22px;margin-bottom:4px;}
+.cat-card-label{font-family:'DM Serif Display',serif;font-size:18px;color:#fff;line-height:1.1;}
+.cat-card-count{font-size:12px;color:rgba(255,255,255,0.6);margin-top:2px;}
+
+/* SOCIAL PROOF */
+.social-section{padding:5rem 2.5rem;background:var(--charcoal);}
+.social-inner{max-width:1000px;margin:0 auto;text-align:center;}
+.social-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,40px);color:#fff;margin-bottom:.75rem;}
+.social-sub{font-size:16px;color:rgba(255,255,255,0.5);margin-bottom:3rem;}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;}
+.testimonial{background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:1.5rem;text-align:left;}
+.testimonial-text{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.65;margin-bottom:1.25rem;font-style:italic;}
+.testimonial-author{display:flex;align-items:center;gap:10px;}
+.testimonial-avatar{width:36px;height:36px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--charcoal);flex-shrink:0;}
+.testimonial-name{font-size:13px;font-weight:500;color:#fff;}
+.testimonial-role{font-size:12px;color:rgba(255,255,255,0.4);}
+
+/* CTA */
+.cta-section{padding:6rem 2.5rem;text-align:center;background:var(--parchment-light);position:relative;overflow:hidden;}
+.cta-circle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,137,26,0.08) 0%,transparent 65%);}
+.cta-content{position:relative;z-index:1;max-width:600px;margin:0 auto;}
+.cta-title{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,56px);color:var(--charcoal);line-height:1.1;letter-spacing:-1px;margin-bottom:1.25rem;}
+.cta-title em{color:var(--amber);font-style:italic;}
+.cta-sub{font-size:16px;font-weight:300;color:var(--text-secondary);margin-bottom:2.5rem;}
+.btn-light{background:rgba(255,255,255,0.12);color:#fff;border:0.5px solid rgba(255,255,255,0.25);}
+.btn-light:hover{background:rgba(255,255,255,0.2);color:#fff;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{padding:6rem 1.5rem 3rem;}
+  .hero-right{height:320px;}
+  .hero-search{bottom:1.5rem;}
+  .categories-grid{grid-template-columns:1fr 1fr;}
+  .cat-card{height:180px;}
+}
+@media(max-width:600px){
+  .hero-right{height:260px;}
+  .categories-grid{grid-template-columns:1fr 1fr;}
+  .steps-row{grid-template-columns:1fr;}
+  .testimonials{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+
+<nav style="background:rgba(28,26,22,0.9);">
+  <a href="/" class="nav-logo">
+    <div class="nav-logomark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="10" r="5" stroke="#1C1A16" stroke-width="2"/><circle cx="12" cy="10" r="2" fill="#1C1A16"/><path d="M12 15L12 22" stroke="#1C1A16" stroke-width="2" stroke-linecap="round"/><path d="M8 21Q12 18.5 16 21" stroke="#1C1A16" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
+    <div class="nav-wordmark" style="color:#fff;">Space<span>Logg</span></div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="/dashboard.html" style="color:rgba(255,255,255,0.65);">Explore</a>
+      <a href="/space-admin/landing.html" style="color:rgba(255,255,255,0.65);">HostApp</a>
+    </div>
+    <div class="notif-wrap" id="nav-notif-wrap" style="display:none;">
+      <div class="notif-bell" onclick="toggleNotifDropdown()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="notif-badge" id="notif-badge"></span>
+      </div>
+      <div class="notif-dropdown" id="notif-dropdown">
+        <div class="notif-header"><span class="notif-title">Notifications</span><button class="notif-mark-all" onclick="markAllRead()">Mark all read</button></div>
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+    </div>
+    <div id="nav-auth-btns" style="display:flex;gap:8px;">
+      <button onclick="openAuthModal('login')" class="btn btn-light btn-sm">Sign in</button>
+      <button onclick="openAuthModal('register')" class="btn btn-amber btn-sm">Sign up</button>
+    </div>
+    <div id="nav-user-area" style="display:none;align-items:center;gap:8px;">
+      <a href="/profile.html" class="nav-avatar" id="nav-avatar">U</a>
+    </div>
+  </div>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" style="color:#fff;">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="/dashboard.html">Explore spaces</a>
+  <a href="/profile.html" id="drawer-profile-link" style="display:none;">My profile</a>
+  <button onclick="logout()" id="drawer-logout-btn" style="display:none;">Sign out</button>
+  <div class="drawer-auth" id="drawer-auth-btns">
+    <button onclick="openAuthModal('login')" class="btn btn-outline">Sign in</button>
+    <button onclick="openAuthModal('register')" class="btn btn-primary">Sign up</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="hero-dot"></span>Now available in your city</div>
+    <h1 class="hero-title">Find your<br><em>perfect</em><br>workspace.</h1>
+    <p class="hero-sub">SpaceLogg helps remote workers discover coworking spaces, cafes, libraries, and hotel lounges nearby — all in one place.</p>
+    <div class="hero-actions">
+      <a href="/dashboard.html" class="btn btn-amber" style="font-size:15px;padding:14px 28px;">Explore spaces →</a>
+      <a href="#how" class="btn btn-light" style="font-size:15px;padding:14px 24px;">How it works</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num" id="hero-count">—</div><div class="hero-stat-label">Spaces listed</div></div>
+      <div><div class="hero-stat-num">12<span>+</span></div><div class="hero-stat-label">Cities covered</div></div>
+      <div><div class="hero-stat-num">4.8<span>★</span></div><div class="hero-stat-label">Avg. rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="mosaic">
+      <div class="mosaic-item"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Coworking"/><span class="mosaic-label">🖥 Coworking</span></div>
+      <div class="mosaic-item"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Café"/><span class="mosaic-label">☕ Café</span></div>
+      <div class="mosaic-item"><img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=500&q=80" alt="Library"/><span class="mosaic-label">📚 Library</span></div>
+      <div class="mosaic-item"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&q=80" alt="Team"/><span class="mosaic-label">🖥 Coworking</span></div>
+      <div class="mosaic-item"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&q=80" alt="Hotel lounge"/><span class="mosaic-label">🏨 Hotel Lounge</span></div>
+    </div>
+  </div>
+  <div class="hero-search">
+    <div class="hero-search-inner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;opacity:0.4"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="hero-search-input" id="hero-search" placeholder="Search coworking, cafes, libraries near you…" onkeydown="if(event.key==='Enter')goSearch()"/>
+      <button class="hero-search-btn" onclick="goSearch()">Find spaces</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-strip">
+  <div class="features-grid">
+    <div><div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#E8891A" stroke-width="2"/><path d="M16.5 16.5L22 22" stroke="#E8891A" stroke-width="2" stroke-linecap="round"/></svg></div><div class="feature-title">Instant Discovery</div><div class="feature-desc">Search by category, location, or amenity. Find the right workspace in seconds, not hours.</div></div>
+    <div><div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#E8891A" stroke-width="2" stroke-linejoin="round"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#E8891A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="feature-title">4 Categories</div><div class="feature-desc">Coworking, cafes, libraries, hotel lounges — verified and reviewed by real workers.</div></div>
+    <div><div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 22s-8-5.5-8-11a8 8 0 1116 0c0 5.5-8 11-8 11z" stroke="#E8891A" stroke-width="2"/><circle cx="12" cy="11" r="3" stroke="#E8891A" stroke-width="2"/></svg></div><div class="feature-title">Location-first</div><div class="feature-desc">Distance, availability, and hours — all upfront, no guessing required.</div></div>
+    <div><div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#E8891A" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="#E8891A" stroke-width="2" stroke-linecap="round"/></svg></div><div class="feature-title">Book Instantly</div><div class="feature-desc">Pick a date and time slot, confirm your booking, get an email confirmation immediately.</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS — with images -->
+<section class="how-section" id="how">
+  <div style="text-align:center;max-width:540px;margin:0 auto;">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">Three steps to your next workspace</h2>
+    <p style="font-size:16px;font-weight:300;color:var(--text-secondary);margin-top:12px;line-height:1.65;">No more scrolling through Google Maps wondering if a café has wifi. SpaceLogg has everything you need.</p>
+  </div>
+  <div class="steps-row">
+    <div class="step-card">
+      <div class="step-card-img">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80" alt="Search on phone"/>
+        <div class="step-num-badge">01</div>
+      </div>
+      <div class="step-card-body">
+        <div class="step-card-title">Search nearby</div>
+        <div class="step-card-desc">Enter your city or area and instantly see every workspace around you — with distance, hours, and real photos.</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-card-img">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80" alt="Browse spaces"/>
+        <div class="step-num-badge">02</div>
+      </div>
+      <div class="step-card-body">
+        <div class="step-card-title">Pick your space</div>
+        <div class="step-card-desc">Filter by type, check amenities like wifi speed and AC, read reviews from other remote workers, and save your favourites.</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-card-img">
+        <img src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=600&q=80" alt="Working"/>
+        <div class="step-num-badge">03</div>
+      </div>
+      <div class="step-card-body">
+        <div class="step-card-title">Book & get to work</div>
+        <div class="step-card-desc">Reserve your spot in seconds. Get an instant booking confirmation by email and show up ready to be productive.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div style="max-width:1000px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:0;">
+      <div class="section-eyebrow">Browse by type</div>
+      <h2 class="section-title">Find the workspace that fits your style</h2>
+    </div>
+    <div class="categories-grid">
+      <a href="/dashboard.html?category=coworking" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80" alt="Coworking"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body"><div class="cat-card-icon">🖥</div><div class="cat-card-label">Coworking</div><div class="cat-card-count">Desks, pods & offices</div></div>
+      </a>
+      <a href="/dashboard.html?category=cafe" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Café"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body"><div class="cat-card-icon">☕</div><div class="cat-card-label">Cafés</div><div class="cat-card-count">Coffee & wifi</div></div>
+      </a>
+      <a href="/dashboard.html?category=library" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=500&q=80" alt="Library"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body"><div class="cat-card-icon">📚</div><div class="cat-card-label">Libraries</div><div class="cat-card-count">Quiet study spaces</div></div>
+      </a>
+      <a href="/dashboard.html?category=hotel" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&q=80" alt="Hotel lounge"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body"><div class="cat-card-icon">🏨</div><div class="cat-card-label">Hotel Lounges</div><div class="cat-card-count">Business lounges</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-section">
+  <div class="social-inner">
+    <div class="section-eyebrow" style="color:var(--amber);">What remote workers say</div>
+    <h2 class="social-title">Built for people who work differently</h2>
+    <p class="social-sub">Freelancers, founders, and remote teams across Nigeria are finding their perfect workspace on SpaceLogg.</p>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="testimonial-text">"I used to spend 20 minutes every morning deciding where to work from. SpaceLogg cut that to 2 minutes. I just open it and book."</div>
+        <div class="testimonial-author"><div class="testimonial-avatar">A</div><div><div class="testimonial-name">Adaeze O.</div><div class="testimonial-role">UX Designer · Lagos</div></div></div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">"Finally found a coworking space in my city with reliable internet. The reviews told me exactly what to expect before I showed up."</div>
+        <div class="testimonial-author"><div class="testimonial-avatar">K</div><div><div class="testimonial-name">Kola B.</div><div class="testimonial-role">Software Developer · Lagos</div></div></div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">"The hotel lounge listings are a game changer. I didn't know I could book a professional workspace for less than ₦2,000 a day."</div>
+        <div class="testimonial-author"><div class="testimonial-avatar">T</div><div><div class="testimonial-name">Temi A.</div><div class="testimonial-role">Consultant · Abuja</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-circle"></div>
+  <div class="cta-content">
+    <div class="section-eyebrow">Your next workspace is nearby</div>
+    <h2 class="cta-title">Stop working from<br><em>nowhere.</em></h2>
+    <p class="cta-sub">Join remote workers across Nigeria who've found their perfect workspace with SpaceLogg.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/dashboard.html" class="btn btn-primary" style="font-size:16px;padding:16px 36px;">Find spaces near me →</a>
+      <button onclick="openAuthModal('register')" class="btn btn-outline" style="font-size:16px;padding:16px 28px;">Create free account</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><div class="footer-brand">Space<span>Logg</span></div><div class="footer-tagline">Find your space. Do your work.</div></div>
+  <div class="footer-links"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/space-admin/landing.html">HostApp</a></div>
+  <div class="footer-copy">© 2025 SpaceLogg. All rights reserved.</div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target.id==='auth-modal')closeAuthModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div style="font-family:'DM Serif Display',serif;font-size:24px;margin-bottom:1.25rem;">Welcome to SpaceLogg</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Sign in</button>
+      <button class="auth-tab" id="tab-register-btn" onclick="switchAuthTab('register')">Sign up</button>
+    </div>
+    <div class="alert alert-error" id="auth-error"></div>
+    <div class="alert alert-success" id="auth-success"></div>
+    <div id="auth-login">
+      <div id="google-btn-login" style="width:100%;margin-bottom:4px;min-height:44px;"></div>
+      <div class="auth-divider"><span>or sign in with email</span></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="login-email" type="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="login-pw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/><span class="forgot-link" onclick="switchAuthTab('forgot')">Forgot password?</span></div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">Sign in</button>
+    </div>
+    <div id="auth-register" style="display:none;">
+      <div id="google-btn-register" style="width:100%;margin-bottom:4px;min-height:44px;"></div>
+      <div class="auth-divider"><span>or sign up with email</span></div>
+      <div class="form-group"><label class="form-label">Full name</label><input class="form-input" id="reg-name" placeholder="Your name"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="reg-email" type="email" placeholder="you@example.com"/></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="reg-pw" type="password" placeholder="At least 6 characters"/></div>
+      <button class="btn btn-amber btn-full" onclick="doRegister()">Create account</button>
+    </div>
+    <div id="auth-forgot" style="display:none;">
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:1rem;">Enter your email and we'll send a reset link.</p>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="forgot-email" type="email" placeholder="you@example.com"/></div>
+      <button class="btn btn-primary btn-full" onclick="doForgot()">Send reset link</button>
+      <button class="btn btn-ghost btn-full" style="margin-top:8px" onclick="switchAuthTab('login')">← Back to sign in</button>
+    </div>
+    <div id="auth-reset" style="display:none;">
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:1rem;">Enter your new password.</p>
+      <div class="form-group"><label class="form-label">New password</label><input class="form-input" id="reset-pw" type="password" placeholder="At least 6 characters"/></div>
+      <button class="btn btn-primary btn-full" onclick="doReset()">Reset password</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="/js/app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+let resetToken = null;
+function goSearch() {
+  const q = document.getElementById('hero-search').value.trim();
+  window.location.href = '/dashboard.html' + (q ? `?q=${encodeURIComponent(q)}` : '');
+}
+async function init() {
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('verify')) {
+    try {
+      const r = await apiFetch('/auth/verify-email?token='+p.get('verify'));
+      history.replaceState({},'','/');
+      toast(r.message || 'Email verified!','success');
+      setTimeout(()=>window.location.href='/dashboard.html',1500);
+      return;
+    } catch(e) { history.replaceState({},'','/'); toast(e.message||'Verification failed','error'); }
+  }
+  if (p.get('reset')) { resetToken=p.get('reset'); history.replaceState({},'','/'); showResetForm(); document.getElementById('auth-modal').classList.add('open'); }
+  if (p.get('login')||p.get('register')) openAuthModal(p.get('register')?'register':'login');
+  renderNav();
+  initGoogle();
+  try { const{total}=await apiFetch('/spaces?limit=1'); document.getElementById('hero-count').innerHTML=`${total}<span>+</span>`; } catch {}
+}
+function openAuthModal(tab='login'){ document.getElementById('auth-modal').classList.add('open'); document.getElementById('auth-error').style.display='none'; document.getElementById('auth-success').style.display='none'; if(tab==='reset'){showResetForm();return;} switchAuthTab(tab); }
+function closeAuthModal(){ document.getElementById('auth-modal').classList.remove('open'); }
+function switchAuthTab(tab){ ['login','register','forgot','reset'].forEach(t=>document.getElementById('auth-'+t).style.display=t===tab?'block':'none'); document.getElementById('tab-login-btn').classList.toggle('active',tab==='login'); document.getElementById('tab-register-btn').classList.toggle('active',tab==='register'); document.getElementById('auth-error').style.display='none'; document.getElementById('auth-success').style.display='none'; }
+function showResetForm(){ ['login','register','forgot'].forEach(t=>document.getElementById('auth-'+t).style.display='none'); document.getElementById('auth-reset').style.display='block'; }
+function showErr(m){ const e=document.getElementById('auth-error'); e.style.display='block'; e.textContent=m; }
+function showOk(m){ const e=document.getElementById('auth-success'); e.style.display='block'; e.textContent=m; }
+let _googleClientId = null;
+async function initGoogle() {
+  try {
+    const cfg = await apiFetch('/auth/config');
+    if (!cfg.googleClientId) return;
+    _googleClientId = cfg.googleClientId;
+    // Wait for GSI script to load if not ready yet
+    if (typeof google === 'undefined') {
+      window.addEventListener('load', setupGoogleButtons);
+    } else {
+      setupGoogleButtons();
+    }
+  } catch {}
+}
+function setupGoogleButtons() {
+  if (!_googleClientId || typeof google === 'undefined') return;
+  google.accounts.id.initialize({ client_id: _googleClientId, callback: handleGoogleCredential });
+  ['google-btn-login', 'google-btn-register'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    google.accounts.id.renderButton(el, {
+      theme: 'outline', size: 'large', text: 'continue_with',
+      shape: 'rectangular', width: el.offsetWidth || 380
+    });
+  });
+}
+async function handleGoogleCredential(response) {
+  try {
+    const { token, user } = await apiFetch('/auth/google', { method: 'POST', body: JSON.stringify({ credential: response.credential }) });
+    Auth.setToken(token); Auth.setUser(user); closeAuthModal(); renderNav();
+    toast('Welcome, ' + user.name.split(' ')[0] + '! 👋', 'success');
+  } catch(err) { showErr(err.message); }
+}
+async function doLogin(){ try{ const{token,user}=await apiFetch('/auth/login',{method:'POST',body:JSON.stringify({email:document.getElementById('login-email').value,password:document.getElementById('login-pw').value})}); Auth.setToken(token); Auth.setUser(user); closeAuthModal(); renderNav(); toast('Welcome back, '+user.name.split(' ')[0]+'! 👋','success'); }catch(err){showErr(err.message);} }
+async function doRegister(){ try{ const{token,user}=await apiFetch('/auth/register',{method:'POST',body:JSON.stringify({name:document.getElementById('reg-name').value,email:document.getElementById('reg-email').value,password:document.getElementById('reg-pw').value})}); Auth.setToken(token); Auth.setUser(user); closeAuthModal(); renderNav(); toast('Account created! Check your email to verify.','success'); setTimeout(()=>window.location.href='/dashboard.html',1200); }catch(err){showErr(err.message);} }
+async function doForgot(){ try{ await apiFetch('/auth/forgot-password',{method:'POST',body:JSON.stringify({email:document.getElementById('forgot-email').value})}); showOk('Reset link sent! Check your email.'); }catch(err){showErr(err.message);} }
+async function doReset(){ try{ const{token,user}=await apiFetch('/auth/reset-password',{method:'POST',body:JSON.stringify({token:resetToken,password:document.getElementById('reset-pw').value})}); Auth.setToken(token); Auth.setUser(user); resetToken=null; closeAuthModal(); renderNav(); toast('Password reset! Welcome back.','success'); }catch(err){showErr(err.message);} }
+init();
+</script>
+</body>
+</html>

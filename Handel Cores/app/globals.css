@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white text-body font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: theme("colors.lblue.DEFAULT");
+    color: theme("colors.navy.DEFAULT");
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: theme("colors.navy.DEFAULT");
+    border-radius: 2px;
+  }
+
+  @keyframes loader-pulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .animate-loader-pulse {
+    animation: loader-pulse 1.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes top-bar-progress {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+  }
+
+  .animate-top-bar-progress {
+    animation: top-bar-progress 1.2s ease-in-out infinite;
+  }
+}

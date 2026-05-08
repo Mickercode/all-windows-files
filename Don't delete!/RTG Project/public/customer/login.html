@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Livestock Feeds - Login</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="header__logo"><img src="/images/RTG_Logo_-removebg-preview.png" alt="RTG Livestock Feeds"></a>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card">
+            <h1 class="auth-card__title">Welcome Back</h1>
+            <p class="auth-card__subtitle">Sign in to your account</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="you@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn--primary btn--full btn--lg">Sign In</button>
+            </form>
+
+            <div style="text-align:right;margin-top:12px;">
+                <a href="/forgot-password.html" style="font-size:0.8125rem;color:var(--rust);">Forgot password?</a>
+            </div>
+
+            <div class="auth-card__footer">
+                Don't have an account? <a href="/register.html">Register</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/loader.js"></script>
+</body>
+</html>

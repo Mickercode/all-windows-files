@@ -1,0 +1,231 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================
+// CORE TABLES (Architecture §5)
+// =============================
+
+enum Role {
+  USER
+  VENDOR
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CARD
+  BANK_TRANSFER
+  PAYSTACK
+  FLUTTERWAVE
+  STRIPE
+  MOCK_PAYMENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(USER)
+  firstName    String   @map("first_name")
+  lastName     String   @map("last_name")
+  phone        String?
+  profileData  Json?    @map("profile_data")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  venues         Venue[]
+  bookings       Booking[]
+  reviews        Review[]
+  vendorInfo     VendorInfo?
+  adminActions   AdminAction[]
+  supportTickets SupportTicket[]
+
+  @@map("users")
+}
+
+model Venue {
+  id           Int      @id @default(autoincrement())
+  vendorId     Int      @map("vendor_id")
+  name         String
+  description  String?
+  location     String
+  capacity     Int
+  pricePerHour Decimal  @map("price_per_hour") @db.Decimal(10, 2)
+  amenities    Json?
+  availability Json?
+  images       Json?
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  vendor   User      @relation(fields: [vendorId], references: [id])
+  bookings Booking[]
+  reviews  Review[]
+
+  @@map("venues")
+}
+
+model Booking {
+  id              Int           @id @default(autoincrement())
+  venueId         Int           @map("venue_id")
+  customerId      Int           @map("customer_id")
+  startDatetime   DateTime      @map("start_datetime")
+  endDatetime     DateTime      @map("end_datetime")
+  status          BookingStatus @default(PENDING)
+  totalAmount     Decimal       @map("total_amount") @db.Decimal(10, 2)
+  specialRequests String?       @map("special_requests")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  venue    Venue     @relation(fields: [venueId], references: [id])
+  customer User      @relation(fields: [customerId], references: [id])
+  payments Payment[]
+  review   Review?
+
+  @@map("bookings")
+}
+
+model Payment {
+  id              Int           @id @default(autoincrement())
+  bookingId       Int           @map("booking_id")
+  amount          Decimal       @db.Decimal(10, 2)
+  status          PaymentStatus @default(PENDING)
+  paymentMethod   PaymentMethod @map("payment_method")
+  transactionId   String?       @map("transaction_id")
+  reference       String?       @unique
+  gatewayResponse String?       @map("gateway_response")
+  failureReason   String?       @map("failure_reason")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+
+  @@map("payments")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  bookingId Int      @unique @map("booking_id")
+  userId    Int      @map("user_id")
+  venueId   Int      @map("venue_id")
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+  venue   Venue   @relation(fields: [venueId], references: [id])
+
+  @@map("reviews")
+}
+
+// =============================
+// EXTENDED TABLES (Architecture §11)
+// =============================
+
+model VendorInfo {
+  id           Int      @id @default(autoincrement())
+  vendorId     Int      @unique @map("vendor_id")
+  businessName String   @map("business_name")
+  taxInfo      String?  @map("tax_info")
+  bankDetails  Json?    @map("bank_details")
+  verification String?  @default("PENDING")
+  documents    Json?
+  status       String   @default("ACTIVE")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  vendor User @relation(fields: [vendorId], references: [id])
+
+  @@map("vendor_info")
+}
+
+model AdminAction {
+  id         Int      @id @default(autoincrement())
+  adminId    Int      @map("admin_id")
+  actionType String   @map("action_type")
+  targetType String   @map("target_type")
+  targetId   Int      @map("target_id")
+  actionData Json?    @map("action_data")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  admin User @relation(fields: [adminId], references: [id])
+
+  @@map("admin_actions")
+}
+
+model AnalyticsData {
+  id         Int      @id @default(autoincrement())
+  entityType String   @map("entity_type")
+  entityId   Int      @map("entity_id")
+  metricType String   @map("metric_type")
+  value      Decimal  @db.Decimal(15, 2)
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("analytics_data")
+}
+
+model SupportTicket {
+  id        Int            @id @default(autoincrement())
+  userId    Int            @map("user_id")
+  type      String
+  status    TicketStatus   @default(OPEN)
+  priority  TicketPriority @default(MEDIUM)
+  subject   String
+  messages  Json?
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("support_tickets")
+}
+
+model SystemSetting {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  value       String
+  description String?
+  category    String?
+  isPublic    Boolean  @default(false) @map("is_public")
+  updatedBy   Int?     @map("updated_by")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}

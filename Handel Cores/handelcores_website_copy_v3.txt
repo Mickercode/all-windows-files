@@ -1,0 +1,483 @@
+**HANDEL CORES**
+Website Copy — Version 3.0
+
+**Tagline**
+**Your operations, properly built.**
+**Hero**
+**You've outgrown WhatsApp and spreadsheets. We build what comes next.**
+**Notes**
+No m-dashes. No AI bloat. No passive constructions. No 'we are proud to'. No 'seamless'. No 'scalable solutions'. Write like a person who knows things talking to a person who needs things.
+Case studies and portfolio items are CMS-managed. Not written here.
+Team profiles are CMS-managed under 'Humans of the Cores'. Not written here.
+All gender references to Mercy Adeleye: he/him.
+
+**CONTENTS**
+**What's Inside**
+
+**Page 1   Home   /**
+**Page 2   Core Studios   /studios**
+**Page 3   Core Labs   /labs**
+**Page 4   Work   /work**
+**Page 5   Case Study Template   /work/[slug]**
+**Page 6   Programme   /programme**
+**Page 7   About   /about**
+**Page 8   Contact   /contact**
+
+Nav copy and footer copy at the end.
+
+**PAGE 1 — HOME**
+/
+Goal: Make a business owner read the first two lines and think — this is exactly what I need.
+
+**HERO**
+**You've outgrown WhatsApp and spreadsheets.**
+**We build what comes next.**
+
+Your business is growing. Your operations haven't kept up. Everything still runs on group chats, manual follow-ups, and you being in the middle of it all.
+We fix that.
+
+**[CTA 1]  Start a Project**
+**[CTA 2]  See What We've Built**
+
+**PROOF BAR**
+4 live products  ·  Clients across Lagos and beyond  ·  AI-native team  ·  Ships fast
+
+**PROBLEM SECTION**
+**Your team is busy. Your business is still slow.**
+
+That gap has a name. It's a systems problem.
+
+When the business was small, informal tools worked. WhatsApp held the bookings. Excel tracked the money. You remembered everything else.
+
+Then you grew. And those same tools became the ceiling.
+
+Your team builds workarounds. Customers wait longer than they should. You spend your day answering questions your software should be answering. Every new hire makes the chaos bigger, not smaller.
+
+**That's what we solve.**
+
+**TWO WAYS WE WORK**
+**One outcome. Your operation runs properly.**
+
+**Core Studios**
+For businesses that need better systems. Bookings, payments, operations, dashboards — built as software that works the way your business actually works. Not a template. Not a configuration. Yours.
+**Start a project with Core Studios**
+
+**Core Labs**
+For founders who need a product built. You have an idea. We take it from that stage to a live, working product.
+**Explore Core Labs**
+
+**SELECTED WORK**
+**Not promises. Proof.**
+
+[CMS] Selected project cards render here. Editor picks 3-4 featured projects from the admin dashboard. Each card: project name, one-line description, arm tag, cover image.
+
+**See all work**
+
+**WHY IT WORKS**
+**Most software is built for someone else's business.**
+
+Off-the-shelf tools are designed for the average business in the average market. If your business is in Nigeria, if your customers pay by bank transfer, if your team runs on WhatsApp — the template doesn't fit.
+
+We build software that fits. Because we start with how your business actually works.
+
+**We use AI to build it faster than any traditional agency. Not as a gimmick. Because your market window doesn't wait.**
+
+**FINAL CTA**
+**Your operations problem has a solution.**
+It starts with a 30-minute conversation.
+**[CTA]  Let's talk about your business**
+We respond to every enquiry within 24 hours.
+
+**PAGE 2 — CORE STUDIOS**
+/studios
+Goal: Convert a business owner with a specific operational problem into a project enquiry.
+
+**HERO**
+**Your operation is running on chaos.**
+**We fix that.**
+
+Core Studios works with existing businesses. We replace manual, fragmented, WhatsApp-run operations with software that actually runs them.
+**[CTA]  Tell us what's broken**
+
+**THE SITUATION**
+**You know exactly what we're describing.**
+
+The booking that came through Instagram DMs and never got confirmed.
+The payment someone said they made that you can't find.
+The new staff member who took three weeks to understand the system because the system lives inside your head.
+The customer who called to ask why their order is late and you had to ask three people before you could answer.
+The report your accountant needs by Monday that takes a full day to compile manually.
+
+**None of this is a people problem. Your team is doing their best with the tools they have. The tools are the problem.**
+
+**WHAT WE BUILD**
+**Six things we build for businesses like yours.**
+
+**01  Booking and Reservation Systems**
+Customers book, pay, and get confirmed automatically. No DMs. No phone calls. No double bookings. Works for coworking spaces, shortlet apartments, clinics, event venues, restaurants — anywhere people need to reserve something.
+
+**02  Payment and Collections Systems**
+Every payment tracked. Every receipt generated automatically. Overdue reminders sent without anyone lifting a finger. Your accountant opens one screen instead of three spreadsheets.
+
+**03  Operations and Workflow Systems**
+The internal system your team uses to run the business. Assign tasks. Track progress. See what's happening without sending a WhatsApp message to find out.
+
+**04  Customer and Member Portals**
+Your customers log in and see their orders, bookings, payments, and updates without calling you. Less admin for your team. Better experience for your customers.
+
+**05  Websites and Platforms**
+Not a brochure. A platform. A website that takes bookings, processes payments, shows real-time availability, and works on every device.
+
+**06  Dashboards and Reporting**
+One screen that tells you what's happening in your business right now. Revenue, arrears, inventory, team performance. Built for your specific metrics, not a generic analytics tool.
+
+**HOW WE WORK**
+**Six steps. No surprises.**
+
+**01  Discovery**
+We understand your business before we touch software. How your team operates. Where things break. What your customers actually experience.
+
+**02  Mapping**
+We map your current processes. We show you where technology should replace manual effort and where it shouldn't. Most developers skip this step. We don't.
+
+**03  Design**
+You see every screen, every flow, every decision before a line of code is written.
+
+**04  Build**
+We build fast. Using AI as a standard part of how we work, we ship production-quality software in timelines traditional agencies can't match. You get progress updates. Nothing disappears.
+
+**05  Test**
+We test under real conditions with real data. We find the problems before your customers do.
+
+**06  Launch and Stay**
+We deploy and we stay. We don't hand over a zip file and disappear. We stay through the first iteration cycle until it works the way it's supposed to.
+
+**START A PROJECT**
+**Tell us what's broken.**
+We'll tell you honestly whether we can fix it.
+
+**[FORM]**
+Your name
+Your company
+What's the problem? Describe what's currently broken or missing in your operations.
+How urgent is this?  ASAP / Within 3 months / Planning ahead
+Rough budget range
+How did you find us?
+
+**[SUBMIT]  Send it over**
+We read every submission. If we're not the right fit, we'll say so and point you somewhere that is.
+
+**PAGE 3 — CORE LABS**
+/labs
+Goal: Attract founders with real product ideas and communicate the depth of the Labs process.
+
+**HERO**
+**You have an idea.**
+**We build it properly.**
+
+Core Labs is where founders and organisations come when they need a digital product built — not just coded. From the first question about whether the idea is viable to the moment real users are depending on it.
+
+**THE PROBLEM WITH MOST BUILDS**
+**Most products fail before the first line of code.**
+
+Not because the developer was bad. Because the wrong thing got built.
+
+The idea made sense in a document. But nobody tested whether real users would pay for it. Nobody mapped the edge cases. The market was assumed, not validated. Six months later, a working product sits in front of a market that doesn't want it.
+
+**Building fast is only valuable if you're building the right thing.**
+
+**HOW CORE LABS WORKS**
+**We don't start with code. We start with questions.**
+
+**Product Research and Validation**
+Before we design or build anything, we ask the uncomfortable questions. Is this problem real? Do people have it badly enough to pay for a solution? What already exists and why is it falling short? The research is what makes the build worth doing.
+
+**Product Strategy and Planning**
+We define what gets built, in what order, and why. What does the first version need to do to prove the idea is worth scaling? What can wait? We scope for speed without cutting what matters.
+
+**UI/UX Design and Prototyping**
+We design before we build. Every screen, every flow, every state. You interact with a working prototype before development begins. This is where we catch expensive mistakes cheaply.
+
+**Software Development**
+We build production-quality, well-documented, scalable code from the start. AI tools let us ship faster without cutting corners on the architecture decisions that matter at scale.
+
+**Testing and Iteration**
+Real users. Real conditions. We test before we launch and iterate after. The product that goes live is the product that works.
+
+**Product Management and Scaling**
+After launch is where most teams struggle. The backlog fills up. Priorities compete. We manage that — keeping the product growing in the right direction.
+
+**OUR PRODUCTS**
+**We build for markets too.**
+The Handel Cores product portfolio lives here. Products we identified, validated, and built because the gap was too obvious to ignore.
+
+[CMS] Product cards render here. Editor manages each product entry from the admin dashboard. Each card: product name, one-line description, status (Live / Building), case study link.
+
+**WHO WE BUILD FOR**
+**This might be you.**
+
+Founders with a validated idea who need a technical partner to build it
+Organisations that want to launch a digital product for their market
+Businesses with an internal tool that needs to be properly built
+Entrepreneurs who want to move from document to live product without wasting months on the wrong build
+
+**Start the conversation**
+
+**PAGE 4 — WORK**
+/work
+Goal: Showcase case studies in a way that builds trust and closes clients before they speak to anyone.
+
+**HERO**
+**The work.**
+Every project started with a real problem. Every one ends with a system that runs.
+
+**[FILTER]  All  ·  Core Studios  ·  Core Labs**
+
+[CMS] Project cards render here. Editor manages all projects from the admin dashboard. Filter by arm. Each card: cover image, project name, one-line description, arm tag, status.
+
+**PAGE 5 — CASE STUDY TEMPLATE**
+/work/[slug]
+This is the structural template. All content inside each case study is CMS-managed by the editor. The fields below define what the editor fills in for each project.
+
+**CMS FIELDS — EDITOR FILLS THESE**
+**Case Study Structure**
+
+**Header**
+[FIELD]  Project name — large display text
+[FIELD]  One-line project description — becomes the subheadline
+[FIELD]  Arm — Core Studios or Core Labs
+[FIELD]  Status — Live / Building / Completed
+[FIELD]  Year
+[FIELD]  Tech stack tags — comma separated
+
+**The Problem**
+**Section headline: The problem.**
+[FIELD]  Problem description — 2 to 4 paragraphs. What was broken or missing before this was built. Specific. No jargon.
+
+**The Constraints**
+**Section headline: What we were working with.**
+[FIELD]  Constraint list — bullet points. Timeline, budget, team size, market specifics. Honest, not defensive.
+
+**Our Approach**
+**Section headline: How we approached it.**
+[FIELD]  Approach narrative — the thinking before the building. Key decisions and why. What was rejected. This is the section that differentiates Handel Cores from a dev shop.
+
+**What We Built**
+**Section headline: What we built.**
+[FIELD]  Feature descriptions — each major feature gets a bold label and 2 sentence description. Plain English. No feature lists.
+[FIELD]  Screenshots or mockups — gallery
+
+**The Hard Parts**
+**Section headline: What was genuinely difficult.**
+[FIELD]  Honest account of what broke, what was rebuilt, what was learned. This section builds more trust than any other.
+
+**The Outcome**
+**Section headline: Where it stands.**
+[FIELD]  Results — specific numbers wherever possible. What exists now. What's next.
+
+**Navigation**
+[FIELD]  Next case study — auto-populated from CMS order or editor-selected
+
+**PAGE 6 — CORE LABS INTERNSHIP PROGRAMME**
+/programme
+Goal: Attract self-directed, AI-native interns. Generate applications from people who take ownership.
+
+**HERO**
+**Stop learning about building.**
+**Start building.**
+
+The Core Labs Internship Programme places AI-native individuals on live products with real users and real consequences. You don't shadow someone else's work. You own a piece of ours.
+**[CTA]  Apply for the current cohort**
+
+**WHAT MAKES THIS DIFFERENT**
+**Most internships give you tasks. This one gives you outcomes.**
+
+When you join a Core Labs cohort, you are assigned to a live product with a defined scope and a defined outcome you are responsible for delivering. Not contributing to. Responsible for.
+
+If you're an operations intern on Spacelogg, spaces get listed because you went and listed them. If you're on Radar, the audience grows because you built it.
+
+**Your name is attached to real results on a real product. That's what goes on your CV.**
+
+**THE PRODUCTS**
+**What you'll actually work on.**
+
+[CMS] Product cards render here showing current programme products and what interns do on each. Editor manages from admin dashboard.
+
+**WHAT YOU GET**
+**Not experience. Results.**
+
+**Results**
+Specific, measurable outcomes on a live product. That's what employers actually want to see.
+
+**AI fluency**
+Every intern leaves using AI tools as a natural part of how they work. Not because we taught a course. Because we required it from day one.
+
+**Direct access**
+You work with the people building this company. Not a manager three levels removed from the decisions.
+
+**A path**
+Top performers in each cohort are considered for full roles at Core Studios.
+
+**WHO WE WANT**
+**You are self-directed. You figure things out before you ask for help.**
+
+You've already started using AI tools because you worked out they make you better. You don't need a degree. You need to take ownership of outcomes and find a way through problems rather than around them.
+
+**If that's genuinely you, apply.**
+
+**STRUCTURE**
+Duration: 3 months per cohort
+Format: On-site or hybrid depending on role
+Cohort size: Small by design
+Stipend: Competitive for role — listed on each open position
+Evaluation: Formal review at end of cohort with feedback and next steps
+
+**OPEN ROLES**
+**Current cohort openings.**
+[CMS] Open intern roles render here. Editor manages from admin dashboard. Each listing: role title, product, stipend, apply button.
+
+**APPLY**
+**Apply.**
+**[FORM]**
+Full name
+Email address
+Role you're applying for
+Why this programme — not why you want an internship. Why this one.
+Portfolio, LinkedIn, or GitHub
+What AI tools do you use and how?
+
+**[SUBMIT]  Send your application**
+We read every application. We respond to every one.
+
+**PAGE 7 — ABOUT**
+/about
+Goal: Build conviction in Handel Cores. Human, direct, team-focused. No bloat.
+
+**HERO**
+**We build software that runs businesses.**
+
+**WHY WE EXIST**
+**Most businesses are held back by systems that were never built for them.**
+
+They borrowed tools from companies in different industries. They configured software designed for markets that work nothing like theirs. They built workarounds for things that should just work.
+
+The result is a business that works harder than it should. Teams doing manually what software should be doing. Founders in the middle of everything because the systems can't run without them.
+
+Handel Cores builds the software that fixes that. Purpose-built. Properly engineered. Designed for the actual market.
+
+**THE NAME**
+**Why Handel.**
+
+George Frideric Handel composed the Messiah in twenty-four days. One of the most enduring works in the history of music, written at a pace that seemed impossible and at a quality that made the pace irrelevant.
+
+**Speed and craft are not opposites. That is the standard we build toward.**
+
+**HOW WE'RE BUILT**
+**Two arms. One standard.**
+
+**Core Studios**
+The execution arm. Existing businesses come to Core Studios when their operations have outgrown informal tools. We analyse, design, build, and stay.
+
+**Core Labs**
+The product arm. Founders and organisations come to Core Labs when they need a digital product built properly from the start.
+
+**Core Labs Internship Programme**
+The talent arm. Structured cohorts placing AI-native individuals on live products. The environment that produces practitioners who know how to build because they've already done it.
+
+**HUMANS OF THE CORES**
+**The people who do the work.**
+
+Handel Cores is built on the belief that the quality of the team is the quality of everything that comes out of it.
+
+[CMS] Team member cards render here. Editor manages all profiles from the admin dashboard. Each profile: photo, name, role, one-line personal note or capability statement.
+
+**PRINCIPAL CONSULTANT**
+**Mercy Adeleye**
+Principal Consultant, Handel Cores
+
+Mercy leads Handel Cores with a focus on what actually matters — solving the right problem, building the right system, and making sure the work reflects the standard the name was built on.
+**Connect on LinkedIn**
+
+**WHAT WE STAND FOR**
+**Five things we won't compromise on.**
+
+**The client's problem comes first.**
+We don't start with technology. We start with understanding how the business works and where it breaks.
+
+**Speed without cutting corners.**
+We ship faster than traditional agencies because we built the team and the tools to do it. Fast doesn't mean careless.
+
+**AI as a baseline.**
+Every person on this team uses AI as a standard part of how they work. Not as an experiment. As a requirement.
+
+**Honesty before comfort.**
+If your project is outside our zone, we'll say so. If the budget isn't realistic, we'll say so. Building trust requires that kind of honesty.
+
+**The work is the reputation.**
+We don't have a marketing team selling a vision of what we can do. We have a portfolio of what we've done.
+
+**PAGE 8 — CONTACT**
+/contact
+Goal: Route every visitor to the right next step without friction.
+
+**HERO**
+**Let's talk.**
+Not a sales call. A real conversation about whether we're the right fit.
+
+**WHERE TO START**
+**What brings you here?**
+
+**My operations are broken and I need software to fix them**
+Core Studios handles that. Tell us what's broken and we'll come back within 24 hours with whether we can fix it.
+**Start a project**
+
+**I have a product idea and need a team to build it**
+Core Labs is where that conversation starts.
+**Talk to Core Labs**
+
+**I want to join the team or programme**
+**See open roles  ·  Apply to the programme**
+
+**Everything else**
+Press, partnerships, general enquiries. Use the form below.
+
+**GENERAL CONTACT**
+**[FORM]**
+Name
+Email
+Subject
+Message
+
+**[SUBMIT]  Send**
+
+**DIRECT**
+mrcadeleye@gmail.com
++2347018643382
+LinkedIn  ·  Twitter/X  ·  Instagram
+
+**NAVIGATION AND FOOTER COPY**
+Global
+
+**PRIMARY NAVIGATION**
+Studios  ·  Labs  ·  Work  ·  Programme  ·  About
+**[CTA Button]  Start a Project**
+
+**FOOTER**
+**Tagline:**
+We build software that runs businesses.
+
+**Footer links:**
+Studios  ·  Labs  ·  Work  ·  Programme  ·  About  ·  Contact
+
+**Social:**
+LinkedIn  ·  Twitter/X  ·  Instagram
+
+**Legal:**
+© 2026 Handel Cores. All rights reserved.  ·  Privacy Policy  ·  Terms
+
+**404 PAGE**
+**This page doesn't exist.**
+But your operations problem does. Let's fix that.
+**Back to Home**
+
+Handel Cores  ·  handelcores.com  ·  Version 3.0  ·  April 2026  ·  Confidential

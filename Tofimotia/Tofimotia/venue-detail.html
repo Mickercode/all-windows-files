@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venue Details — Tofimotia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <div class="page-container" style="margin-top: 80px;">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>/</span>
+      <a href="browse-vendors.html">Venues</a> <span>/</span>
+      <span id="breadcrumbName">Loading...</span>
+    </div>
+
+    <!-- Gallery -->
+    <div class="venue-gallery" id="venueGallery">
+      <div class="venue-gallery-placeholder">Loading venue...</div>
+    </div>
+
+    <div class="venue-detail-layout" style="margin-top: 2rem;">
+      <!-- Left: Venue Info -->
+      <div>
+        <div class="venue-info-section">
+          <h1 class="venue-detail-name" id="venueName">—</h1>
+          <div class="venue-detail-location" id="venueLocation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>—</span>
+          </div>
+          <div class="venue-meta" id="venueMeta"></div>
+          <p class="venue-description" id="venueDescription">—</p>
+        </div>
+
+        <!-- Amenities -->
+        <div class="venue-info-section" id="amenitiesSection" style="display: none;">
+          <h3 class="venue-section-title">Amenities</h3>
+          <div class="amenities-grid" id="amenitiesList"></div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="venue-info-section">
+          <h3 class="venue-section-title">Reviews</h3>
+          <div class="reviews-list" id="reviewsList">
+            <p style="color: #737373; font-size: 0.85rem;">No reviews yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Booking Card -->
+      <div class="booking-sidebar">
+        <div class="booking-card">
+          <div class="booking-card-price" id="venuePrice">&#8358;0 <span>/ hour</span></div>
+          <div class="booking-card-rating" id="venueRating">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>No reviews yet</span>
+          </div>
+
+          <form id="bookingForm">
+            <div class="booking-form-group">
+              <label for="bookDate">Date</label>
+              <input type="date" id="bookDate" required>
+            </div>
+            <div class="booking-form-group">
+              <label for="bookStart">Start Time</label>
+              <input type="time" id="bookStart" required>
+            </div>
+            <div class="booking-form-group">
+              <label for="bookEnd">End Time</label>
+              <input type="time" id="bookEnd" required>
+            </div>
+            <div class="booking-form-group">
+              <label for="bookRequests">Special Requests (optional)</label>
+              <textarea id="bookRequests" rows="3" placeholder="Any special requirements..."></textarea>
+            </div>
+
+            <div class="booking-summary" id="bookingSummary" style="display: none;">
+              <div class="booking-summary-row">
+                <span>Duration</span>
+                <span id="summaryDuration">—</span>
+              </div>
+              <div class="booking-summary-row">
+                <span>Rate</span>
+                <span id="summaryRate">—</span>
+              </div>
+              <div class="booking-summary-row">
+                <span>Total</span>
+                <span id="summaryTotal">—</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-book" id="bookBtn" disabled>Select date &amp; time to book</button>
+          </form>
+
+          <div id="bookingResult" style="display: none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/loadHeader.js"></script>
+  <script src="js/loadFooter.js"></script>
+  <script src="js/venue-detail.js"></script>
+</body>
+</html>

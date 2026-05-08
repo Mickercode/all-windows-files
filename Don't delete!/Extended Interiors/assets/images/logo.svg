@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" width="200" height="260">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#B8963A"/>
+      <stop offset="50%" style="stop-color:#E0C676"/>
+      <stop offset="100%" style="stop-color:#C9A24A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- X letter -->
+  <g transform="translate(30, 60)">
+    <!-- Left stroke of X -->
+    <polygon points="0,0 18,0 70,70 18,140 0,140 52,70" fill="#000000"/>
+    <!-- Right stroke of X -->
+    <polygon points="85,0 103,0 103,0 52,70 103,140 85,140 34,70" fill="#000000"/>
+  </g>
+
+  <!-- Top black square -->
+  <rect x="115" y="40" width="40" height="40" fill="#000000"/>
+
+  <!-- Middle gold square -->
+  <rect x="115" y="90" width="40" height="40" fill="url(#gold)"/>
+
+  <!-- Bottom black square -->
+  <rect x="115" y="140" width="40" height="40" fill="#000000"/>
+
+  <!-- Text: EXTENDED INTERIOR -->
+  <text x="100" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#000000">EXTENDED INTERIOR</text>
+</svg>

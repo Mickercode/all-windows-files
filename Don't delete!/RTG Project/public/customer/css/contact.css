@@ -1,0 +1,159 @@
+/* ==========================================
+   Contact Page
+   ========================================== */
+
+/* ---- 1. Header ---- */
+.ct-intro {
+    padding: 64px var(--content-px) 48px;
+    background: var(--cream);
+}
+.ct-intro__inner { max-width: var(--max-width); margin: 0 auto; }
+.ct-intro__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05;
+    letter-spacing: -0.02em; color: var(--forest);
+    margin-bottom: 12px; max-width: 600px;
+}
+.ct-intro__subtitle {
+    font-size: 1.125rem; color: var(--stone); line-height: 1.55; max-width: 560px;
+}
+
+/* ---- 2. Channel Grid ---- */
+.ct-channels {
+    padding: var(--section-py) var(--content-px);
+    background: var(--cream);
+}
+.ct-channels__inner { max-width: var(--max-width); margin: 0 auto; }
+.ct-channels__grid {
+    display: grid; grid-template-columns: 1fr; gap: 24px;
+}
+.ch-card {
+    background: var(--card); border: 1px solid var(--divider);
+    border-radius: var(--radius-md); padding: 32px;
+    display: flex; flex-direction: column;
+}
+.ch-card__eyebrow {
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--rust); margin-bottom: 12px;
+}
+.ch-card__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 1.375rem; color: var(--forest); margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+.ch-card__text {
+    font-size: 0.9375rem; color: var(--stone); line-height: 1.6;
+    margin-bottom: 20px; flex: 1;
+}
+.ch-card__actions {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.ch-card__link {
+    font-size: 0.875rem; font-weight: 500; color: var(--forest-mid);
+    text-decoration: underline; text-underline-offset: 3px;
+}
+.ch-card__link:hover { color: var(--rust); }
+.ch-card__email {
+    font-size: 0.9375rem; font-weight: 500; color: var(--rust);
+    text-decoration: underline; text-underline-offset: 3px;
+}
+.ch-card__email:hover { color: var(--rust-hover); }
+
+/* ---- 3. Office & Hours ---- */
+.ct-office {
+    background: var(--cream-subtle);
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    padding: 64px var(--content-px);
+}
+.ct-office__inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: 48px;
+}
+.ct-office__heading {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 1.75rem; color: var(--forest); margin-bottom: 16px;
+    letter-spacing: -0.01em;
+}
+.ct-office__address {
+    font-size: 1rem; color: var(--forest); line-height: 1.7;
+}
+.ct-office__address-line {
+    display: block;
+}
+.ct-office__directions {
+    display: inline-block; margin-top: 16px;
+    font-size: 0.875rem; font-weight: 500; color: var(--rust);
+    text-decoration: underline; text-underline-offset: 3px;
+}
+.ct-office__directions:hover { color: var(--rust-hover); }
+
+.ct-hours__table {
+    width: 100%; max-width: 320px;
+}
+.ct-hours__row {
+    display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--divider);
+    font-size: 0.9375rem;
+}
+.ct-hours__day { color: var(--forest); font-weight: 500; }
+.ct-hours__time { color: var(--stone); }
+.ct-hours__note {
+    font-size: 0.8125rem; color: var(--stone-muted); margin-top: 16px;
+    font-style: italic;
+}
+
+/* ---- 4. Contact Form ---- */
+.ct-form-section {
+    padding: var(--section-py) var(--content-px);
+    background: var(--cream);
+}
+.ct-form__inner {
+    max-width: 640px; margin: 0 auto;
+}
+.ct-form__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem); letter-spacing: -0.02em;
+    color: var(--forest); margin-bottom: 8px;
+}
+.ct-form__subtitle {
+    font-size: 0.9375rem; color: var(--stone); margin-bottom: 32px;
+}
+.ct-form__row {
+    display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px;
+}
+.ct-form__label {
+    display: block; font-size: 0.8125rem; font-weight: 500;
+    color: var(--forest); margin-bottom: 6px;
+}
+.ct-form__input {
+    width: 100%; padding: 12px 16px;
+    border: 1px solid var(--stone-muted); border-radius: var(--radius);
+    font-family: var(--font-body); font-size: 0.9375rem;
+    color: var(--stone); background: var(--card);
+    transition: border-color var(--transition);
+}
+.ct-form__input:focus {
+    outline: none; border-color: var(--forest-mid);
+    box-shadow: 0 0 0 3px rgba(45, 74, 52, 0.08);
+}
+.ct-form__input::placeholder { color: var(--stone-muted); }
+.ct-form__input--textarea { resize: vertical; min-height: 140px; }
+
+.ct-form__submit {
+    display: flex; justify-content: flex-end; margin-top: 24px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .ct-intro { padding: 48px 16px 32px; }
+    .ct-channels { padding: 32px 16px 48px; }
+    .ct-office { padding: 40px 16px; }
+    .ct-form-section { padding: 48px 16px; }
+    .ch-card { padding: 24px; }
+}
+@media (min-width: 768px) {
+    .ct-channels__grid { grid-template-columns: repeat(3, 1fr); }
+    .ct-office__inner { grid-template-columns: 1fr 1fr; }
+    .ct-form__row { grid-template-columns: 1fr 1fr; }
+}

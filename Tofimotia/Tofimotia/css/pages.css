@@ -1,0 +1,759 @@
+/* =============================
+   TOFIMOTIA PAGES STYLES
+   Venue Detail, Booking, Profile, Contact, Reset
+   ============================= */
+
+/* Shared Page Layout */
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 4rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2C3E50;
+  margin-bottom: 0.25rem;
+}
+
+.page-header p {
+  color: #737373;
+  font-size: 0.9rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #737373;
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  color: #9A272A;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  color: #A3A3A3;
+}
+
+/* =============================
+   VENUE DETAIL PAGE
+   ============================= */
+.venue-detail-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.venue-gallery {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #E5E5E5;
+  height: 400px;
+  position: relative;
+}
+
+.venue-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.venue-gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(154, 39, 42, 0.1) 0%, rgba(44, 62, 80, 0.1) 100%);
+  color: #A3A3A3;
+  font-size: 1rem;
+}
+
+.venue-info-section {
+  margin-bottom: 2rem;
+}
+
+.venue-detail-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2C3E50;
+  margin-bottom: 0.5rem;
+}
+
+.venue-detail-location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #737373;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.venue-detail-location svg {
+  width: 16px;
+  height: 16px;
+  color: #9A272A;
+}
+
+.venue-meta {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.venue-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #525252;
+}
+
+.venue-meta-item svg {
+  width: 16px;
+  height: 16px;
+  color: #9A272A;
+}
+
+.venue-meta-item strong {
+  color: #2C3E50;
+}
+
+.venue-description {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #525252;
+}
+
+.venue-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2C3E50;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.amenities-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.amenity-tag {
+  padding: 0.4rem 0.8rem;
+  background: #F7F7F7;
+  border: 1px solid #E5E5E5;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: #525252;
+}
+
+/* Booking Sidebar */
+.booking-sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.booking-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+}
+
+.booking-card-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2C3E50;
+  margin-bottom: 0.25rem;
+}
+
+.booking-card-price span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #737373;
+}
+
+.booking-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #525252;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.booking-card-rating svg {
+  width: 16px;
+  height: 16px;
+  fill: #FFB800;
+  color: #FFB800;
+}
+
+.booking-form-group {
+  margin-bottom: 1rem;
+}
+
+.booking-form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2C3E50;
+  margin-bottom: 0.4rem;
+}
+
+.booking-form-group input,
+.booking-form-group select,
+.booking-form-group textarea {
+  width: 100%;
+  padding: 0.625rem;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.booking-form-group input:focus,
+.booking-form-group select:focus,
+.booking-form-group textarea:focus {
+  border-color: #9A272A;
+  box-shadow: 0 0 0 3px rgba(154, 39, 42, 0.1);
+  outline: none;
+}
+
+.booking-summary {
+  background: #F7F7F7;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.booking-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #525252;
+  margin-bottom: 0.5rem;
+}
+
+.booking-summary-row:last-child {
+  margin-bottom: 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid #E5E5E5;
+  font-weight: 600;
+  color: #2C3E50;
+}
+
+.btn-book {
+  width: 100%;
+  padding: 0.75rem;
+  background: #9A272A;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-book:hover {
+  background: #2C3E50;
+}
+
+.btn-book:disabled {
+  background: #A3A3A3;
+  cursor: not-allowed;
+}
+
+/* Reviews Section */
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.review-card {
+  padding: 1.25rem;
+  background: #F7F7F7;
+  border-radius: 8px;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #9A272A;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.review-author-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2C3E50;
+}
+
+.review-date {
+  font-size: 0.75rem;
+  color: #A3A3A3;
+}
+
+.review-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.review-stars svg {
+  width: 14px;
+  height: 14px;
+  fill: #FFB800;
+  color: #FFB800;
+}
+
+.review-stars svg.empty {
+  fill: #D4D4D4;
+  color: #D4D4D4;
+}
+
+.review-comment {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #525252;
+}
+
+/* =============================
+   PROFILE SETTINGS PAGE
+   ============================= */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 2rem;
+}
+
+.profile-nav {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 1rem 0;
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.profile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  color: #525252;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.profile-nav-link:hover {
+  color: #9A272A;
+  background: rgba(154, 39, 42, 0.05);
+}
+
+.profile-nav-link.active {
+  color: #9A272A;
+  background: rgba(154, 39, 42, 0.05);
+  border-right: 3px solid #9A272A;
+}
+
+.profile-nav-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-section {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2C3E50;
+  margin-bottom: 0.5rem;
+}
+
+.profile-section p.section-desc {
+  font-size: 0.8rem;
+  color: #737373;
+  margin-bottom: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #2C3E50;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #9A272A;
+  box-shadow: 0 0 0 3px rgba(154, 39, 42, 0.1);
+  outline: none;
+}
+
+.profile-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.profile-avatar-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #9A272A;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.btn-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-page.primary {
+  background: #9A272A;
+  color: #fff;
+}
+
+.btn-page.primary:hover {
+  background: #2C3E50;
+}
+
+.btn-page.outline {
+  background: transparent;
+  border: 1px solid #E5E5E5;
+  color: #525252;
+}
+
+.btn-page.outline:hover {
+  border-color: #9A272A;
+  color: #9A272A;
+}
+
+.btn-page.danger {
+  background: transparent;
+  border: 1px solid #DC2626;
+  color: #DC2626;
+}
+
+.btn-page.danger:hover {
+  background: #DC2626;
+  color: #fff;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* =============================
+   CONTACT PAGE
+   ============================= */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.contact-info-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #F7F7F7;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(154, 39, 42, 0.1);
+  color: #9A272A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-info-label {
+  font-size: 0.75rem;
+  color: #737373;
+  margin-bottom: 0.15rem;
+}
+
+.contact-info-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #2C3E50;
+}
+
+.contact-form {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.contact-form h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2C3E50;
+  margin-bottom: 1.5rem;
+}
+
+/* =============================
+   PASSWORD RESET PAGE
+   ============================= */
+.reset-container {
+  max-width: 480px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.reset-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.reset-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(154, 39, 42, 0.1);
+  color: #9A272A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.reset-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.reset-card h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2C3E50;
+  margin-bottom: 0.5rem;
+}
+
+.reset-card p {
+  font-size: 0.85rem;
+  color: #737373;
+  margin-bottom: 1.5rem;
+}
+
+.reset-card .form-group {
+  text-align: left;
+}
+
+.reset-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #9A272A;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 1.5rem;
+}
+
+.reset-back:hover {
+  text-decoration: underline;
+}
+
+/* =============================
+   ALERT / TOAST MESSAGES
+   ============================= */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alert.success {
+  background: rgba(22, 163, 74, 0.1);
+  color: #16A34A;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+.alert.error {
+  background: rgba(220, 38, 38, 0.1);
+  color: #DC2626;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.alert.warning {
+  background: rgba(202, 138, 4, 0.1);
+  color: #CA8A04;
+  border: 1px solid rgba(202, 138, 4, 0.2);
+}
+
+/* =============================
+   RESPONSIVE
+   ============================= */
+@media (max-width: 1200px) {
+  .page-container {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .venue-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .booking-sidebar {
+    position: static;
+  }
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+  .profile-nav {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    padding: 0.5rem;
+    gap: 0;
+  }
+  .profile-nav-link {
+    white-space: nowrap;
+    border-right: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.5rem 1rem;
+  }
+  .profile-nav-link.active {
+    border-right: none;
+    border-bottom-color: #9A272A;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 1.5rem 1rem;
+  }
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+  .venue-gallery {
+    height: 250px;
+  }
+  .venue-meta {
+    gap: 1rem;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Livestock Feeds — Feed Catalog</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/catalog.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAV (shared) -->
+    <header class="header">
+        <a href="/" class="header__logo">
+            <img src="/images/RTG_Logo_-removebg-preview.png" alt="RTG Livestock Feeds">
+        </a>
+        <button class="header__menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+        <nav class="header__nav" id="mainNav">
+            <a href="/catalog.html" class="header__link header__link--active">Feed catalog</a>
+            <a href="/how-it-works.html" class="header__link">How it works</a>
+            <a href="/for-farmers.html" class="header__link">For farmers</a>
+            <a href="/about.html" class="header__link">About</a>
+            <a href="/contact.html" class="header__link">Contact</a>
+            <a href="/cart.html" class="header__cart">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="header__cart-count" style="display:none;">0</span>
+            </a>
+            <a href="/login.html" class="header__link header__link--signin">Sign in</a>
+            <a href="/register.html" class="header__link--cta">Sign up</a>
+        </nav>
+    </header>
+
+    <!-- 1. PAGE HEADER -->
+    <section class="catalog-intro">
+        <div class="catalog-intro__inner">
+            <div class="catalog-intro__left">
+                <span class="eyebrow">Feed catalog</span>
+                <h1 class="catalog-intro__title">Every feed we stock, at this week's price.</h1>
+                <p class="catalog-intro__subtitle">120+ SKUs from 42 vetted Nigerian mills. Prices refresh every Monday.</p>
+            </div>
+            <div class="catalog-intro__right">
+                <span class="catalog-intro__update">Prices updated Mon 14 Apr &middot; Next update Mon 21 Apr</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. FILTER BAR (sticky) -->
+    <div class="filter-bar" id="filterBar">
+        <div class="filter-bar__inner">
+            <div class="filter-bar__pills" id="categoryFilters">
+                <button class="filter-pill filter-pill--active" onclick="filterCategory('', this)">All feed</button>
+                <button class="filter-pill" onclick="filterCategory('Poultry', this)">Poultry</button>
+                <button class="filter-pill" onclick="filterCategory('Cattle', this)">Cattle</button>
+                <button class="filter-pill" onclick="filterCategory('Goats & sheep', this)">Goats & sheep</button>
+                <button class="filter-pill" onclick="filterCategory('Fish', this)">Fish</button>
+                <button class="filter-pill" onclick="filterCategory('Pigs', this)">Pigs</button>
+            </div>
+            <div class="filter-bar__controls">
+                <select class="filter-select" id="sortSelect">
+                    <option>Sort: Most ordered</option>
+                    <option>Sort: Price low–high</option>
+                    <option>Sort: Price high–low</option>
+                    <option>Sort: Newest</option>
+                </select>
+                <label class="filter-checkbox">
+                    <input type="checkbox" id="inStockOnly">
+                    <span>In stock only</span>
+                </label>
+                <div class="filter-search">
+                    <svg class="filter-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--stone-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" class="filter-search__input" id="searchInput" placeholder="Search by SKU or mill">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. PRODUCT GRID -->
+    <main class="catalog-main">
+        <div class="catalog-main__inner">
+            <div class="catalog-grid" id="productGrid">
+                <!-- JS renders cards here -->
+                <div class="loading-overlay"><div class="spinner"></div></div>
+            </div>
+
+            <!-- 5. PAGINATION -->
+            <div class="catalog-pagination" id="pagination">
+                <span class="catalog-pagination__info">Showing <span id="showingCount">0</span> of <span id="totalCount">0</span></span>
+                <div class="catalog-pagination__pages" id="paginationPages"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 6. HELP BAND -->
+    <section class="help-band">
+        <div class="help-band__inner">
+            <div class="help-band__title">Not sure which feed?</div>
+            <p class="help-band__text">Call our team or chat on WhatsApp. We'll help you match feed to your flock.</p>
+            <div class="help-band__actions">
+                <a href="#" class="btn btn--primary">WhatsApp us</a>
+                <a href="#" class="btn btn--secondary">Call +234 806 861 6116</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (shared) -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__grid">
+                <div>
+                    <img src="/images/RTG_Logo_-removebg-preview.png" alt="RTG" style="height:48px;margin-bottom:8px;filter:brightness(10);">
+                    <div style="font-family:var(--font-display);font-weight:500;font-size:1.125rem;">RTG Livestock Feeds</div>
+                    <p class="footer__tagline">Quality livestock feed from vetted Nigerian mills. Delivered to your farm gate, every week.</p>
+                </div>
+                <div>
+                    <div class="footer__heading">Product</div>
+                    <ul class="footer__links">
+                        <li><a href="/catalog.html">Feed catalog</a></li>
+                        <li><a href="/how-it-works.html">How it works</a></li>
+                        <li><a href="/catalog.html">Pricing</a></li>
+                        <li><a href="/credit.html">Credit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer__heading">Company</div>
+                    <ul class="footer__links">
+                        <li><a href="/about.html">About</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer__heading">Legal</div>
+                    <ul class="footer__links">
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Cookie policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bar">
+                <span>&copy; 2026 RTG Livestock Feeds Ltd. Lagos, Nigeria.</span>
+                <div class="footer__social">
+                    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                    <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/catalog.js"></script>
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('mainNav').classList.toggle('open'));
+
+        const user = getUser();
+        const signinLink = document.querySelector('.header__link--signin');
+        if (user && signinLink) {
+            signinLink.textContent = user.name;
+            signinLink.href = '#';
+            signinLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Sign out?')) { localStorage.removeItem('rtg_token'); localStorage.removeItem('rtg_user'); window.location.reload(); }
+            });
+        }
+    </script>
+    <script src="/js/loader.js"></script>
+</body>
+</html>

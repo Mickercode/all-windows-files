@@ -1,0 +1,45 @@
+# Whitelist .gitignore — ignore everything by default, only track the 9 code projects.
+# Files on disk are NOT deleted by being ignored; they just stay out of git.
+
+# Step 1: ignore everything at every level
+*
+
+# Step 2: keep this gitignore itself
+!.gitignore
+
+# Step 3: re-include each absorbed code project (directory + contents)
+!CoreDeed
+!CoreDeed/**
+
+!Don't delete!
+!Don't delete!/Extended Interiors
+!Don't delete!/Extended Interiors/**
+!Don't delete!/RTG Project
+!Don't delete!/RTG Project/**
+!Don't delete!/SebBayor
+!Don't delete!/SebBayor/**
+!Don't delete!/spacelogg-v9 (1)
+!Don't delete!/spacelogg-v9 (1)/**
+
+!Handel Cores
+!Handel Cores/**
+
+!Tofimotia
+!Tofimotia/Tofimotia
+!Tofimotia/Tofimotia/**
+!Tofimotia/Tofimotia_Backend
+!Tofimotia/Tofimotia_Backend/**
+!Tofimotia/backend
+!Tofimotia/backend/**
+
+# Step 4: defense-in-depth — never track these even inside whitelisted projects
+**/node_modules/
+**/.next/
+**/dist/
+**/build/
+**/.cache/
+**/.turbo/
+**/coverage/
+
+# Step 5: never track the safety backup folder
+_git_backups_TEMP/

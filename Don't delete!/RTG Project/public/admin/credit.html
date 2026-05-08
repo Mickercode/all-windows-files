@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Admin - Credit</title>
+    <link rel="stylesheet" href="/admin/css/base.css">
+</head>
+<body>
+    <button class="sidebar-toggle">☰</button>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar__logo">RTG Admin</div>
+            <nav class="sidebar__nav">
+                <div class="sidebar__label">Main</div>
+                <a href="/admin/" class="sidebar__link">Dashboard</a>
+                <a href="/admin/orders.html" class="sidebar__link">Orders</a>
+                <div class="sidebar__label">Manage</div>
+                <a href="/admin/products.html" class="sidebar__link">Products</a>
+                <a href="/admin/customers.html" class="sidebar__link">Customers</a>
+                <a href="/admin/drivers.html" class="sidebar__link">Drivers</a>
+                <a href="/admin/payments.html" class="sidebar__link">Payments</a>
+                <a href="/admin/credit.html" class="sidebar__link sidebar__link--active">Credit</a>
+            </nav>
+            <div class="sidebar__footer"><a href="#" onclick="localStorage.clear(); window.location.href='/login.html'">Sign Out</a></div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title">Credit Management</h1>
+            </div>
+
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                View and manage customer credit lines. Set credit limits from the Customers page.
+            </p>
+
+            <div class="toolbar">
+                <select class="form-select" id="creditStatus" onchange="loadCredits()">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="overdue">Overdue</option>
+                    <option value="paid">Paid</option>
+                    <option value="defaulted">Defaulted</option>
+                </select>
+            </div>
+
+            <div id="creditList">
+                <div style="text-align:center;padding:32px;"><div class="spinner"></div></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!requireAdmin()) return;
+            loadCredits();
+        });
+
+        async function loadCredits() {
+            const container = document.getElementById('creditList');
+            const customers = await api.get('/admin/customers?limit=100');
+
+            if (!customers.success) {
+                container.innerHTML = '<p style="text-align:center;">Failed to load</p>';
+                return;
+            }
+
+            let allCredits = [];
+            const status = document.getElementById('creditStatus')?.value || '';
+
+            for (const cust of customers.data.customers) {
+                const result = await api.get(`/credit/admin/${cust.id}`);
+                if (result.success && result.data.credits.length > 0) {
+                    result.data.credits.forEach(c => {
+                        if (!status || c.status === status) {
+                            allCredits.push({ ...c, customer_name: cust.name, customer_phone: cust.phone });
+                        }
+                    });
+                }
+            }
+
+            if (allCredits.length === 0) {
+                container.innerHTML = '<p style="text-align:center;padding:24px;color:var(--text-secondary);">No credit records found</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${allCredits.map(c => `
+                                <tr>
+                                    <td>${c.customer_name}<br><small style="color:var(--text-secondary);">${c.customer_phone}</small></td>
+                                    <td>${formatMoney(c.amount)}</td>
+                                    <td>${formatMoney(c.balance_remaining)}</td>
+                                    <td>${formatDate(c.due_date)}</td>
+                                    <td><span class="badge badge--${c.status}">${c.status}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

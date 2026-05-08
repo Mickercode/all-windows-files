@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Driver - Deliveries</title>
+    <link rel="stylesheet" href="/driver/css/base.css">
+</head>
+<body>
+    <header class="header">
+        <span class="header__logo">RTG Driver</span>
+        <a href="#" class="header__link" onclick="localStorage.clear(); window.location.href='/driver/login.html'">Sign Out</a>
+    </header>
+
+    <main class="container">
+        <h1 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">
+            My Deliveries
+            <span id="driverName" style="font-weight: 400; font-size: 0.875rem; color: var(--text-secondary);"></span>
+        </h1>
+
+        <div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;">
+            <button class="btn btn--primary btn--sm" style="border-radius:20px;" onclick="filterDeliveries('')" id="filterAll">All</button>
+            <button class="btn btn--ghost btn--sm" style="border-radius:20px;border:1px solid var(--border);" onclick="filterDeliveries('assigned')" id="filterAssigned">Assigned</button>
+            <button class="btn btn--ghost btn--sm" style="border-radius:20px;border:1px solid var(--border);" onclick="filterDeliveries('in_transit')" id="filterTransit">In Transit</button>
+            <button class="btn btn--ghost btn--sm" style="border-radius:20px;border:1px solid var(--border);" onclick="filterDeliveries('delivered')" id="filterDelivered">Delivered</button>
+        </div>
+
+        <div id="deliveryList">
+            <div class="spinner"></div>
+        </div>
+    </main>
+
+    <script src="/driver/js/api.js"></script>
+    <script>
+        let currentFilter = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!requireDriver()) return;
+            const user = getUser();
+            document.getElementById('driverName').textContent = `- ${user.name}`;
+            loadDeliveries();
+        });
+
+        function filterDeliveries(status) {
+            currentFilter = status;
+            document.querySelectorAll('[id^="filter"]').forEach(b => {
+                b.className = status === '' && b.id === 'filterAll' ||
+                    b.id === 'filter' + status.charAt(0).toUpperCase() + status.slice(1).replace('_t', 'T')
+                    ? 'btn btn--primary btn--sm'
+                    : 'btn btn--ghost btn--sm';
+                b.style.borderRadius = '20px';
+                if (!b.classList.contains('btn--primary')) b.style.border = '1px solid var(--border)';
+            });
+            loadDeliveries();
+        }
+
+        async function loadDeliveries() {
+            const container = document.getElementById('deliveryList');
+            let url = '/delivery/my-deliveries';
+            if (currentFilter) url += `?status=${currentFilter}`;
+
+            const result = await api.get(url);
+            if (!result.success) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state__title">Failed to load deliveries</div></div>';
+                return;
+            }
+
+            const deliveries = result.data;
+            if (deliveries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state__title">No deliveries found</div></div>';
+                return;
+            }
+
+            container.innerHTML = deliveries.map(d => {
+                const items = d.orders?.order_items?.map(i => `${i.products?.name} x${i.quantity}`).join(', ') || '';
+                return `
+                    <div class="delivery-card" onclick="window.location.href='/driver/delivery.html?id=${d.id}'">
+                        <div class="delivery-card__header">
+                            <span class="delivery-card__order-id">Order #${d.order_id.slice(0, 8)}</span>
+                            <span class="badge badge--${d.status}">${d.status.replace('_', ' ')}</span>
+                        </div>
+                        <div class="delivery-card__detail">
+                            <strong>${d.orders?.users?.name || 'Customer'}</strong> - ${d.orders?.users?.phone || ''}
+                        </div>
+                        <div class="delivery-card__detail">${items}</div>
+                        <div class="delivery-card__detail">
+                            <strong>${formatMoney(d.orders?.total_amount || 0)}</strong>
+                        </div>
+                        <div class="delivery-card__address">${d.orders?.delivery_address || 'No address'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+/* ==========================================
+   About Page — Corporate Profile
+   ========================================== */
+
+/* ---- 1. Page Header ---- */
+.abt-intro {
+    padding: 80px var(--content-px) 48px;
+    background: var(--cream);
+}
+.abt-intro__inner { max-width: var(--max-width); margin: 0 auto; }
+.abt-intro__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05;
+    letter-spacing: -0.02em; color: var(--forest);
+    margin-bottom: 16px; max-width: 700px;
+}
+.abt-intro__subtitle {
+    font-size: 1.125rem; color: var(--stone); line-height: 1.55; max-width: 680px;
+}
+
+/* ---- Image Band ---- */
+.abt-image-band {
+    display: grid; grid-template-columns: 1fr 1fr; height: 360px; overflow: hidden;
+}
+.abt-image-band img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+/* ---- 2. Who We Are ---- */
+.abt-who { padding: var(--section-py) var(--content-px); background: var(--card); }
+.abt-who__inner { max-width: var(--max-width); margin: 0 auto; }
+.abt-who__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2.75rem); letter-spacing: -0.02em;
+    color: var(--forest); margin-bottom: 24px;
+}
+.abt-who__body { max-width: 800px; }
+.abt-who__body p {
+    font-size: 1rem; color: var(--stone); line-height: 1.7; margin-bottom: 16px;
+}
+
+/* ---- 3. Stats ---- */
+.abt-stats { padding: 80px var(--content-px); background: var(--cream-subtle); }
+.abt-stats__inner { max-width: var(--max-width); margin: 0 auto; }
+.abt-stats__grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+.stat-card {
+    background: var(--card); border: 1px solid var(--divider);
+    border-radius: var(--radius-md); padding: 32px; text-align: center;
+}
+.stat-card__value {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(2.5rem, 4vw, 4rem); color: var(--forest);
+    letter-spacing: -0.02em; line-height: 1;
+}
+.stat-card__label {
+    font-size: 0.875rem; color: var(--stone-muted); margin-top: 8px;
+}
+
+/* ---- 4. Services ---- */
+.abt-services { padding: var(--section-py) var(--content-px); background: var(--card); }
+.abt-services__inner { max-width: var(--max-width); margin: 0 auto; }
+.abt-services__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2.75rem); letter-spacing: -0.02em;
+    color: var(--forest); margin-bottom: 48px;
+}
+.abt-services__grid {
+    display: grid; grid-template-columns: 1fr; gap: 24px;
+}
+.svc-card {
+    background: var(--card); border: 1px solid var(--divider);
+    border-radius: var(--radius-md); padding: 32px;
+}
+.svc-card__eyebrow {
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--rust); margin-bottom: 12px;
+}
+.svc-card__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 1.375rem; color: var(--forest); margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+.svc-card__text {
+    font-size: 0.9375rem; color: var(--stone); line-height: 1.6;
+}
+
+/* ---- 5. Mission & Vision ---- */
+.abt-mission {
+    background: var(--forest); color: var(--cream);
+    padding: var(--section-py) var(--content-px);
+}
+.abt-mission__inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: 48px;
+}
+.abt-mission__col-title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.25rem, 2vw, 2rem); color: var(--cream);
+    margin-bottom: 12px; letter-spacing: -0.01em; line-height: 1.2;
+}
+.abt-mission__col-text {
+    font-size: 1rem; color: rgba(245, 239, 226, 0.75); line-height: 1.65;
+}
+
+/* ---- 6. Leadership ---- */
+.abt-leadership { padding: var(--section-py) var(--content-px); background: var(--cream); }
+.abt-leadership__inner { max-width: var(--max-width); margin: 0 auto; }
+.abt-leadership__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2.75rem); letter-spacing: -0.02em;
+    color: var(--forest); margin-bottom: 48px;
+}
+.abt-leadership__grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+.leader-card { text-align: center; }
+.leader-card__photo {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: var(--radius-md); border: 1px solid var(--forest-mid);
+    background: var(--divider); margin-bottom: 16px;
+}
+.leader-card__name {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 1.25rem; color: var(--forest); margin-bottom: 4px;
+}
+.leader-card__title {
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--rust); margin-bottom: 6px;
+}
+.leader-card__credential {
+    font-size: 0.8125rem; color: var(--stone-muted); line-height: 1.4;
+}
+
+/* ---- 7. Values ---- */
+.abt-values { padding: 80px var(--content-px); background: var(--card); }
+.abt-values__inner { max-width: var(--max-width); margin: 0 auto; }
+.abt-values__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -0.02em;
+    color: var(--forest); margin-bottom: 48px; text-align: center;
+}
+.abt-values__grid {
+    display: grid; grid-template-columns: 1fr; gap: 24px;
+}
+.value-card {
+    background: var(--card); border: 1px solid var(--divider);
+    border-radius: var(--radius-md); padding: 32px; text-align: center;
+}
+.value-card__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 1.25rem; color: var(--forest); margin-bottom: 8px;
+}
+.value-card__text {
+    font-size: 0.9375rem; color: var(--stone); line-height: 1.6;
+}
+
+/* ---- 8. Compliance ---- */
+.abt-compliance {
+    padding: 64px var(--content-px); background: var(--cream-subtle);
+    text-align: center;
+}
+.abt-compliance__inner { max-width: 760px; margin: 0 auto; }
+.abt-compliance__text {
+    font-size: 0.875rem; color: var(--stone); line-height: 1.7;
+    margin-bottom: 24px;
+}
+.abt-compliance__badges {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+}
+.abt-compliance__badge {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--forest-mid);
+    padding: 8px 16px; border: 1px solid var(--divider);
+    border-radius: var(--radius); background: var(--card);
+}
+
+/* ---- 9. Contact / HQ ---- */
+.abt-hq { padding: 80px var(--content-px); background: var(--card); }
+.abt-hq__inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start;
+}
+.abt-hq__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.25rem, 2vw, 2.25rem); letter-spacing: -0.02em;
+    color: var(--forest); margin-bottom: 32px;
+}
+.abt-hq__office { margin-bottom: 32px; }
+.abt-hq__office-name {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 1.25rem; color: var(--forest); margin-bottom: 8px;
+}
+.abt-hq__office-detail {
+    font-size: 0.9375rem; color: var(--stone); line-height: 1.6; margin-bottom: 4px;
+}
+.abt-hq__office-detail a { color: var(--forest-mid); }
+.abt-hq__map {
+    width: 100%; aspect-ratio: 4/3; border-radius: var(--radius-md);
+    overflow: hidden; background: var(--divider);
+}
+.abt-hq__map img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+/* ---- 10. Final CTA ---- */
+.abt-cta {
+    text-align: center; padding: var(--section-py) var(--content-px);
+    background: var(--cream); border-top: 1px solid var(--divider);
+}
+.abt-cta__title {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -0.02em;
+    color: var(--forest); margin-bottom: 12px;
+}
+.abt-cta__text {
+    font-size: 1rem; color: var(--stone); max-width: 560px;
+    margin: 0 auto 32px; line-height: 1.5;
+}
+.abt-cta__actions {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .abt-intro { padding: 48px 16px 32px; }
+    .abt-image-band { grid-template-columns: 1fr; height: 240px; }
+    .abt-who, .abt-services, .abt-leadership, .abt-values, .abt-hq { padding: 48px 16px; }
+    .abt-stats { padding: 48px 16px; }
+    .abt-mission { padding: 48px 16px; }
+    .abt-compliance { padding: 40px 16px; }
+    .abt-cta { padding: 48px 16px; }
+    .leader-card__photo { max-width: 200px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 768px) {
+    .abt-stats__grid { grid-template-columns: repeat(4, 1fr); }
+    .abt-services__grid { grid-template-columns: repeat(3, 1fr); }
+    .abt-mission__inner { grid-template-columns: 1fr 1fr; }
+    .abt-leadership__grid { grid-template-columns: repeat(3, 1fr); }
+    .abt-values__grid { grid-template-columns: repeat(3, 1fr); }
+    .abt-hq__inner { grid-template-columns: 1fr 1fr; }
+}

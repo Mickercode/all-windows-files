@@ -1,0 +1,82 @@
+<header class="header">
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <img src="public/assets/Logo.png" alt="TOFIMOTIA Logo">
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="browse-vendors.html" class="nav-link">Browse Vendors</a>
+            <div class="dropdown">
+                <a href="#" class="nav-link dropbtn">
+                    Categories
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="browse-vendors.html">Wedding Venues</a>
+                    <a href="browse-vendors.html">Corporate Events</a>
+                    <a href="browse-vendors.html">Birthday Parties</a>
+                    <a href="browse-vendors.html">Cultural Events</a>
+                </div>
+            </div>
+            <a href="browse-vendors.html" class="nav-link">Explore Venues</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </div>
+
+        <div class="nav-right">
+            <!-- Default: auth buttons (hidden when logged in) -->
+            <div class="auth-buttons" id="authButtons">
+                <a href="select-account.html" class="btn btn-outline">Sign In</a>
+                <a href="select-account.html" class="btn btn-primary">Sign Up</a>
+            </div>
+            <!-- Logged in: user menu (hidden by default) -->
+            <div class="auth-buttons" id="userMenu" style="display: none;">
+                <a href="#" class="btn btn-outline" id="headerDashboardLink">Dashboard</a>
+                <a href="#" class="btn btn-primary" id="headerLogoutBtn">Log Out</a>
+            </div>
+        </div>
+
+        <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="browse-vendors.html" class="nav-link">Browse Vendors</a>
+            <div class="mobile-dropdown">
+                <a href="#" class="nav-link mobile-dropbtn">
+                    Categories
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <div class="mobile-dropdown-content">
+                    <a href="browse-vendors.html" class="nav-link">Wedding Venues</a>
+                    <a href="browse-vendors.html" class="nav-link">Corporate Events</a>
+                    <a href="browse-vendors.html" class="nav-link">Birthday Parties</a>
+                    <a href="browse-vendors.html" class="nav-link">Cultural Events</a>
+                </div>
+            </div>
+            <a href="browse-vendors.html" class="nav-link">Explore Venues</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </div>
+
+        <!-- Default: auth buttons (hidden when logged in) -->
+        <div class="auth-buttons" id="mobileAuthButtons">
+            <a href="select-account.html" class="btn btn-outline">Sign In</a>
+            <a href="select-account.html" class="btn btn-primary">Sign Up</a>
+        </div>
+        <!-- Logged in: user menu (hidden by default) -->
+        <div class="auth-buttons" id="mobileUserMenu" style="display: none;">
+            <a href="#" class="btn btn-outline" id="mobileDashboardLink">Dashboard</a>
+            <a href="#" class="btn btn-primary" id="mobileLogoutBtn">Log Out</a>
+        </div>
+    </div>
+</header>

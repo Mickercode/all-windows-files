@@ -1,0 +1,267 @@
+/* ==========================================
+   How It Works Page
+   ========================================== */
+
+/* ---- 1. Page Header ---- */
+.hiw-intro {
+    padding: calc(var(--header-height) + 64px) var(--content-px) 48px;
+    background: var(--cream);
+}
+
+.hiw-intro__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.hiw-intro__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    margin-bottom: 16px;
+    max-width: 680px;
+}
+
+.hiw-intro__subtitle {
+    font-size: 1.125rem;
+    color: var(--stone);
+    line-height: 1.55;
+    max-width: 620px;
+}
+
+/* ---- 2. Step Rows ---- */
+.step-row {
+    padding: 80px var(--content-px);
+}
+
+.step-row--cream { background: var(--cream); }
+.step-row--white { background: var(--card); }
+
+.step-row__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.step-row__visual {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.step-row__visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--divider);
+}
+
+.step-row__content {
+    max-width: 480px;
+}
+
+.step-row__number {
+    font-family: 'JetBrains Mono', 'Roboto Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 14px;
+    display: block;
+}
+
+.step-row__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    margin-bottom: 16px;
+}
+
+.step-row__body {
+    font-size: 1rem;
+    color: var(--stone);
+    line-height: 1.6;
+}
+
+/* ---- 3. Promise Band ---- */
+.promise-band {
+    background: var(--forest);
+    color: var(--cream);
+    padding: var(--section-py) var(--content-px);
+}
+
+.promise__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.promise__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 48px;
+    max-width: 600px;
+}
+
+.promise__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+.promise-item__label {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 10px;
+}
+
+.promise-item__text {
+    font-size: 0.9375rem;
+    color: rgba(245, 239, 226, 0.75);
+    line-height: 1.6;
+}
+
+/* ---- 4. FAQ ---- */
+.faq-section {
+    padding: var(--section-py) var(--content-px);
+    background: var(--cream);
+}
+
+.faq__inner {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.faq__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    margin-bottom: 48px;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--divider);
+}
+
+.faq-item__question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    cursor: pointer;
+    gap: 16px;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--forest);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.faq-item__icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--stone-muted);
+    flex-shrink: 0;
+    transition: transform var(--transition);
+    font-family: var(--font-body);
+    line-height: 1;
+    width: 24px;
+    text-align: center;
+}
+
+.faq-item--open .faq-item__icon {
+    transform: rotate(45deg);
+}
+
+.faq-item__answer {
+    display: none;
+    padding: 0 0 24px;
+    font-size: 0.9375rem;
+    color: var(--stone);
+    line-height: 1.6;
+    max-width: 640px;
+}
+
+.faq-item--open .faq-item__answer {
+    display: block;
+}
+
+/* ---- 5. Final CTA ---- */
+.hiw-final-cta {
+    text-align: center;
+    padding: var(--section-py) var(--content-px);
+    background: var(--cream);
+}
+
+.hiw-final-cta__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+.hiw-final-cta__subtitle {
+    font-size: 1.0625rem;
+    color: var(--stone);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+.hiw-final-cta__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.hiw-final-cta__secondary {
+    font-size: 0.9375rem;
+    color: var(--stone);
+}
+
+.hiw-final-cta__secondary a {
+    color: var(--forest-mid);
+    font-weight: 500;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .hiw-intro { padding-top: calc(var(--header-height) + 32px); }
+    .step-row { padding: 48px 16px; }
+    .promise-band { padding: 64px 16px; }
+    .faq-section { padding: 64px 16px; }
+    .hiw-final-cta { padding: 64px 16px; }
+}
+
+@media (min-width: 768px) {
+    .step-row__inner { grid-template-columns: 1fr 1fr; }
+    .step-row--reverse .step-row__inner { direction: rtl; }
+    .step-row--reverse .step-row__inner > * { direction: ltr; }
+    .promise__grid { grid-template-columns: repeat(3, 1fr); }
+}

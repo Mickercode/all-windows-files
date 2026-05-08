@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTG Driver - Delivery Detail</title>
+    <link rel="stylesheet" href="/driver/css/base.css">
+</head>
+<body>
+    <header class="header">
+        <a href="/driver/" class="header__logo">&larr; RTG Driver</a>
+    </header>
+
+    <main class="container" id="deliveryContent">
+        <div class="spinner"></div>
+    </main>
+
+    <script src="/driver/js/api.js"></script>
+    <script>
+        let deliveryData = null;
+        let locationWatcher = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!requireDriver()) return;
+            loadDelivery();
+        });
+
+        async function loadDelivery() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (!id) { window.location.href = '/driver/'; return; }
+
+            // Need to find the delivery from driver's list
+            const result = await api.get('/delivery/my-deliveries');
+            if (!result.success) {
+                document.getElementById('deliveryContent').innerHTML = '<div class="empty-state"><div class="empty-state__title">Failed to load</div></div>';
+                return;
+            }
+
+            deliveryData = result.data.find(d => d.id === id);
+            if (!deliveryData) {
+                document.getElementById('deliveryContent').innerHTML = '<div class="empty-state"><div class="empty-state__title">Delivery not found</div></div>';
+                return;
+            }
+
+            renderDelivery();
+        }
+
+        function renderDelivery() {
+            const d = deliveryData;
+            const order = d.orders;
+            const container = document.getElementById('deliveryContent');
+
+            const items = order?.order_items?.map(i => `<div style="padding:4px 0;font-size:0.875rem;">${i.products?.name} x ${i.quantity}</div>`).join('') || '';
+
+            container.innerHTML = `
+                <div class="delivery-card">
+                    <div class="delivery-card__header">
+                        <span class="delivery-card__order-id">Order #${d.order_id.slice(0, 8)}</span>
+                        <span class="badge badge--${d.status}" id="currentStatus">${d.status.replace('_', ' ')}</span>
+                    </div>
+                    <div class="delivery-card__detail"><strong>Customer:</strong> ${order?.users?.name || 'N/A'}</div>
+                    <div class="delivery-card__detail"><strong>Phone:</strong> <a href="tel:${order?.users?.phone}">${order?.users?.phone || ''}</a></div>
+                    <div class="delivery-card__detail"><strong>Amount:</strong> ${formatMoney(order?.total_amount || 0)}</div>
+                    <div style="margin-top:8px;">${items}</div>
+                    <div class="delivery-card__address">${order?.delivery_address || 'No address'}</div>
+                </div>
+
+                <!-- Map -->
+                <div class="map-container" id="mapContainer">
+                    <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);">
+                        ${order?.delivery_lat && order?.delivery_lng
+                            ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${order.delivery_lat},${order.delivery_lng}" target="_blank" class="btn btn--primary">
+                                Open in Google Maps
+                               </a>`
+                            : 'No coordinates available'}
+                    </div>
+                </div>
+
+                <!-- Status buttons -->
+                ${d.status !== 'delivered' && d.status !== 'failed' ? `
+                    <div class="status-buttons">
+                        ${getStatusButtons(d.status, d.id)}
+                    </div>
+                ` : ''}
+
+                <!-- Proof of delivery -->
+                ${d.status === 'in_transit' || d.status === 'delivered' ? `
+                    <div class="proof-section">
+                        <div class="proof-section__title">Proof of Delivery</div>
+
+                        <div class="form-group">
+                            <label class="form-label">Photo</label>
+                            <input type="file" accept="image/*" capture="environment" id="proofPhoto" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Signature</label>
+                            <canvas class="signature-pad" id="signaturePad"></canvas>
+                            <button class="btn btn--ghost btn--sm" onclick="clearSignature()" style="margin-top:8px;">Clear Signature</button>
+                        </div>
+
+                        <button class="btn btn--primary btn--full" onclick="submitProof('${d.id}')" id="submitProofBtn">
+                            Submit Proof
+                        </button>
+                    </div>
+                ` : ''}
+
+                ${d.proof_image_url ? `
+                    <div class="proof-section">
+                        <div class="proof-section__title">Submitted Proof</div>
+                        <img src="${d.proof_image_url}" style="max-width:100%;border-radius:var(--radius);">
+                    </div>
+                ` : ''}
+            `;
+
+            // Init signature pad
+            if (d.status === 'in_transit' || d.status === 'delivered') {
+                initSignaturePad();
+            }
+
+            // Start location sharing if delivery is active
+            if (['assigned', 'picked_up', 'in_transit'].includes(d.status)) {
+                startLocationSharing(d.id);
+            }
+        }
+
+        function getStatusButtons(currentStatus, deliveryId) {
+            const transitions = {
+                assigned: { next: 'picked_up', label: 'Mark as Picked Up', class: 'btn--warning' },
+                picked_up: { next: 'in_transit', label: 'Start Transit', class: 'btn--accent' },
+                in_transit: { next: 'delivered', label: 'Mark as Delivered', class: 'btn--success' }
+            };
+
+            const t = transitions[currentStatus];
+            if (!t) return '';
+
+            return `
+                <button class="btn ${t.class} btn--full btn--lg" onclick="updateDeliveryStatus('${deliveryId}', '${t.next}')">
+                    ${t.label}
+                </button>
+            `;
+        }
+
+        async function updateDeliveryStatus(deliveryId, newStatus) {
+            const result = await api.put(`/delivery/${deliveryId}/status`, { status: newStatus });
+            if (result.success) {
+                showToast(`Status updated to ${newStatus.replace('_', ' ')}`, 'success');
+                deliveryData.status = newStatus;
+                renderDelivery();
+            } else {
+                showToast(result.message || 'Failed to update status', 'error');
+            }
+        }
+
+        // Signature pad
+        let signatureCtx = null;
+        let isDrawing = false;
+
+        function initSignaturePad() {
+            const canvas = document.getElementById('signaturePad');
+            if (!canvas) return;
+
+            signatureCtx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = 150;
+
+            signatureCtx.strokeStyle = '#000';
+            signatureCtx.lineWidth = 2;
+            signatureCtx.lineCap = 'round';
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const touch = e.touches ? e.touches[0] : e;
+                return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+            }
+
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; const p = getPos(e); signatureCtx.beginPath(); signatureCtx.moveTo(p.x, p.y); });
+            canvas.addEventListener('mousemove', (e) => { if (!isDrawing) return; const p = getPos(e); signatureCtx.lineTo(p.x, p.y); signatureCtx.stroke(); });
+            canvas.addEventListener('mouseup', () => isDrawing = false);
+
+            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); isDrawing = true; const p = getPos(e); signatureCtx.beginPath(); signatureCtx.moveTo(p.x, p.y); });
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (!isDrawing) return; const p = getPos(e); signatureCtx.lineTo(p.x, p.y); signatureCtx.stroke(); });
+            canvas.addEventListener('touchend', () => isDrawing = false);
+        }
+
+        function clearSignature() {
+            const canvas = document.getElementById('signaturePad');
+            if (canvas && signatureCtx) {
+                signatureCtx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        async function submitProof(deliveryId) {
+            const btn = document.getElementById('submitProofBtn');
+            btn.disabled = true;
+            btn.textContent = 'Uploading...';
+
+            // For now, store signature as data URL
+            const canvas = document.getElementById('signaturePad');
+            const signatureUrl = canvas ? canvas.toDataURL() : null;
+
+            // Upload photo if selected
+            let proofImageUrl = null;
+            const photoInput = document.getElementById('proofPhoto');
+            if (photoInput?.files?.[0]) {
+                const formData = new FormData();
+                formData.append('image', photoInput.files[0]);
+
+                const token = localStorage.getItem('rtg_token');
+                try {
+                    const res = await fetch('/api/upload/image', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` },
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        proofImageUrl = data.data.url;
+                    }
+                } catch (err) {
+                    console.error('Upload failed:', err);
+                }
+            }
+
+            const result = await api.post(`/delivery/${deliveryId}/proof`, {
+                proof_image_url: proofImageUrl,
+                signature_url: signatureUrl
+            });
+
+            if (result.success) {
+                showToast('Proof submitted', 'success');
+            } else {
+                showToast(result.message || 'Failed to submit proof', 'error');
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Submit Proof';
+        }
+
+        // GPS location sharing
+        function startLocationSharing(deliveryId) {
+            if (!navigator.geolocation) {
+                console.log('Geolocation not supported');
+                return;
+            }
+
+            // Send location every 10 seconds
+            function sendLocation(position) {
+                api.post('/delivery/location', {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude,
+                    heading: position.coords.heading,
+                    speed: position.coords.speed,
+                    delivery_id: deliveryId
+                });
+            }
+
+            locationWatcher = navigator.geolocation.watchPosition(
+                sendLocation,
+                (err) => console.log('Location error:', err.message),
+                { enableHighAccuracy: true, maximumAge: 10000, timeout: 10000 }
+            );
+        }
+
+        // Cleanup on page leave
+        window.addEventListener('beforeunload', () => {
+            if (locationWatcher) navigator.geolocation.clearWatch(locationWatcher);
+        });
+    </script>
+</body>
+</html>
